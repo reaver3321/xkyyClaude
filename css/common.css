@@ -1,0 +1,116 @@
+/* 公共样式文件 */
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.font-headline {
+    font-family: 'Noto Serif SC', serif;
+}
+
+.label-font {
+    font-family: 'Public Sans', sans-serif;
+}
+
+.headline-font {
+    font-family: 'Noto Serif SC', serif;
+}
+
+/* 卡片悬停效果 */
+.card-hover:active {
+    transform: scale(0.98);
+    transition: transform 0.1s;
+}
+
+.card-hover:hover {
+    border-color: #005EB8;
+    box-shadow: 0 4px 12px rgba(0, 94, 184, 0.08);
+}
+
+/* 侧边栏激活状态 */
+.sidebar-active {
+    background-color: rgba(0, 94, 184, 0.08);
+    color: #005EB8;
+    font-weight: 600;
+    border-right: 3px solid #005EB8;
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0.95);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+}
+
+.animate-scale-in {
+    animation: scaleIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 弹窗样式 */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(8px);
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 2rem;
+}
+
+.modal-overlay.show {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    width: 100%;
+    max-width: 72rem;
+    max-height: 90vh;
+    border-radius: 1rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}

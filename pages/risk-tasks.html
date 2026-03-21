@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>风险任务中心 - 上海市第六人民医院</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700&amp;family=Inter:wght@400;500;600&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#005EB8",
+              "on-primary": "#ffffff",
+              "background": "#f9f9ff",
+              "surface": "#ffffff",
+              "on-surface": "#111c2d",
+              "error": "#ba1a1a",
+              "warning-amber": "#FFB300",
+              "action-orange": "#F57C00",
+              "slate-custom": {
+                "50": "#f8fafc",
+                "100": "#f1f5f9",
+                "200": "#e2e8f0",
+                "500": "#64748b",
+                "600": "#475569"
+              }
+            },
+            fontFamily: {
+              "headline": ["Noto Serif SC"],
+              "body": ["Inter"],
+              "label": ["Public Sans"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<link href="../css/common.css" rel="stylesheet"/>
+</head>
+<body class="bg-background text-on-surface min-h-screen">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 right-0 h-16 bg-white border-b border-slate-200 flex justify-between items-center px-6 z-50">
+<div class="flex items-center gap-4">
+<span class="text-xl font-bold text-primary font-headline">上海市第六人民医院</span>
+<div class="ml-8 relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-400">search</span>
+<input class="pl-10 pr-4 py-1.5 bg-slate-50 border-none rounded-lg text-sm w-80 focus:ring-2 focus:ring-primary/20" placeholder="搜索患者、病例或知识库..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-slate-600 hover:bg-slate-50 p-2 rounded-full transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<div class="flex items-center gap-3 pl-4 border-l border-slate-200">
+<div class="text-right">
+<p class="text-xs font-bold text-on-surface">李医生</p>
+<p class="text-[10px] text-slate-500">泌尿外科 主治医师</p>
+</div>
+<img alt="Doctor's Profile" class="w-8 h-8 rounded-full border border-slate-200" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnIvg24-kNQvXXLqbc4EqCj8LShuEJXMMASXhPsGqSesTwT-VKt9-AXOylaoFjYCZf2eWzKB0SbeZT5jVxu0cPSBV9o9mXa4F_v-f8gF2YdGPAJ9JZaATpNMhXk0sn52qxE0t_O1if2D5o3i0TpWPAIonikgovvarOMFHEgRiuJSGPfsmlpK15pGOmjsEN06QdASQzffci6QCI3bxNCKhNwZOgmPr3-5BQx6MxJQieq62ZW8RahKjdUKUqdCLJL9sh9O5LqLAMKXPT"/>
+</div>
+</div>
+</header>
+
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-64px)] w-64 bg-slate-50 border-r border-slate-200 flex flex-col z-40">
+<div class="p-6">
+<h2 class="text-lg font-bold text-primary font-headline">临床管理系统</h2>
+<p class="text-xs text-slate-500">Healthcare Dashboard</p>
+</div>
+<nav class="flex-1 px-3 space-y-1 overflow-y-auto">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200 transition-colors" href="../index.html">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-sm font-label">总览工作台</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200 transition-colors" href="./patient-query.html">
+<span class="material-symbols-outlined" data-icon="person_search">person_search</span>
+<span class="text-sm font-label">患者查询</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-blue-50 text-primary font-bold border-r-4 border-primary" href="./risk-tasks.html">
+<span class="material-symbols-outlined" data-icon="warning">warning</span>
+<span class="text-sm font-label">风险任务中心</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200 transition-colors" href="./rule-adjustment.html">
+<span class="material-symbols-outlined" data-icon="settings_input_component">settings_input_component</span>
+<span class="text-sm font-label">规则调整中心</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200 transition-colors" href="./relationship-graph.html">
+<span class="material-symbols-outlined" data-icon="hub">hub</span>
+<span class="text-sm font-label">关系图谱与洞察</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200 transition-colors" href="./quality-control.html">
+<span class="material-symbols-outlined" data-icon="fact_check">fact_check</span>
+<span class="text-sm font-label">智能质控</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200 transition-colors" href="./knowledge-training.html">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+<span class="text-sm font-label">知识训练</span>
+</a>
+</nav>
+</aside>
+
+<!-- Main Content -->
+<main class="ml-64 mt-16 p-8 max-w-[1600px]">
+<div class="max-w-7xl mx-auto flex flex-col gap-6">
+<!-- Section Header -->
+<div class="flex justify-between items-end">
+<div>
+<h2 class="text-2xl font-bold font-headline text-on-surface">风险任务中心</h2>
+<p class="text-on-surface-variant text-sm mt-1">当前聚焦：前列腺癌（mCRPC）管理路径</p>
+</div>
+<button class="px-4 py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-blue-800 flex items-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-lg">add</span>
+                        新建任务
+                    </button>
+</div>
+
+<!-- Horizontal Filter Bar -->
+<div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex flex-wrap items-center gap-4">
+<div class="flex flex-col gap-1.5 flex-1 min-w-[160px]">
+<label class="text-xs font-bold text-slate-500 font-label">病种选择</label>
+<select class="text-sm border-slate-200 rounded-lg bg-slate-50 focus:ring-primary focus:border-primary">
+<option>前列腺癌 (mCRPC)</option>
+<option>膀胱癌</option>
+<option>肾癌</option>
+</select>
+</div>
+<div class="flex flex-col gap-1.5 flex-1 min-w-[140px]">
+<label class="text-xs font-bold text-slate-500 font-label">风险等级</label>
+<select class="text-sm border-slate-200 rounded-lg bg-slate-50 focus:ring-primary focus:border-primary">
+<option>全部等级</option>
+<option>高风险</option>
+<option>中风险</option>
+<option>低风险</option>
+</select>
+</div>
+<div class="flex flex-col gap-1.5 flex-1 min-w-[140px]">
+<label class="text-xs font-bold text-slate-500 font-label">任务来源</label>
+<select class="text-sm border-slate-200 rounded-lg bg-slate-50 focus:ring-primary focus:border-primary">
+<option>全部来源</option>
+<option>AI 分析</option>
+<option>医生口述</option>
+<option>规则触发</option>
+</select>
+</div>
+<div class="flex flex-col gap-1.5 flex-1 min-w-[140px]">
+<label class="text-xs font-bold text-slate-500 font-label">任务状态</label>
+<select class="text-sm border-slate-200 rounded-lg bg-slate-50 focus:ring-primary focus:border-primary">
+<option>全部状态</option>
+<option>待确认</option>
+<option>已发送</option>
+<option>已关闭</option>
+</select>
+</div>
+<div class="flex items-end h-full pt-5">
+<button class="px-4 py-2 border border-slate-200 text-sm font-medium rounded-lg hover:bg-slate-50 flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">refresh</span>
+                            重置
+                        </button>
+</div>
+</div>
+
+<!-- Metrics Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+<div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col gap-2">
+<div class="flex justify-between items-start">
+<span class="text-slate-500 text-xs font-label">待确认任务</span>
+<span class="bg-blue-100 text-blue-700 px-2 py-0.5 rounded text-[10px] font-bold">PENDING</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-bold text-on-surface">12</span>
+<span class="text-xs text-blue-600 font-medium">+2 自昨日</span>
+</div>
+<div class="w-full bg-slate-100 h-1 mt-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[65%]"></div>
+</div>
+</div>
+<div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col gap-2">
+<div class="flex justify-between items-start">
+<span class="text-slate-500 text-xs font-label">已发送通知</span>
+<span class="bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded text-[10px] font-bold">SENT</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-bold text-on-surface">84</span>
+<span class="text-xs text-emerald-600 font-medium">92% 触达率</span>
+</div>
+<div class="w-full bg-slate-100 h-1 mt-2 rounded-full overflow-hidden">
+<div class="bg-emerald-600 h-full w-[92%]"></div>
+</div>
+</div>
+<div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm border-l-4 border-l-error flex flex-col gap-2">
+<div class="flex justify-between items-start">
+<span class="text-slate-500 text-xs font-label">高风险预警</span>
+<span class="bg-red-100 text-red-700 px-2 py-0.5 rounded text-[10px] font-bold">HIGH RISK</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-bold text-error">5</span>
+<span class="text-xs text-red-600 font-medium">需立即介入</span>
+</div>
+<div class="w-full bg-slate-100 h-1 mt-2 rounded-full overflow-hidden">
+<div class="bg-error h-full w-[40%]"></div>
+</div>
+</div>
+<div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col gap-2">
+<div class="flex justify-between items-start">
+<span class="text-slate-500 text-xs font-label">超时未反馈</span>
+<span class="bg-amber-100 text-amber-700 px-2 py-0.5 rounded text-[10px] font-bold">OVERDUE</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-bold text-amber-600">3</span>
+<span class="text-xs text-amber-600 font-medium">平均延迟 4h</span>
+</div>
+<div class="w-full bg-slate-100 h-1 mt-2 rounded-full overflow-hidden">
+<div class="bg-amber-500 h-full w-[25%]"></div>
+</div>
+</div>
+</div>
+
+<!-- Task List -->
+<div class="flex-1 bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-slate-50 border-b border-slate-200">
+<tr>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 font-label uppercase tracking-wider">任务标题</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 font-label uppercase tracking-wider">患者姓名</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 font-label uppercase tracking-wider">来源</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 font-label uppercase tracking-wider">风险等级</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 font-label uppercase tracking-wider">推送方式</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 font-label uppercase tracking-wider">状态</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 font-label uppercase tracking-wider">截止时间</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<tr class="hover:bg-slate-50 transition-colors cursor-pointer" onclick="openTaskModal()">
+<td class="px-6 py-4">
+<div class="font-medium text-slate-900">PSA监测异常处理</div>
+<div class="text-[10px] text-slate-400">ID: TSK-88219</div>
+</td>
+<td class="px-6 py-4 text-slate-700 font-medium">张德培 (62岁)</td>
+<td class="px-6 py-4">
+<span class="flex items-center gap-1 text-sm text-slate-600">
+<span class="material-symbols-outlined text-sm text-primary">auto_awesome</span>
+                                            AI 分析
+                                        </span>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-red-100 text-red-700">高风险</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-lg text-green-500" title="微信">chat</span>
+<span class="material-symbols-outlined text-lg text-blue-500" title="短信">sms</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-100 text-amber-800">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                                            待确认
+                                        </span>
+</td>
+<td class="px-6 py-4 text-slate-500 text-sm">今日 18:00</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors cursor-pointer">
+<td class="px-6 py-4">
+<div class="font-medium text-slate-900">术后复诊预约引导</div>
+<div class="text-[10px] text-slate-400">ID: TSK-88224</div>
+</td>
+<td class="px-6 py-4 text-slate-700 font-medium">王志国 (58岁)</td>
+<td class="px-6 py-4">
+<span class="flex items-center gap-1 text-sm text-slate-600">
+<span class="material-symbols-outlined text-sm text-blue-600">mic</span>
+                                            医生口述
+                                        </span>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">中风险</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-lg text-blue-700" title="电话">call</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-100 text-amber-800">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                                            待确认
+                                        </span>
+</td>
+<td class="px-6 py-4 text-slate-500 text-sm">明日 10:00</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors cursor-pointer">
+<td class="px-6 py-4">
+<div class="font-medium text-slate-900">内分泌治疗依从性提醒</div>
+<div class="text-[10px] text-slate-400">ID: TSK-88231</div>
+</td>
+<td class="px-6 py-4 text-slate-700 font-medium">刘庆元 (71岁)</td>
+<td class="px-6 py-4">
+<span class="flex items-center gap-1 text-sm text-slate-600">
+<span class="material-symbols-outlined text-sm text-slate-500">rule</span>
+                                            规则触发
+                                        </span>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-slate-100 text-slate-700">低风险</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-lg text-green-500" title="微信">chat</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                            已发送
+                                        </span>
+</td>
+<td class="px-6 py-4 text-slate-500 text-sm">2023-11-20</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</main>
+
+<!-- Task Modal -->
+<div id="taskModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-md z-[100] hidden items-center justify-center p-4 md:p-8 animate-fade-in">
+</div>
+
+<script>
+    // 打开任务详情弹窗
+    function openTaskModal() {
+        const modal = document.getElementById('taskModal');
+        modal.innerHTML = `
+<div class="bg-white w-full max-w-6xl max-h-[90vh] rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-scale-in">
+<header class="px-8 py-5 border-b border-slate-100 flex justify-between items-center bg-white sticky top-0 z-10">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">assignment_late</span>
+<h2 class="text-xl font-bold text-slate-900 font-headline">任务详情确认</h2>
+</div>
+<button onclick="closeTaskModal()" class="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-full transition-all">
+<span class="material-symbols-outlined">close</span>
+</button>
+</header>
+<div class="flex-1 overflow-y-auto bg-slate-50/50 p-8">
+<div class="space-y-8">
+<section>
+<div class="flex items-center justify-between mb-4">
+<h3 class="flex items-center gap-2 text-slate-800 font-bold">
+<span class="material-symbols-outlined text-blue-600 text-xl">history_edu</span>
+原始输入背景
+</h3>
+<span class="text-xs text-blue-600 font-medium bg-blue-50 px-3 py-1 rounded-full flex items-center gap-1 ring-1 ring-blue-100">
+<span class="material-symbols-outlined text-[14px]">auto_awesome</span> AI 分析提取
+</span>
+</div>
+<div class="bg-white p-6 rounded-xl border border-blue-100 shadow-sm relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-blue-600"></div>
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-blue-200 text-4xl mt-1">format_quote</span>
+<div class="space-y-3">
+<p class="text-lg text-slate-800 leading-relaxed font-medium">
+"患者 <span class="text-primary font-bold">张德培</span> 昨日化验单显示 <span class="text-red-600 font-bold underline decoration-2 underline-offset-4">PSA数值为 4.2ng/ml</span>，较上月上涨 30%。该患者处于前列腺癌术后观察期，需立即安排复查并评估是否需要影像学介入。"
+</p>
+<div class="flex items-center gap-4 text-xs text-slate-400">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">database</span> 临床诊疗系统</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span> 今日 10:42 AM</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<div class="lg:col-span-2 space-y-8">
+<section>
+<h3 class="flex items-center gap-2 text-slate-800 font-bold mb-4">
+<span class="material-symbols-outlined text-blue-600 text-xl">edit_note</span>
+结构化下达草案
+</h3>
+<div class="bg-white p-6 rounded-xl border border-slate-200 space-y-6 shadow-sm">
+<div class="space-y-2">
+<label class="text-xs font-bold text-slate-400 uppercase tracking-wider">推送标题</label>
+<input class="w-full border-slate-200 rounded-lg text-base px-4 py-3 focus:border-blue-500 focus:ring-blue-500 transition-all font-medium" type="text" value="前列腺癌术后指标监测提醒"/>
+</div>
+<div class="space-y-2">
+<label class="text-xs font-bold text-slate-400 uppercase tracking-wider">发送正文</label>
+<textarea class="w-full border-slate-200 rounded-lg text-base px-4 py-3 focus:border-blue-500 focus:ring-blue-500 transition-all leading-relaxed h-48">【上海六院】张德培先生您好，您的最新随访指标显示PSA数值波动明显。为了您的健康，建议您于3日内前往泌尿外科门诊进行复查。您可以点击链接 [预约链接] 直接在线挂号。</textarea>
+</div>
+</div>
+</section>
+</div>
+
+<div class="space-y-8">
+<section class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+<div class="bg-slate-900 text-white px-5 py-3 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-blue-400 text-sm">notifications_active</span>
+<h3 class="text-xs font-bold uppercase tracking-widest">推送渠道设置</h3>
+</div>
+<span class="text-[10px] bg-blue-600 px-2 py-0.5 rounded flex items-center gap-1 font-bold">
+<span class="material-symbols-outlined text-[12px]">auto_awesome</span> AI 自动
+</span>
+</div>
+<div class="p-5 space-y-3">
+<label class="flex items-center gap-3 p-3 bg-slate-50 hover:bg-blue-50/50 rounded-xl transition-all cursor-pointer border border-transparent hover:border-blue-100 group">
+<input checked="" class="rounded text-primary focus:ring-primary h-5 w-5" type="checkbox"/>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-slate-700">微信通知</span>
+<span class="text-[10px] text-slate-400">官方服务号模版消息</span>
+</div>
+</label>
+<label class="flex items-center gap-3 p-3 bg-slate-50 hover:bg-blue-50/50 rounded-xl transition-all cursor-pointer border border-transparent hover:border-blue-100 group">
+<input checked="" class="rounded text-primary focus:ring-primary h-5 w-5" type="checkbox"/>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-slate-700">短信通知</span>
+<span class="text-[10px] text-slate-400">三大运营商标准短信</span>
+</div>
+</label>
+<label class="flex items-center gap-3 p-3 bg-slate-50 hover:bg-blue-50/50 rounded-xl transition-all cursor-pointer border border-transparent hover:border-blue-100 group">
+<input class="rounded text-primary focus:ring-primary h-5 w-5" type="checkbox"/>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-slate-700">电话语音</span>
+<span class="text-[10px] text-slate-400">智能 AI 外呼回访</span>
+</div>
+</label>
+</div>
+</section>
+
+<section class="space-y-4">
+<div class="space-y-2">
+<h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm text-error">priority_high</span>
+任务紧急程度
+</h4>
+<div class="relative">
+<select class="w-full pl-10 pr-4 py-3 border-slate-200 rounded-xl text-sm font-bold focus:border-blue-500 focus:ring-blue-500 appearance-none bg-white shadow-sm">
+<option selected="">高 (需立即介入处理)</option>
+<option>中 (24h内完成触达)</option>
+<option>低 (不限时常规提醒)</option>
+</select>
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-error">error</span>
+</div>
+</div>
+<div class="bg-emerald-600 text-white rounded-xl p-5 shadow-lg relative overflow-hidden">
+<h3 class="font-bold mb-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">verified_user</span>
+质量规范核验通过
+</h3>
+<p class="text-xs text-emerald-50 leading-relaxed">
+该任务草案已通过系统规则引擎核验，完全符合《前列腺癌术后随访规范》(2023版) 指导原则。
+</p>
+</div>
+</section>
+</div>
+</div>
+</div>
+</div>
+<footer class="p-6 border-t border-slate-100 bg-white flex justify-end gap-4">
+<button onclick="closeTaskModal()" class="px-8 py-3 rounded-xl border border-slate-200 text-slate-600 font-bold hover:bg-slate-50 transition-all">取消</button>
+<button class="px-8 py-3 rounded-xl bg-primary text-white font-bold hover:bg-blue-800 transition-all">确认并发送</button>
+</footer>
+</div>
+`;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeTaskModal() {
+        const modal = document.getElementById('taskModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = 'auto';
+    }
+
+    // 点击背景关闭
+    document.addEventListener('click', function(e) {
+        const modal = document.getElementById('taskModal');
+        if (e.target === modal) {
+            closeTaskModal();
+        }
+    });
+</script>
+
+<style>
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+    from { transform: scale(0.95); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+}
+
+.animate-scale-in {
+    animation: scaleIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+</style>
+</body>
+</html>

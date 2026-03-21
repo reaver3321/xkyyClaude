@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>患者全程档案 - 上海市第六人民医院</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700&amp;family=Inter:wght@400;500;600&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#005EB8",
+              "on-primary": "#ffffff",
+              "background": "#f9f9ff",
+              "surface": "#ffffff",
+              "on-surface": "#111c2d",
+              "error": "#ba1a1a",
+              "warning-amber": "#FFB300",
+              "action-orange": "#F57C00",
+              "slate-custom": {
+                "50": "#f8fafc",
+                "100": "#f1f5f9",
+                "200": "#e2e8f0",
+                "500": "#64748b",
+                "600": "#475569"
+              }
+            },
+            fontFamily: {
+              "headline": ["Noto Serif SC"],
+              "body": ["Inter"],
+              "label": ["Public Sans"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<link href="../css/common.css" rel="stylesheet"/>
+</head>
+<body class="bg-background text-on-surface min-h-screen">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 right-0 h-16 bg-white border-b border-slate-200 flex justify-between items-center px-6 z-50">
+<div class="flex items-center gap-4">
+<span class="text-xl font-bold text-primary font-headline">上海市第六人民医院</span>
+<div class="ml-8 relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-400">search</span>
+<input class="pl-10 pr-4 py-1.5 bg-slate-50 border-none rounded-lg text-sm w-80 focus:ring-2 focus:ring-primary/20" placeholder="搜索患者、病例或知识库..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-slate-600 hover:bg-slate-50 p-2 rounded-full transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<div class="flex items-center gap-3 pl-4 border-l border-slate-200">
+<div class="text-right">
+<p class="text-xs font-bold text-on-surface">王医生</p>
+<p class="text-[10px] text-slate-500">泌尿外科 副主任医师</p>
+</div>
+<img alt="Doctor's Profile" class="w-8 h-8 rounded-full border border-slate-200" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0WGU4Va_8AezEtgVEL1G-VSgXxRGhKEshHJjJpvsuiYNNLQbxptS6w4Y8DzLBL_gx9_abYYumoYSBsisXNVmIGLDCrn3Au0jcivVY7nFyvUFfLFlOoLEb_ouoCGUrFic5n_5o9NCNWKJ1GQDyMS-OaRJ4Fr_dFQ_Rn3WJmEnCH8rq4o7oca4tguiuc43vXV-u25C6mNLjS2KxB5uRrkqb-50fyxgtMGj5bbDVACLLJK5UkkN93wiiGy_Uq72aQ8xj_-P-gXJjuCB1"/>
+</div>
+</div>
+</header>
+
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-64px)] w-64 bg-slate-50 border-r border-slate-200 flex flex-col z-40">
+<div class="p-6">
+<h2 class="text-lg font-bold text-primary font-headline">临床管理系统</h2>
+<p class="text-xs text-slate-500">Healthcare Dashboard</p>
+</div>
+<nav class="flex-1 px-3 space-y-1 overflow-y-auto">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200 transition-colors" href="../index.html">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-sm font-label">总览工作台</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-blue-50 text-primary font-bold border-r-4 border-primary" href="./patient-query.html">
+<span class="material-symbols-outlined" data-icon="person_search">person_search</span>
+<span class="text-sm font-label">患者查询</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200 transition-colors" href="./risk-tasks.html">
+<span class="material-symbols-outlined" data-icon="warning">warning</span>
+<span class="text-sm font-label">风险任务中心</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200 transition-colors" href="./rule-adjustment.html">
+<span class="material-symbols-outlined" data-icon="settings_input_component">settings_input_component</span>
+<span class="text-sm font-label">规则调整中心</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200 transition-colors" href="./relationship-graph.html">
+<span class="material-symbols-outlined" data-icon="hub">hub</span>
+<span class="text-sm font-label">关系图谱与洞察</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200 transition-colors" href="./quality-control.html">
+<span class="material-symbols-outlined" data-icon="fact_check">fact_check</span>
+<span class="text-sm font-label">智能质控</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200 transition-colors" href="./knowledge-training.html">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+<span class="text-sm font-label">知识训练</span>
+</a>
+</nav>
+</aside>
+
+<!-- Main Content -->
+<main class="ml-64 mt-16 p-8 max-w-[1600px]">
+<!-- Top Patient Summary Header (Bento Style) -->
+<div class="grid grid-cols-12 gap-4 mb-6">
+<div class="col-span-12 lg:col-span-8 bg-white p-6 rounded-xl border border-slate-200 shadow-soft flex items-start gap-6">
+<div class="relative">
+<img alt="张晓华" class="w-20 h-20 rounded-full object-cover border-2 border-primary" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSJoTskHcKFcPkQY0Ud8HjCjAB-MswN87u_5y85X6cpXDqythcNU2If-5dI4l6T8byGUnlYR5iONm2ZKxz4jx_d-iQJmeysTHFgZp8TVeQxq-DxRs8rMUnSKcgYaePked0D5tCMHMQSinzirtx5scmH9ehngLdIB8ecPAFe23Zw8JOgSDqSUM8hh66pxPaNqR8Ss4n5C_kqbof8FMgoRjmGoHqh4T0-C-3OKWGj7RJjk7qZEPU_DC7Um2SNsxMRh8ABCLrA_gWly93"/>
+<span class="absolute -bottom-1 -right-1 bg-red-500 text-white text-[10px] px-1.5 py-0.5 rounded-full font-bold">高风险</span>
+</div>
+<div class="flex-1 grid grid-cols-3 gap-y-4">
+<div class="col-span-3 flex items-baseline gap-4 mb-1">
+<h1 class="text-2xl font-bold text-slate-900 headline-font">张晓华</h1>
+<span class="text-slate-500 text-sm">男 | 68岁 | ID: PX2023091104</span>
+</div>
+<div>
+<p class="text-xs text-slate-400 label-font uppercase tracking-wider mb-0.5 font-bold">病种类型</p>
+<p class="font-bold text-slate-800">前列腺癌</p>
+</div>
+<div>
+<p class="text-xs text-slate-400 label-font uppercase tracking-wider mb-0.5 font-bold">当前阶段</p>
+<p class="font-bold text-slate-800">mCRPC (转移性去势抵抗)</p>
+</div>
+<div>
+<p class="text-xs text-slate-400 label-font uppercase tracking-wider mb-0.5 font-bold">服务团队</p>
+<p class="font-bold text-primary">陈建国教授团队</p>
+</div>
+</div>
+</div>
+<div class="col-span-12 lg:col-span-4 bg-primary p-6 rounded-xl shadow-md text-white flex flex-col justify-between">
+<div>
+<h3 class="text-lg font-bold flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-sm">verified</span>
+                            主治方案
+                        </h3>
+<p class="text-sm opacity-90 leading-relaxed font-body">
+                            恩扎卢胺 160mg/d (口服) <br/>
+                            + 地舒单抗 120mg Q4W (皮下注射)
+                        </p>
+</div>
+<div class="flex gap-2 mt-4">
+<span class="bg-white/20 px-2 py-1 rounded text-[10px] label-font">治疗第 126 天</span>
+<span class="bg-white/20 px-2 py-1 rounded text-[10px] label-font">依从性: 优秀</span>
+</div>
+</div>
+</div>
+
+<!-- Dashboard Content Layout -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Left: Journey Navigation (Vertical Stepper) -->
+<aside class="col-span-12 lg:col-span-2 space-y-4">
+<div class="bg-white rounded-xl border border-slate-200 p-4 shadow-soft">
+<h3 class="text-sm font-bold text-slate-800 mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">route</span>
+                            旅程视图
+                        </h3>
+<div class="space-y-6 relative">
+<div class="absolute left-[11px] top-2 bottom-2 w-0.5 bg-slate-100"></div>
+<div class="relative pl-8 group cursor-pointer">
+<div class="absolute left-0 top-1 w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center z-10">
+<div class="w-2.5 h-2.5 rounded-full bg-primary"></div>
+</div>
+<p class="text-xs text-slate-400 mb-1">2023-11-20</p>
+<p class="text-sm font-bold text-slate-900">治疗节点</p>
+<p class="text-[11px] text-slate-500">地舒单抗第4剂注射</p>
+</div>
+<div class="relative pl-8 group cursor-pointer">
+<div class="absolute left-0 top-1 w-6 h-6 rounded-full bg-emerald-100 flex items-center justify-center z-10">
+<div class="w-2.5 h-2.5 rounded-full bg-emerald-600"></div>
+</div>
+<p class="text-xs text-slate-400 mb-1">2023-11-15</p>
+<p class="text-sm font-bold text-slate-900">服务节点</p>
+<p class="text-[11px] text-slate-500">用药依从性随访</p>
+</div>
+<div class="relative pl-8 group cursor-pointer">
+<div class="absolute left-0 top-1 w-6 h-6 rounded-full bg-red-100 flex items-center justify-center z-10">
+<div class="w-2.5 h-2.5 rounded-full bg-red-600"></div>
+</div>
+<p class="text-xs text-slate-400 mb-1">2023-11-10</p>
+<p class="text-sm font-bold text-red-600">异常节点</p>
+<p class="text-[11px] text-red-400">PSA水平显著升高</p>
+</div>
+<div class="relative pl-8 opacity-40">
+<div class="absolute left-0 top-1 w-6 h-6 rounded-full bg-slate-100 flex items-center justify-center z-10">
+<div class="w-2.5 h-2.5 rounded-full bg-slate-400"></div>
+</div>
+<p class="text-xs text-slate-400 mb-1">下一节点</p>
+<p class="text-sm font-bold text-slate-900">PSA 监测提醒</p>
+</div>
+</div>
+</div>
+</aside>
+
+<!-- Middle: Main Content -->
+<div class="col-span-12 lg:col-span-7 space-y-6">
+<!-- Monitoring & Service Actions -->
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-white p-5 rounded-xl border border-slate-200 shadow-soft">
+<div class="flex justify-between items-start mb-4">
+<h4 class="font-bold text-slate-800 flex items-center gap-2">
+<span class="material-symbols-outlined text-amber-500">pill</span>
+                                    药物依从性
+                                </h4>
+<span class="text-[10px] bg-amber-50 text-amber-600 px-2 py-0.5 rounded border border-amber-100 font-bold">今日待跟进</span>
+</div>
+<div class="flex items-end gap-2">
+<span class="text-3xl font-bold text-slate-900">98%</span>
+<span class="text-xs text-slate-500 mb-1">过去30天</span>
+</div>
+<div class="mt-4 w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+<div class="bg-amber-500 h-full w-[98%]"></div>
+</div>
+</div>
+<div class="bg-white p-5 rounded-xl border border-slate-200 shadow-soft">
+<div class="flex justify-between items-start mb-4">
+<h4 class="font-bold text-slate-800 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">analytics</span>
+                                    PSA 监测
+                                </h4>
+<span class="text-[10px] bg-blue-50 text-primary px-2 py-0.5 rounded border border-blue-100 font-bold">每4周监测</span>
+</div>
+<div class="flex items-end gap-2">
+<span class="text-3xl font-bold text-slate-900">4.2</span>
+<span class="text-xs text-slate-500 mb-1">ng/mL (↑ 1.5)</span>
+</div>
+<div class="mt-4 flex gap-1 h-1.5">
+<div class="bg-blue-200 flex-1 rounded-full"></div>
+<div class="bg-blue-300 flex-1 rounded-full"></div>
+<div class="bg-primary flex-1 rounded-full"></div>
+<div class="bg-slate-100 flex-1 rounded-full"></div>
+</div>
+</div>
+</div>
+
+<!-- Journey Detail Chart Area -->
+<div class="bg-white rounded-xl border border-slate-200 shadow-soft overflow-hidden">
+<div class="p-4 border-b border-slate-100 flex justify-between items-center">
+<h3 class="font-bold text-slate-800 headline-font">患者治疗旅程详情</h3>
+<div class="flex gap-2">
+<button class="text-xs bg-slate-100 px-3 py-1 rounded-md text-slate-600 font-bold">近三月</button>
+<button class="text-xs bg-primary text-white px-3 py-1 rounded-md font-bold">全程</button>
+</div>
+</div>
+<div class="p-6">
+<div class="relative h-48 w-full bg-slate-50 rounded-lg flex items-end justify-between px-10 pb-4 border border-dashed border-slate-200">
+<!-- Mock Graph -->
+<div class="w-12 bg-primary/20 border-t-2 border-primary h-[40%] relative group">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 hidden group-hover:block bg-slate-800 text-white text-[10px] py-1 px-2 rounded">PSA: 1.2</div>
+</div>
+<div class="w-12 bg-primary/20 border-t-2 border-primary h-[35%]"></div>
+<div class="w-12 bg-primary/20 border-t-2 border-primary h-[45%]"></div>
+<div class="w-12 bg-primary/20 border-t-2 border-primary h-[42%]"></div>
+<div class="w-12 bg-primary/20 border-t-2 border-primary h-[55%]"></div>
+<div class="w-12 bg-red-500/20 border-t-2 border-red-600 h-[80%] relative">
+<span class="absolute -top-6 left-0 text-[10px] text-red-600 font-bold">异常升高</span>
+</div>
+<div class="absolute bottom-[-20px] left-0 w-full flex justify-between px-10">
+<span class="text-[10px] text-slate-400">06-20</span>
+<span class="text-[10px] text-slate-400">07-20</span>
+<span class="text-[10px] text-slate-400">08-20</span>
+<span class="text-[10px] text-slate-400">09-20</span>
+<span class="text-[10px] text-slate-400">10-20</span>
+<span class="text-[10px] font-bold text-primary">11-20</span>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Touchpoint Logs -->
+<div class="bg-white rounded-xl border border-slate-200 shadow-soft overflow-hidden">
+<div class="p-4 border-b border-slate-100">
+<h3 class="font-bold text-slate-800 headline-font">历史触达记录</h3>
+</div>
+<div class="divide-y divide-slate-50">
+<div class="p-4 hover:bg-slate-50 flex items-center gap-4 transition-colors">
+<div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-xl">sms</span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold text-slate-900">用药合规提醒（恩扎卢胺）</p>
+<p class="text-xs text-slate-500">短信触达 - 已确认收悉</p>
+</div>
+<div class="text-right">
+<p class="text-xs text-slate-400">昨天 09:15</p>
+<button class="text-xs text-primary hover:underline font-bold">详情</button>
+</div>
+</div>
+<div class="p-4 hover:bg-slate-50 flex items-center gap-4 transition-colors">
+<div class="w-10 h-10 rounded-full bg-emerald-50 flex items-center justify-center">
+<span class="material-symbols-outlined text-emerald-600 text-xl">call</span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold text-slate-900">AE主动随访 - 无明显不良反应</p>
+<p class="text-xs text-slate-500">电话回访 - 通话时长 3'45"</p>
+</div>
+<div class="text-right">
+<p class="text-xs text-slate-400">11-12 14:30</p>
+<button class="text-xs text-primary hover:underline font-bold">回放</button>
+</div>
+</div>
+<div class="p-4 hover:bg-slate-50 flex items-center gap-4 transition-colors">
+<div class="w-10 h-10 rounded-full bg-purple-50 flex items-center justify-center">
+<span class="material-symbols-outlined text-purple-600 text-xl">medical_services</span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold text-slate-900">门诊注射预约提醒</p>
+<p class="text-xs text-slate-500">App推文 - 已通过链接预约</p>
+</div>
+<div class="text-right">
+<p class="text-xs text-slate-400">11-05 10:00</p>
+<button class="text-xs text-primary hover:underline font-bold">订单</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Right: AI Insight & Actions -->
+<aside class="col-span-12 lg:col-span-3 space-y-4">
+<!-- AI Summary -->
+<div class="bg-gradient-to-br from-blue-50 to-white rounded-xl border border-blue-100 p-5 shadow-soft">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<h3 class="font-bold text-blue-900">AI 智能摘要</h3>
+</div>
+<p class="text-sm text-slate-700 leading-relaxed mb-4">
+                            患者目前处于 mCRPC 稳定治疗期，但近期 PSA 出现异常波动（上升35%），可能存在二线耐药风险。
+                        </p>
+<div class="bg-white/80 p-3 rounded-lg border border-blue-50">
+<p class="text-xs font-bold text-slate-900 mb-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs text-red-500">priority_high</span>
+                                当前关注焦点
+                            </p>
+<ul class="text-xs text-slate-600 space-y-2 list-disc pl-4 font-medium">
+<li>PSA 连续两次检查呈上升趋势</li>
+<li>骨痛评分由 2分 升至 4分</li>
+<li>下一次地舒单抗注射时间将近</li>
+</ul>
+</div>
+</div>
+
+<!-- Recommended Actions -->
+<div class="bg-white rounded-xl border border-slate-200 p-5 shadow-soft">
+<h3 class="font-bold text-slate-800 mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">tips_and_updates</span>
+                            建议动作
+                        </h3>
+<div class="space-y-3">
+<button class="w-full flex items-center justify-between p-3 rounded-lg border border-slate-100 hover:border-primary transition-all group bg-slate-50/50">
+<div class="text-left">
+<p class="text-sm font-bold text-slate-900 group-hover:text-primary transition-colors">发起规则反馈</p>
+<p class="text-[10px] text-slate-500 font-medium">针对PSA波动触发专家审核</p>
+</div>
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary">arrow_forward_ios</span>
+</button>
+<button class="w-full flex items-center justify-between p-3 rounded-lg border border-slate-100 hover:border-primary transition-all group bg-slate-50/50">
+<div class="text-left">
+<p class="text-sm font-bold text-slate-900 group-hover:text-primary transition-colors">调整随访频率</p>
+<p class="text-[10px] text-slate-500 font-medium">由 4周/次 调整为 2周/次</p>
+</div>
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary">arrow_forward_ios</span>
+</button>
+<button class="w-full flex items-center justify-center gap-2 p-3 rounded-lg bg-primary text-white text-sm font-bold hover:bg-primary/90 transition-all mt-4 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-sm">assignment_ind</span>
+                                联系主管医生
+                            </button>
+</div>
+</div>
+
+<!-- Team Support -->
+<div class="bg-slate-900 text-white rounded-xl p-5 shadow-lg">
+<h4 class="text-xs font-bold opacity-60 uppercase mb-4 label-font">当前服务资源</h4>
+<div class="flex items-center gap-3 mb-4">
+<img alt="服务人员" class="w-10 h-10 rounded-full bg-slate-800 p-0.5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeNwmCJ-lGoHJfyBGMkIFB5Ie6_gHccSGwkGf3t6HtAkSz-pIGHBIP7U6ggwxgDZCwi3t2q_v8TlYxhzANq-mCShhHlKU7g_8ee5i9OseGlg8CT948dyJbtOob8zPZ_DzxCHWhRLqM9Th9Ya_TjvsWjL-kVMwQ-6M2YfRXXSCNgTYpHVXxskgg5EhjeD0rrEDKthmY56dHOEhU6_5tUd6XhsNN7UNCMw-ooRzhmWW-nkRYKz00p6H2mB8IUpkqRxYNf2nlPsBGWoWm"/>
+<div>
+<p class="text-sm font-bold">李思思</p>
+<p class="text-[10px] opacity-70">专属个案管理师</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<button class="bg-white/10 hover:bg-white/20 transition-colors py-2 rounded-lg text-xs font-bold">
+<span class="material-symbols-outlined text-[14px] align-middle mr-1">chat</span>
+                                发消息
+                            </button>
+<button class="bg-white/10 hover:bg-white/20 transition-colors py-2 rounded-lg text-xs font-bold">
+<span class="material-symbols-outlined text-[14px] align-middle mr-1">phone</span>
+                                电话
+                            </button>
+</div>
+</div>
+</aside>
+</div>
+</main>
+</body>
+</html>

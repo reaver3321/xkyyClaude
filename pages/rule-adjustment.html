@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>规则调整中心 - 上海市第六人民医院</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700&amp;family=Inter:wght@400;500;600&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#005EB8",
+              "on-primary": "#ffffff",
+              "background": "#f9f9ff",
+              "surface": "#ffffff",
+              "on-surface": "#111c2d",
+              "error": "#ba1a1a",
+              "warning-amber": "#FFB300",
+              "action-orange": "#F57C00"
+            },
+            fontFamily: {
+              "headline": ["Noto Serif SC"],
+              "body": ["Inter"],
+              "label": ["Public Sans"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<link href="../css/common.css" rel="stylesheet"/>
+</head>
+<body class="bg-background text-on-surface min-h-screen">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 right-0 h-16 bg-white border-b border-slate-200 flex justify-between items-center px-6 z-50">
+<div class="flex items-center gap-4">
+<span class="text-xl font-bold text-primary font-headline">上海市第六人民医院</span>
+<div class="ml-8 relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-400">search</span>
+<input class="pl-10 pr-4 py-1.5 bg-slate-50 border-none rounded-lg text-sm w-80 focus:ring-2 focus:ring-primary/20" placeholder="搜索患者、病例或知识库..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-slate-600 hover:bg-slate-50 p-2 rounded-full transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<div class="flex items-center gap-3 pl-4 border-l border-slate-200">
+<div class="text-right">
+<p class="text-xs font-bold text-on-surface">李医生</p>
+<p class="text-[10px] text-slate-500">泌尿外科 主任医师</p>
+</div>
+<img alt="Doctor's Profile" class="w-8 h-8 rounded-full border border-slate-200" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0JhftLh6geeJ1DOhmQ8AKE8nK1HfmwZVcWu72m3HdUP4EWqfYSsQxILw7ewXtMpk2tEuRfv44ltIQUsJTW7W-drbYR3DtOupfQJuYWTLyR5dwCkNYFhx9eNk2TgCyYPgtPdnh7yiBtFfFnJ1iL93juBXNVhOKFQGFZ30ds3z5tb31g6KCXG5JRf7geoNfxMpoxwp4-c6DBi5ha-JJuZSMNUUhcH8BYmLppN61Ew6u0vlbGhWwIE3V05zcgLUzyTi2MO3byOB0wINb"/>
+</div>
+</div>
+</header>
+
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-64px)] w-64 bg-slate-50 border-r border-slate-200 flex flex-col z-40">
+<div class="p-6">
+<h2 class="text-lg font-bold text-primary font-headline">临床管理系统</h2>
+<p class="text-xs text-slate-500">Healthcare Dashboard</p>
+</div>
+<nav class="flex-1 px-3 space-y-1 overflow-y-auto">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200 transition-colors" href="../index.html">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-sm font-label">总览工作台</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200 transition-colors" href="./patient-query.html">
+<span class="material-symbols-outlined" data-icon="person_search">person_search</span>
+<span class="text-sm font-label">患者查询</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200 transition-colors" href="./risk-tasks.html">
+<span class="material-symbols-outlined" data-icon="warning">warning</span>
+<span class="text-sm font-label">风险任务中心</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-blue-50 text-primary font-bold border-r-4 border-primary" href="./rule-adjustment.html">
+<span class="material-symbols-outlined" data-icon="settings_input_component">settings_input_component</span>
+<span class="text-sm font-label">规则调整中心</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200 transition-colors" href="./relationship-graph.html">
+<span class="material-symbols-outlined" data-icon="hub">hub</span>
+<span class="text-sm font-label">关系图谱与洞察</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200 transition-colors" href="./quality-control.html">
+<span class="material-symbols-outlined" data-icon="fact_check">fact_check</span>
+<span class="text-sm font-label">智能质控</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200 transition-colors" href="./knowledge-training.html">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+<span class="text-sm font-label">知识训练</span>
+</a>
+</nav>
+</aside>
+
+<!-- Main Content -->
+<main class="ml-64 mt-16 p-8 max-w-[1600px]">
+<!-- Header Section -->
+<div class="mb-8">
+<h1 class="text-2xl font-bold text-on-surface font-headline mb-1">规则调整中心 (Rule Adjustment Center)</h1>
+<p class="text-slate-500 text-sm">基于临床指南和专家经验，动态调整前列腺癌（恩扎卢胺）业务规则。</p>
+</div>
+
+<!-- Unified Action & Filter Bar -->
+<div class="bg-white border-b border-slate-200 px-8 py-3.5 flex items-center justify-between mb-6">
+<!-- Left: Filters -->
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<span class="text-xs font-bold text-slate-500 uppercase tracking-wider label-text">病种:</span>
+<select class="text-sm border-slate-200 rounded-lg focus:ring-primary/20 py-1.5 pr-8 pl-3 bg-slate-50 border shadow-sm">
+<option>前列腺癌 (PCa)</option>
+<option>肾透明细胞癌</option>
+<option>膀胱癌</option>
+</select>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-bold text-slate-500 uppercase tracking-wider label-text">治疗阶段:</span>
+<select class="text-sm border-slate-200 rounded-lg focus:ring-primary/20 py-1.5 pr-8 pl-3 bg-slate-50 border shadow-sm">
+<option>mCRPC (恩扎卢胺)</option>
+<option>首轮治疗</option>
+<option>长期随访</option>
+</select>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-bold text-slate-500 uppercase tracking-wider label-text">策略类型:</span>
+<select class="text-sm border-slate-200 rounded-lg focus:ring-primary/20 py-1.5 pr-8 pl-3 bg-slate-50 border shadow-sm">
+<option>随访监测</option>
+<option>不良反应</option>
+<option>用药禁忌</option>
+</select>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-bold text-slate-500 uppercase tracking-wider label-text">状态:</span>
+<div class="flex bg-slate-100 p-0.5 rounded-lg border border-slate-200">
+<button class="px-3 py-1 bg-white text-primary text-xs font-bold rounded shadow-sm">全部</button>
+<button class="px-3 py-1 text-slate-500 text-xs font-medium hover:text-slate-700">待审核</button>
+<button class="px-3 py-1 text-slate-500 text-xs font-medium hover:text-slate-700">已发布</button>
+</div>
+</div>
+<button class="flex items-center gap-1.5 px-3 py-1.5 text-slate-500 hover:text-primary transition-colors text-xs font-semibold">
+<span class="material-symbols-outlined text-sm" data-icon="restart_alt">restart_alt</span>
+                重置
+            </button>
+</div>
+<!-- Right: View Switch & Primary Action -->
+<div class="flex items-center gap-4">
+<div class="flex items-center bg-slate-100 rounded-lg p-0.5 border border-slate-200">
+<button class="p-1.5 px-3 bg-white shadow-sm rounded text-primary text-xs font-bold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm" data-icon="list">list</span> 列表
+                </button>
+<button class="p-1.5 px-3 text-slate-500 text-xs font-medium hover:text-slate-700 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm" data-icon="account_tree">account_tree</span> 拓扑
+                </button>
+</div>
+<button onclick="openRuleModal()" class="px-5 py-2 bg-[#005EB8] text-white rounded-lg text-sm font-bold shadow-md hover:opacity-90 transition-all flex items-center gap-2 active:scale-95">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+                新建规则
+            </button>
+</div>
+</div>
+
+<!-- Main Panel: Rule Card List -->
+<section class="bg-surface-container-lowest overflow-y-auto">
+<div class="max-w-7xl mx-auto">
+<div class="mb-8">
+<h2 class="text-2xl font-bold text-on-surface">前列腺癌 (mCRPC) 临床路径规则库</h2>
+<p class="text-slate-500 text-sm mt-1">基于 CSCO 2023 及 NCCN 指南配置的针对恩扎卢胺治疗患者的标准化路径，已关联 12 条核心临床规则</p>
+</div>
+
+<!-- Rule Cards Grid -->
+<div class="grid grid-cols-1 gap-6">
+<!-- Card 1: Follow-up Frequency -->
+<div class="bg-white border border-slate-200 rounded-xl overflow-hidden hover:shadow-lg hover:border-primary/30 transition-all group">
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-blue-50 rounded-lg flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+</div>
+<div>
+<h3 class="text-lg font-bold group-hover:text-primary transition-colors">随访监测频率调整规则</h3>
+<p class="text-xs text-slate-400 label-text">最后更新: 2023-10-24 | 负责人: 泌尿外科组</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="bg-green-100 text-green-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">已发布</span>
+<span class="bg-blue-100 text-blue-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">Version 2.4.1</span>
+</div>
+</div>
+<div class="grid grid-cols-4 gap-6 py-4 border-y border-slate-50">
+<div>
+<span class="text-[11px] text-slate-400 label-text block mb-1">目标人群</span>
+<p class="text-sm font-semibold">mCRPC (恩扎卢胺治疗中)</p>
+</div>
+<div>
+<span class="text-[11px] text-slate-400 label-text block mb-1">当前频率</span>
+<p class="text-sm font-bold text-primary">每 4 周 / 1 次 (PSA)</p>
+</div>
+<div class="col-span-2">
+<span class="text-[11px] text-slate-400 label-text block mb-1">核心逻辑摘要</span>
+<p class="text-sm text-slate-600 line-clamp-1 italic">"针对接受新型内分泌治疗患者，需每4-8周监测PSA，若PSA翻倍时间 &lt; 6个月需缩短至2周..."</p>
+</div>
+</div>
+<div class="flex justify-between items-center mt-4">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full border-2 border-white bg-slate-200 flex items-center justify-center text-[10px] font-bold">L</div>
+<div class="w-6 h-6 rounded-full border-2 border-white bg-blue-200 flex items-center justify-center text-[10px] font-bold">W</div>
+<div class="px-3 text-[10px] text-slate-400 flex items-center">3位专家已确认</div>
+</div>
+<div class="flex gap-2">
+<button class="text-sm font-bold text-slate-500 px-4 py-1.5 hover:bg-slate-50 rounded-lg transition-colors">查看详情</button>
+<button onclick="openRuleModal()" class="text-sm font-bold text-primary px-4 py-1.5 bg-primary/10 hover:bg-primary/20 rounded-lg transition-colors">调整参数</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Card 2: Adverse Reaction Monitoring -->
+<div class="bg-white border border-slate-200 rounded-xl overflow-hidden hover:shadow-lg hover:border-warning-amber/30 transition-all group">
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-amber-50 rounded-lg flex items-center justify-center text-warning-amber">
+<span class="material-symbols-outlined" data-icon="monitoring">monitoring</span>
+</div>
+<div>
+<h3 class="text-lg font-bold group-hover:text-warning-amber transition-colors">不良反应监测逻辑 (恩扎卢胺)</h3>
+<p class="text-xs text-slate-400 label-text">最后更新: 2023-11-05 | 负责人: 药剂科</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="bg-orange-100 text-orange-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">待审核</span>
+<span class="bg-slate-100 text-slate-500 text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">Version 1.1.0</span>
+</div>
+</div>
+<div class="grid grid-cols-4 gap-6 py-4 border-y border-slate-50">
+<div>
+<span class="text-[11px] text-slate-400 label-text block mb-1">目标人群</span>
+<p class="text-sm font-semibold">恩扎卢胺首轮治疗患者</p>
+</div>
+<div>
+<span class="text-[11px] text-slate-400 label-text block mb-1">当前频率</span>
+<p class="text-sm font-bold text-warning-amber">实时触发 + 每 2 周随访</p>
+</div>
+<div class="col-span-2">
+<span class="text-[11px] text-slate-400 label-text block mb-1">核心逻辑摘要</span>
+<p class="text-sm text-slate-600 line-clamp-1 italic">"监测疲劳、癫痫、高血压风险。若BP &gt; 160/100mmHg，自动触发心血管内科协同..."</p>
+</div>
+</div>
+<div class="flex justify-between items-center mt-4">
+<div class="flex items-center gap-2">
+<span class="flex h-2 w-2 rounded-full bg-warning-amber"></span>
+<span class="text-[11px] text-slate-500 font-medium">涉及临床干预逻辑</span>
+</div>
+<div class="flex gap-2">
+<button class="text-sm font-bold text-slate-500 px-4 py-1.5 hover:bg-slate-50 rounded-lg transition-colors">查看详情</button>
+<button onclick="openRuleModal()" class="text-sm font-bold text-primary px-4 py-1.5 bg-primary/10 hover:bg-primary/20 rounded-lg transition-colors">调整参数</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Card 3: Medication Taboos -->
+<div class="bg-white border border-slate-200 rounded-xl overflow-hidden hover:shadow-lg hover:border-error/30 transition-all group">
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-red-50 rounded-lg flex items-center justify-center text-error">
+<span class="material-symbols-outlined" data-icon="block">block</span>
+</div>
+<div>
+<h3 class="text-lg font-bold group-hover:text-error transition-colors">联合用药禁忌逻辑 (CYP 诱导)</h3>
+<p class="text-xs text-slate-400 label-text">最后更新: 2023-09-12 | 负责人: 药事委员会</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="bg-green-100 text-green-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">已发布</span>
+<span class="bg-red-100 text-red-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">Version 3.0.2</span>
+</div>
+</div>
+<div class="grid grid-cols-4 gap-6 py-4 border-y border-slate-50">
+<div>
+<span class="text-[11px] text-slate-400 label-text block mb-1">目标人群</span>
+<p class="text-sm font-semibold">长期合并用药 mCRPC 患者</p>
+</div>
+<div>
+<span class="text-[11px] text-slate-400 label-text block mb-1">当前频率</span>
+<p class="text-sm font-bold text-error">医嘱下达时即时校验</p>
+</div>
+<div class="col-span-2">
+<span class="text-[11px] text-slate-400 label-text block mb-1">核心逻辑摘要</span>
+<p class="text-sm text-slate-600 line-clamp-1 italic">"恩扎卢胺为CYP3A4强诱导剂，严禁与华法林、奥普唑仑等合用，触发自动阻断提示..."</p>
+</div>
+</div>
+<div class="flex justify-between items-center mt-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-xs text-error" data-icon="priority_high">priority_high</span>
+<span class="text-[11px] text-error font-bold">强制执行规则</span>
+</div>
+<div class="flex gap-2">
+<button class="text-sm font-bold text-slate-500 px-4 py-1.5 hover:bg-slate-50 rounded-lg transition-colors">查看详情</button>
+<button onclick="openRuleModal()" class="text-sm font-bold text-primary px-4 py-1.5 bg-primary/10 hover:bg-primary/20 rounded-lg transition-colors">调整参数</button>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+</main>
+
+<!-- Full Page Modal Overlay -->
+<div id="ruleModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-slate-900/40 backdrop-blur-custom p-6 md:p-12">
+<!-- Large Modal -->
+<div class="bg-white w-full max-w-6xl max-h-full rounded-[2rem] shadow-2xl overflow-hidden flex flex-col animate-scale-in">
+<!-- Modal Header -->
+<header class="px-10 py-7 border-b border-slate-100 flex items-center justify-between bg-white sticky top-0 z-10">
+<div class="flex items-center gap-5">
+<div class="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">psychology</span>
+</div>
+<div>
+<h2 class="text-2xl font-bold text-on-surface font-headline tracking-tight">AI 规则进化中心</h2>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="text-xs font-bold text-primary bg-primary/5 px-2 py-0.5 rounded label-text">临床逻辑演进</span>
+<span class="text-xs text-slate-400 label-text">前列腺癌 (PCa) · PSA 监测频率</span>
+</div>
+</div>
+</div>
+<button onclick="closeRuleModal()" class="w-10 h-10 flex items-center justify-center rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-all">
+<span class="material-symbols-outlined">close</span>
+</button>
+</header>
+
+<!-- Modal Body (Scrollable) -->
+<div class="flex-1 overflow-y-auto bg-slate-50/30">
+<div class="p-10 space-y-10 max-w-5xl mx-auto">
+<!-- Section 1: Doctor Input -->
+<section>
+<div class="flex items-center justify-between mb-4">
+<h3 class="flex items-center gap-2.5 text-lg font-bold text-slate-800">
+<span class="material-symbols-outlined text-primary">chat_bubble</span>
+                            医生专业建议 (自然语言反馈)
+                        </h3>
+<span class="text-[11px] font-bold text-slate-400 bg-white border border-slate-200 px-3 py-1 rounded-full uppercase tracking-wider label-text">Natural Language Input</span>
+</div>
+<div class="relative bg-white border border-slate-200 rounded-2xl shadow-sm focus-within:ring-2 focus-within:ring-primary/10 focus-within:border-primary transition-all overflow-hidden">
+<textarea class="w-full h-40 p-6 text-base text-slate-700 bg-transparent border-none outline-none resize-none placeholder-slate-300 leading-relaxed" placeholder="请输入您的临床调整建议...">针对高骨转移负荷的患者，建议将PSA监测频率提高到每2周一次，以确保能更敏感地捕捉生化进展信号。</textarea>
+<div class="absolute bottom-4 right-4 flex items-center gap-3">
+<span class="text-xs text-slate-400">已自动保存草稿</span>
+<button class="bg-primary text-white text-sm px-6 py-2.5 rounded-full font-bold shadow-lg shadow-primary/20 hover:shadow-xl hover:-translate-y-0.5 transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">auto_awesome</span>
+                                重新解析逻辑
+                            </button>
+</div>
+</div>
+</section>
+
+<!-- Section 2: AI Intent Analysis -->
+<section class="bg-white rounded-[2rem] border border-slate-200 shadow-sm overflow-hidden">
+<div class="bg-slate-900 px-8 py-5 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-blue-400" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<h3 class="text-sm font-bold text-white uppercase tracking-widest label-text">AI 意图解析结果 (Intent Mapping)</h3>
+</div>
+<div class="flex items-center gap-1.5">
+<div class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+<span class="text-[10px] text-slate-400 font-bold uppercase">Confidence Score: 98%</span>
+</div>
+</div>
+<div class="p-8 grid grid-cols-1 md:grid-cols-2 gap-10">
+<!-- Dimension -->
+<div class="space-y-4">
+<div class="flex flex-col">
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest label-text mb-2">调整维度</span>
+<div class="flex items-center gap-4 p-4 bg-slate-50 rounded-2xl border border-slate-100">
+<div class="w-12 h-12 rounded-xl bg-white flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-primary">monitoring</span>
+</div>
+<div>
+<p class="font-bold text-slate-900">随访频率 (PSA)</p>
+<p class="text-xs text-slate-500">Prostate-Specific Antigen Tracking</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Logic Change -->
+<div class="space-y-4">
+<div class="flex flex-col">
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest label-text mb-2">变更逻辑</span>
+<div class="flex items-center justify-between gap-4 p-4 bg-primary/5 rounded-2xl border border-primary/10">
+<div class="text-center flex-1">
+<p class="text-[10px] text-slate-400 uppercase font-bold mb-1">当前</p>
+<p class="text-slate-500 font-medium line-through">4 周 / 次</p>
+</div>
+<div class="text-primary">
+<span class="material-symbols-outlined text-3xl">trending_flat</span>
+</div>
+<div class="text-center flex-1">
+<p class="text-[10px] text-primary uppercase font-bold mb-1">拟调整</p>
+<p class="text-primary font-black text-xl">2 周 / 次</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Conditions -->
+<div class="md:col-span-2 space-y-4 pt-4 border-t border-slate-100">
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest label-text">触发条件 (Target Conditions)</span>
+<div class="flex flex-wrap items-center gap-3">
+<div class="flex items-center gap-2 px-4 py-2 bg-blue-50 border border-blue-100 rounded-xl">
+<span class="material-symbols-outlined text-blue-600 text-sm">clinical_notes</span>
+<span class="text-sm font-bold text-blue-800">转移性去势抵抗性前列腺癌 (mCRPC)</span>
+</div>
+<span class="text-slate-300 font-light text-xl">+</span>
+<div class="flex items-center gap-2 px-4 py-2 bg-amber-50 border border-amber-100 rounded-xl">
+<span class="material-symbols-outlined text-warning-amber text-sm">visibility</span>
+<span class="text-sm font-bold text-amber-800">高骨转移负荷 (Volume &gt; 4)</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Section 3: Impact Explanation -->
+<section class="bg-slate-50 rounded-2xl p-6 border border-slate-200 flex gap-5">
+<div class="w-12 h-12 rounded-full bg-white flex items-center justify-center shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-slate-400">info</span>
+</div>
+<div class="space-y-2">
+<h4 class="font-bold text-slate-800">预期影响范围评估</h4>
+<p class="text-sm text-slate-600 leading-relaxed">
+                                该调整预计将影响约 <span class="font-bold text-primary">342 位患者</span> 的随访频率设置。基于当前队列数据，预计可提前 <span class="font-bold text-warning-amber">7-10 天</span> 发现生化复发信号，但可能增加约 <span class="font-bold text-error">15%</span> 的随访工作量。
+                            </p>
+</div>
+</section>
+</div>
+</div>
+
+<!-- Modal Footer -->
+<footer class="px-10 py-6 bg-white border-t border-slate-100 flex justify-between items-center">
+<div class="flex items-center gap-4">
+<button class="text-sm font-bold text-slate-500 hover:text-slate-700 transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined">history</span>
+                            查看历史版本
+                        </button>
+<button class="text-sm font-bold text-slate-500 hover:text-slate-700 transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined">download</span>
+                            导出变更报告
+                        </button>
+</div>
+<div class="flex items-center gap-3">
+<button onclick="closeRuleModal()" class="px-6 py-2.5 text-slate-500 hover:bg-slate-50 rounded-lg text-sm font-bold transition-colors">
+                            取消
+                        </button>
+<button class="px-8 py-2.5 bg-primary text-white rounded-lg text-sm font-bold shadow-lg hover:bg-primary/90 transition-all flex items-center gap-2">
+<span class="material-symbols-outlined">check</span>
+                            提交审核
+                        </button>
+</div>
+</footer>
+</div>
+</div>
+
+<style>
+    .backdrop-blur-custom { backdrop-filter: blur(8px); }
+    @keyframes scaleIn { from { transform: scale(0.98); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .animate-scale-in { animation: scaleIn 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+</style>
+
+<script>
+    function openRuleModal() {
+        document.getElementById('ruleModal').classList.remove('hidden');
+        document.getElementById('ruleModal').classList.add('flex');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeRuleModal() {
+        document.getElementById('ruleModal').classList.add('hidden');
+        document.getElementById('ruleModal').classList.remove('flex');
+        document.body.style.overflow = 'auto';
+    }
+
+    // Close modal on outside click
+    document.getElementById('ruleModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeRuleModal();
+        }
+    });
+</script>
+</body>
+</html>
