@@ -294,3 +294,18 @@ document.addEventListener('keydown', function(e) {
         closePatientModal();
     }
 });
+
+// 智能工作台可折叠菜单功能
+document.addEventListener('DOMContentLoaded', function() {
+    const accordionButtons = document.querySelectorAll('.group button');
+
+    accordionButtons.forEach(button => {
+        button.addEventListener('click', function(e) {
+            const group = this.closest('.group');
+            if (group) {
+                // 切换 active 类
+                group.classList.toggle('active');
+            }
+        });
+    });
+});
