@@ -1,5 +1,11 @@
 const fs = require('fs');
 const path = require('path');
+const {
+    inspectAudioFile,
+    makeAudioFileId,
+    normalizeRelativePath,
+    parseAudioMetaFromMarkdown
+} = require('./recording-audio-meta');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
 const RECORDINGS_DIR = path.join(ROOT_DIR, 'recordings_20260323');
@@ -11,14 +17,12 @@ function readDirSorted(dirPath) {
         .sort((a, b) => a.name.localeCompare(b.name, 'zh-CN'));
 }
 
-function toWebUrl(absPath) {
-    const relativePath = path.relative(ROOT_DIR, absPath);
-    const encodedPath = relativePath
-        .split(path.sep)
+function toWebUrl(relativePath) {
+    return `/${String(relativePath || '')
+        .split('/')
+        .filter(Boolean)
         .map(segment => encodeURIComponent(segment))
-        .join('/');
-
-    return `/${encodedPath}`;
+        .join('/')}`;
 }
 
 function parsePatientId(baseName) {
@@ -27,7 +31,7 @@ function parsePatientId(baseName) {
 }
 
 function stripMarkdown(text) {
-    return text
+    return String(text || '')
         .replace(/\*\*(.*?)\*\*/g, '$1')
         .replace(/\*(.*?)\*/g, '$1')
         .replace(/`(.*?)`/g, '$1')
@@ -37,11 +41,11 @@ function stripMarkdown(text) {
 }
 
 function normalizeText(text) {
-    return text.replace(/\r\n/g, '\n');
+    return String(text || '').replace(/\r\n/g, '\n');
 }
 
 function parseSectionItems(sectionText) {
-    const lines = sectionText.split('\n');
+    const lines = normalizeText(sectionText).split('\n');
     const paragraphs = [];
     const items = [];
     let currentItem = null;
@@ -98,8 +102,7 @@ function parseMarkdownSections(markdown) {
         const heading = current[1].trim();
         const start = current.index + current[0].length;
         const end = next ? next.index : normalized.length;
-        const content = normalized.slice(start, end).trim();
-        sections[heading] = parseSectionItems(content);
+        sections[heading] = parseSectionItems(normalized.slice(start, end).trim());
     }
 
     return {
@@ -114,72 +117,91 @@ function pickSection(sections, prefix) {
     return key ? sections[key] : { paragraphs: [], items: [], text: '' };
 }
 
-function isSummaryCandidate(text) {
-    if (!text) {
-        return false;
-    }
-
-    return !/^未(?:提及|明确提及)/.test(text.trim());
+function findEvidenceSection(sections) {
+    const key = Object.keys(sections).find(name => /原文|证据/i.test(name));
+    return key ? sections[key] : { paragraphs: [], items: [], text: '' };
 }
 
 function cleanSummaryText(text) {
-    return text.trim().replace(/[；。]+$/g, '');
+    return String(text || '').trim().replace(/[;；。]+$/g, '');
 }
 
 function buildSummary(chiefComplaint, treatment, conclusion, plan) {
     const summaryParts = [];
 
     for (const section of [chiefComplaint, treatment, conclusion, plan]) {
-        if (!section) {
-            continue;
-        }
-
-        const candidates = section.items.length > 0 ? section.items : section.paragraphs;
+        const candidates = section && section.items.length > 0 ? section.items : (section ? section.paragraphs : []);
         for (const candidate of candidates) {
-            if (isSummaryCandidate(candidate) && summaryParts.length < 3) {
-                summaryParts.push(cleanSummaryText(candidate));
+            const cleaned = cleanSummaryText(candidate);
+            if (cleaned && !summaryParts.includes(cleaned)) {
+                summaryParts.push(cleaned);
+            }
+            if (summaryParts.length >= 3) {
+                return summaryParts.join('；');
             }
         }
     }
 
-    return summaryParts.length > 0 ? `${summaryParts.join('；')}。` : '暂无结构化摘要。';
+    return summaryParts.length > 0 ? summaryParts.join('；') : '暂无结构化摘要';
 }
 
 function inferDoctorName(groupName, parsedTitle) {
-    const titleParts = parsedTitle.split('|').map(part => part.trim()).filter(Boolean);
-    if (titleParts.length > 0) {
-        return titleParts[0];
-    }
-
-    const match = groupName.match(/^(.*?)(?:的|$)/);
-    return match ? match[1] : groupName;
+    const titleParts = String(parsedTitle || '').split('|').map(part => part.trim()).filter(Boolean);
+    return titleParts[0] || groupName;
 }
 
 function inferVisitType(groupName, parsedTitle, preface) {
-    const titleParts = parsedTitle.split('|').map(part => part.trim()).filter(Boolean);
-    if (titleParts.length > 1) {
+    const titleParts = String(parsedTitle || '').split('|').map(part => part.trim()).filter(Boolean);
+    if (titleParts[1]) {
         return titleParts[1];
     }
 
-    const prefaceText = preface.text || '';
-    if (prefaceText.includes('查房')) {
+    const source = `${groupName} ${preface.text || ''}`;
+    if (source.includes('查房')) {
         return '查房';
     }
-    if (prefaceText.includes('门诊')) {
-        return '门诊';
-    }
-    if (groupName.includes('查房')) {
-        return '查房';
-    }
-    if (groupName.includes('门诊')) {
+    if (source.includes('门诊')) {
         return '门诊';
     }
 
     return '未标注';
 }
 
+function resolveAudioFields(audioMeta, wavPath) {
+    const normalizedWavPath = wavPath
+        ? normalizeRelativePath(path.relative(ROOT_DIR, wavPath))
+        : normalizeRelativePath(audioMeta && audioMeta.cosKey ? audioMeta.cosKey : '');
+    const wavFileName = normalizedWavPath ? path.basename(normalizedWavPath) : '';
+    const wavStats = wavPath && fs.existsSync(wavPath) ? fs.statSync(wavPath) : null;
+    const audioInspection = wavPath && fs.existsSync(wavPath)
+        ? inspectAudioFile(wavPath)
+        : {
+            playable: true,
+            issueCode: '',
+            issueMessage: ''
+        };
+
+    return {
+        wavUrl: '',
+        wavPathRelative: normalizedWavPath,
+        wavFileName,
+        wavSize: wavStats ? wavStats.size : 0,
+        audioSource: 'cos',
+        audioBucket: audioMeta.bucket,
+        audioRegion: audioMeta.region,
+        cosKey: audioMeta.cosKey,
+        fileId: audioMeta.fileId || makeAudioFileId(audioMeta.bucket, audioMeta.cosKey),
+        audioEtag: audioMeta.etag || '',
+        audioUploadedAt: audioMeta.uploadedAt || '',
+        audioPlayable: audioInspection.playable,
+        audioIssueCode: audioInspection.issueCode,
+        audioIssueMessage: audioInspection.issueMessage
+    };
+}
+
 function parseRecord(groupName, mdPath, wavPath) {
-    const markdown = fs.readFileSync(mdPath, 'utf8');
+    const rawMarkdown = fs.readFileSync(mdPath, 'utf8');
+    const { audioMeta, markdown } = parseAudioMetaFromMarkdown(rawMarkdown);
     const parsed = parseMarkdownSections(markdown);
     const baseName = path.basename(mdPath, '.md');
     const patientId = parsePatientId(baseName);
@@ -194,11 +216,22 @@ function parseRecord(groupName, mdPath, wavPath) {
     const todo = pickSection(parsed.sections, '8.');
     const risks = pickSection(parsed.sections, '9.');
     const missingInfo = pickSection(parsed.sections, '10.');
-    const evidence = Object.keys(parsed.sections)
-        .find(name => name.includes('关键原文证据'));
-    const evidenceSection = evidence ? parsed.sections[evidence] : { items: [], paragraphs: [], text: '' };
+    const evidence = findEvidenceSection(parsed.sections);
     const mdStats = fs.statSync(mdPath);
-    const wavStats = fs.statSync(wavPath);
+    const normalizedMdPath = normalizeRelativePath(path.relative(ROOT_DIR, mdPath));
+    const hasCosAudio = Boolean(
+        audioMeta
+        && audioMeta.storage === 'cos'
+        && audioMeta.bucket
+        && audioMeta.region
+        && audioMeta.cosKey
+    );
+
+    if (!hasCosAudio) {
+        throw new Error(`missing COS audio metadata: ${normalizedMdPath}`);
+    }
+
+    const audioFields = resolveAudioFields(audioMeta, wavPath);
 
     return {
         patientId,
@@ -220,15 +253,12 @@ function parseRecord(groupName, mdPath, wavPath) {
         todo: todo.items,
         risks: risks.items,
         missingInfo: missingInfo.items,
-        evidence: evidenceSection.items,
-        mdUrl: toWebUrl(mdPath),
-        wavUrl: toWebUrl(wavPath),
-        mdPathRelative: path.relative(ROOT_DIR, mdPath).split(path.sep).join('/'),
-        wavPathRelative: path.relative(ROOT_DIR, wavPath).split(path.sep).join('/'),
+        evidence: evidence.items,
+        mdUrl: toWebUrl(normalizedMdPath),
+        mdPathRelative: normalizedMdPath,
         mdFileName: path.basename(mdPath),
-        wavFileName: path.basename(wavPath),
         mdUpdatedAt: mdStats.mtime.toISOString(),
-        wavSize: wavStats.size
+        ...audioFields
     };
 }
 
@@ -263,12 +293,12 @@ function buildRecordMap() {
             fileMap.get(baseName)[ext] = path.join(groupDir, file.name);
         }
 
-        for (const [baseName, pair] of fileMap.entries()) {
-            if (!pair['.md'] || !pair['.wav']) {
+        for (const pair of fileMap.values()) {
+            if (!pair['.md']) {
                 continue;
             }
 
-            const record = parseRecord(groupName, pair['.md'], pair['.wav']);
+            const record = parseRecord(groupName, pair['.md'], pair['.wav'] || null);
             recordsById[record.patientId] = record;
             orderedIds.push(record.patientId);
         }
@@ -288,9 +318,7 @@ function buildRecordMap() {
 function writeOutputs(recordMap) {
     fs.mkdirSync(path.dirname(OUTPUT_JSON), { recursive: true });
     fs.writeFileSync(OUTPUT_JSON, JSON.stringify(recordMap, null, 2), 'utf8');
-
-    const jsPayload = `window.patientRecordingMap = ${JSON.stringify(recordMap, null, 2)};\n`;
-    fs.writeFileSync(OUTPUT_JS, jsPayload, 'utf8');
+    fs.writeFileSync(OUTPUT_JS, `window.patientRecordingMap = ${JSON.stringify(recordMap, null, 2)};\n`, 'utf8');
 }
 
 function main() {

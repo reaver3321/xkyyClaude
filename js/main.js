@@ -79,6 +79,7 @@ const patientModalHTML = `
                                 <ul id="modalMissingInfo" class="space-y-3 text-sm text-slate-700"></ul>
                             </div>
                         </details>
+                        <p id="modalAudioStatus" class="mt-4 text-sm text-slate-500"></p>
                         <audio id="modalAudio" controls class="w-full mt-4" style="max-height: 40px;">
                             您的浏览器不支持音频播放。
                         </audio>
@@ -196,6 +197,73 @@ function resolvePatientRecord(patientRef) {
     }
 
     return map.recordsById[normalized] || null;
+}
+
+function buildCosAudioUrl(record) {
+    if (!record) {
+        return '';
+    }
+
+    if (record.wavUrl) {
+        return record.wavUrl;
+    }
+
+    if (!record.audioBucket || !record.audioRegion || !record.cosKey) {
+        return '';
+    }
+
+    const encodedKey = String(record.cosKey)
+        .split('/')
+        .filter(Boolean)
+        .map(segment => encodeURIComponent(segment))
+        .join('/');
+
+    return `https://${record.audioBucket}.cos.${record.audioRegion}.myqcloud.com/${encodedKey}`;
+}
+
+function prepareModalAudio(audioPlayer, record) {
+    if (!audioPlayer) {
+        return;
+    }
+
+    if (record && record.audioPlayable === false) {
+        audioPlayer.pause();
+        audioPlayer.removeAttribute('src');
+        audioPlayer.load();
+        audioPlayer.preload = 'none';
+        audioPlayer.dataset.audioUrl = '';
+        audioPlayer.dataset.audioReady = 'false';
+        audioPlayer.classList.add('hidden');
+        return;
+    }
+
+    audioPlayer.classList.remove('hidden');
+    const audioUrl = buildCosAudioUrl(record);
+
+    audioPlayer.pause();
+    audioPlayer.removeAttribute('src');
+    audioPlayer.load();
+    audioPlayer.preload = 'none';
+    audioPlayer.dataset.audioUrl = audioUrl;
+    audioPlayer.dataset.audioReady = 'false';
+
+    if (!audioUrl) {
+        return;
+    }
+
+    const hydrateAudioSource = () => {
+        if (audioPlayer.dataset.audioReady === 'true') {
+            return;
+        }
+
+        audioPlayer.src = audioPlayer.dataset.audioUrl;
+        audioPlayer.dataset.audioReady = 'true';
+        audioPlayer.load();
+    };
+
+    audioPlayer.addEventListener('pointerdown', hydrateAudioSource, { once: true });
+    audioPlayer.addEventListener('focus', hydrateAudioSource, { once: true });
+    audioPlayer.addEventListener('play', hydrateAudioSource, { once: true });
 }
 
 function escapeHtml(value) {
@@ -346,15 +414,18 @@ function populateRecordModal(record) {
     document.getElementById('modalCaseLabel').textContent = record.label || record.baseName || record.patientId || '--';
     document.getElementById('modalScene').textContent = record.scene || '暂无就诊场景说明。';
     document.getElementById('modalMdPath').textContent = record.mdPathRelative || '--';
-    document.getElementById('modalWavPath').textContent = record.wavPathRelative || '--';
+    document.getElementById('modalWavPath').textContent = record.fileId || record.cosKey || record.wavPathRelative || '--';
     document.getElementById('modalAudioFile').textContent = record.wavFileName || '--';
     document.getElementById('modalAudioSize').textContent = formatAudioSize(record.wavSize);
+    document.getElementById('modalAudioStatus').textContent = record.audioPlayable === false
+        ? (record.audioIssueMessage || '当前录音不可播放。')
+        : (record.audioSource === 'cos' ? '音频将从 COS 对象存储加载。' : '音频将从本地文件加载。');
+    document.getElementById('modalAudioStatus').className = record.audioPlayable === false
+        ? 'mt-4 text-sm text-red-600'
+        : 'mt-4 text-sm text-slate-500';
 
     const audioPlayer = document.getElementById('modalAudio');
-    if (audioPlayer) {
-        audioPlayer.src = record.wavUrl || '';
-        audioPlayer.load();
-    }
+    prepareModalAudio(audioPlayer, record);
 
     renderSectionList('modalConclusion', record.conclusion, {
         emptyText: '当前 MD 未抽取到“医生判断/初步结论”。',

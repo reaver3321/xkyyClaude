@@ -1,4 +1,4 @@
-const SHOW_ALL_PATIENTS = false;
+const SHOW_ALL_PATIENTS = true;
 const SAMPLE_PATIENT_IDS = ['29426', '29427', '29428', '29431', '29461', '29464'];
 
 function queryEscapeHtml(value) {
