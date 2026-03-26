@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>测试媒体文件</title>
+    <meta charset="utf-8">
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; max-width: 800px; margin: 0 auto; }
+        h1 { color: #333; }
+        h2 { color: #666; margin-top: 30px; }
+        #mdContent { border: 1px solid #ccc; padding: 15px; min-height: 200px; background: #f9f9f9; border-radius: 8px; }
+        #audioStatus { font-weight: bold; margin-top: 10px; }
+        .success { color: green; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <h1>🧪 媒体文件测试页面</h1>
+    
+    <h2>🎵 音频测试（患者29427）</h2>
+    <audio id="audioTest" controls style="width: 100%; max-width: 500px;">
+        <source src="data/patients/29427/recording.wav" type="audio/wav">
+        您的浏览器不支持音频播放。
+    </audio>
+    <p id="audioStatus">状态: ⏳ 加载中...</p>
+    
+    <h2>📄 Markdown文档测试（患者29427）</h2>
+    <div id="mdContent">
+        ⏳ 加载中...
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script>
+        console.log('开始测试...');
+        
+        // 测试音频
+        const audio = document.getElementById('audioTest');
+        const audioStatus = document.getElementById('audioStatus');
+        
+        audio.addEventListener('loadedmetadata', () => {
+            const duration = Math.round(audio.duration);
+            audioStatus.textContent = '✅ 音频加载成功！时长: ' + duration + '秒';
+            audioStatus.className = 'success';
+            console.log('音频时长:', duration, '秒');
+        });
+        
+        audio.addEventListener('canplay', () => {
+            if (audioStatus.textContent.includes('加载中')) {
+                audioStatus.textContent = '✅ 音频可以播放！';
+                audioStatus.className = 'success';
+            }
+        });
+        
+        audio.addEventListener('error', (e) => {
+            console.error('音频错误:', e);
+            audioStatus.textContent = '❌ 音频加载失败 - ' + (e.message || '未知错误');
+            audioStatus.className = 'error';
+        });
+        
+        // 测试Markdown
+        fetch('data/patients/29427/analysis.md')
+            .then(response => {
+                console.log('Fetch响应:', response.status);
+                if (response.ok) {
+                    return response.text();
+                }
+                throw new Error('HTTP ' + response.status);
+            })
+            .then(markdownText => {
+                console.log('Markdown内容长度:', markdownText.length);
+                const html = marked.parse(markdownText);
+                document.getElementById('mdContent').innerHTML = html;
+                console.log('Markdown渲染完成');
+            })
+            .catch(error => {
+                console.error('Markdown错误:', error);
+                document.getElementById('mdContent').innerHTML = 
+                    '<p style="color: red;">❌ 错误: ' + error.message + '</p>';
+            });
+    </script>
+</body>
+</html>
