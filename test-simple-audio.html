@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8"/>
+    <title>简单音频测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .test-box {
+            border: 2px solid #005EB8;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            background: #f0f8ff;
+        }
+        .success {
+            color: green;
+            font-weight: bold;
+        }
+        .error {
+            color: red;
+            font-weight: bold;
+        }
+        button {
+            background: #005EB8;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+        }
+        button:hover {
+            background: #004a94;
+        }
+        audio {
+            width: 100%;
+            margin: 10px 0;
+        }
+        #console {
+            background: #f5f5f5;
+            border: 1px solid #ddd;
+            padding: 10px;
+            margin: 10px 0;
+            font-family: monospace;
+            font-size: 12px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎵 音频功能测试页面</h1>
+
+    <div class="test-box">
+        <h2>测试 1: 检查音频文件是否存在</h2>
+        <button onclick="checkAudioFile()">检查文件</button>
+        <div id="fileCheckResult"></div>
+    </div>
+
+    <div class="test-box">
+        <h2>测试 2: 直接播放音频</h2>
+        <p>路径: ../data/patients/29461/recording.wav</p>
+        <audio id="audio1" controls>
+            <source src="../data/patients/29461/recording.wav" type="audio/wav">
+            您的浏览器不支持音频播放。
+        </audio>
+    </div>
+
+    <div class="test-box">
+        <h2>测试 3: JavaScript 动态加载</h2>
+        <button onclick="loadAudioWithJS()">使用 JavaScript 加载</button>
+        <audio id="audio2" controls></audio>
+        <div id="jsLoadResult"></div>
+    </div>
+
+    <div class="test-box">
+        <h2>测试 4: 模拟患者弹窗</h2>
+        <button onclick="simulatePatientModal()">模拟患者 29461 弹窗</button>
+        <div id="modalSimulator"></div>
+    </div>
+
+    <div class="test-box">
+        <h2>控制台输出</h2>
+        <div id="console"></div>
+        <button onclick="clearConsole()">清空</button>
+    </div>
+
+    <script>
+        function log(message) {
+            const consoleDiv = document.getElementById('console');
+            const time = new Date().toLocaleTimeString();
+            consoleDiv.innerHTML += `[${time}] ${message}<br>`;
+            consoleDiv.scrollTop = consoleDiv.scrollHeight;
+            console.log(message);
+        }
+
+        async function checkAudioFile() {
+            const resultDiv = document.getElementById('fileCheckResult');
+            resultDiv.innerHTML = '检查中...';
+            log('🔍 开始检查音频文件...');
+
+            try {
+                const response = await fetch('../data/patients/29461/recording.wav', { method: 'HEAD' });
+                if (response.ok) {
+                    const size = response.headers.get('Content-Length');
+                    const type = response.headers.get('Content-Type');
+                    resultDiv.innerHTML = `<span class="success">✅ 文件存在！</span><br>大小: ${(size / 1024 / 1024).toFixed(2)} MB<br>类型: ${type}`;
+                    log(`✅ 文件检查成功！大小: ${(size / 1024 / 1024).toFixed(2)} MB`);
+                } else {
+                    resultDiv.innerHTML = `<span class="error">❌ 文件无法访问: ${response.status}</span>`;
+                    log(`❌ 文件访问失败: ${response.status}`);
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<span class="error">❌ 错误: ${error.message}</span>`;
+                log(`❌ 错误: ${error.message}`);
+            }
+        }
+
+        function loadAudioWithJS() {
+            log('🎵 使用 JavaScript 加载音频...');
+            const audio = document.getElementById('audio2');
+            const resultDiv = document.getElementById('jsLoadResult');
+
+            audio.src = '../data/patients/29461/recording.wav';
+            resultDiv.innerHTML = `<span class="success">✅ 音频已加载！</span><br>路径: ${audio.src}`;
+            log(`✅ 音频已加载: ${audio.src}`);
+        }
+
+        function simulatePatientModal() {
+            log('🎭 模拟患者弹窗...');
+            const modalDiv = document.getElementById('modalSimulator');
+
+            const patient = {
+                name: '29461',
+                hasRecording: true,
+                recordingPath: '../data/patients/29461/recording.wav',
+                recordingDate: '2024-03-25',
+                recordingDuration: '约3分钟',
+                recordingType: '医患对话'
+            };
+
+            log(`👤 患者数据: ${JSON.stringify(patient)}`);
+
+            if (patient.hasRecording && patient.recordingPath) {
+                log('✅ 患者有录音');
+                modalDiv.innerHTML = `
+                    <div style="border: 2px solid #005EB8; padding: 15px; border-radius: 8px; margin-top: 10px;">
+                        <h3>🎤 医患对话录音</h3>
+                        <p style="font-size: 12px; color: #666;">
+                            录音日期: ${patient.recordingDate} | 时长: ${patient.recordingDuration} | 类型: ${patient.recordingType}
+                        </p>
+                        <audio id="modalAudio" controls style="width: 100%; margin-top: 10px;">
+                            <source src="${patient.recordingPath}" type="audio/wav">
+                            您的浏览器不支持音频播放。
+                        </audio>
+                    </div>
+                `;
+                log('✅ 弹窗已渲染');
+            } else {
+                log('⚠️ 患者没有录音');
+                modalDiv.innerHTML = '<span class="error">患者没有录音</span>';
+            }
+        }
+
+        function clearConsole() {
+            document.getElementById('console').innerHTML = '';
+        }
+
+        // 页面加载时自动运行测试
+        window.addEventListener('load', () => {
+            log('🚀 测试页面已加载');
+            log('📁 当前路径: ' + window.location.href);
+        });
+    </script>
+</body>
+</html>

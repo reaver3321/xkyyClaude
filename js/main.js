@@ -1,309 +1,524 @@
-// 主JavaScript文件 - 处理页面交互和弹窗功能
+const markedScript = document.createElement('script');
+markedScript.src = 'https://cdn.jsdelivr.net/npm/marked/marked.min.js';
+document.head.appendChild(markedScript);
 
-// 患者摘要弹窗HTML模板
 const patientModalHTML = `
-<div class="bg-white w-full max-w-6xl max-h-[90vh] rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-scale-in">
-    <!-- Modal Header -->
+<div class="bg-white w-full max-w-7xl max-h-[92vh] rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-scale-in">
     <header class="px-8 py-5 border-b border-slate-100 flex justify-between items-center bg-white sticky top-0 z-10">
         <div class="flex items-center gap-3">
             <span class="material-symbols-outlined text-blue-600">assignment_ind</span>
-            <h2 class="text-xl font-bold text-slate-900 headline-font">患者快速摘要页</h2>
+            <div>
+                <h2 class="text-xl font-bold text-slate-900 headline-font">患者摘要</h2>
+            </div>
         </div>
         <button onclick="closePatientModal()" class="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-full transition-all">
             <span class="material-symbols-outlined">close</span>
         </button>
     </header>
 
-    <!-- Scrollable Content -->
     <div class="flex-1 overflow-y-auto bg-slate-50/50">
-        <div class="p-8 space-y-8">
-            <!-- 1. 全景摘要区 -->
-            <section class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
-                    <div class="flex items-center gap-6">
-                        <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-primary to-blue-800 flex items-center justify-center text-white text-3xl font-bold shadow-lg">
-                            张
-                        </div>
-                        <div>
-                            <div class="flex items-center gap-3 mb-2">
-                                <h1 class="text-3xl font-bold text-slate-900 headline-font">张晓华</h1>
-                                <span class="px-3 py-1 rounded-full bg-red-100 text-red-700 text-xs font-bold ring-1 ring-red-200">高风险</span>
+        <div class="p-7 space-y-6">
+            <section class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-5">
+                <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+                    <div class="xl:col-span-7">
+                        <div class="flex items-start gap-5">
+                            <div id="modalAvatar" class="w-20 h-20 rounded-2xl bg-gradient-to-br from-blue-600 to-blue-800 flex items-center justify-center text-white text-3xl font-bold shadow-lg">
+                                29
                             </div>
-                            <div class="flex flex-wrap items-center gap-y-2 gap-x-4 text-sm text-slate-500">
-                                <span class="flex items-center gap-1"><span class="font-medium text-slate-700">ID:</span> 1029384756</span>
-                                <span class="w-1 h-1 rounded-full bg-slate-300"></span>
-                                <span>男 68岁</span>
-                                <span class="w-1 h-1 rounded-full bg-slate-300"></span>
-                                <span class="px-2 py-0.5 bg-blue-50 text-blue-700 rounded font-medium">转移性去势抵抗性前列腺癌 (mCRPC)</span>
-                                <span class="w-1 h-1 rounded-full bg-slate-300"></span>
-                                <span class="text-slate-700 font-medium">当前阶段：IV期维持治疗</span>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-3 mb-2 flex-wrap">
+                                    <h1 id="modalPatientName" class="text-3xl font-bold text-slate-900 headline-font">29461</h1>
+                                    <span id="modalVisitType" class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold ring-1 ring-blue-100">门诊</span>
+                                    <span id="modalSourceGroup" class="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-bold">韩主任的门诊</span>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-2 text-sm text-slate-500">
+                                    <span><span class="font-medium text-slate-700">患者ID:</span> <span id="modalPatientId">29461</span></span>
+                                    <span class="w-1 h-1 rounded-full bg-slate-300"></span>
+                                    <span><span class="font-medium text-slate-700">医生:</span> <span id="modalDoctor">韩主任</span></span>
+                                    <span class="w-1 h-1 rounded-full bg-slate-300"></span>
+                                    <span><span class="font-medium text-slate-700">录音时间:</span> <span id="modalRecordedAt">2026-03-23</span></span>
+                                    <span class="w-1 h-1 rounded-full bg-slate-300"></span>
+                                    <span><span class="font-medium text-slate-700">文件标签:</span> <span id="modalCaseLabel">023</span></span>
+                                </div>
+                                <p id="modalScene" class="mt-3 text-sm text-slate-600 leading-relaxed"></p>
                             </div>
                         </div>
                     </div>
-                    <div class="flex gap-4 border-l border-slate-100 pl-6 hidden lg:flex">
-                        <div class="text-right">
-                            <p class="text-[10px] text-slate-400 font-bold uppercase mb-1">主治医师</p>
-                            <p class="text-sm font-bold text-slate-800">陈建国 教授</p>
+
+                    <div class="xl:col-span-5">
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3">
+                            <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">文件 Mapping</p>
+                            <div class="space-y-2 text-xs text-slate-600 break-all">
+                                <p><span class="font-bold text-slate-700">Markdown:</span> <span id="modalMdPath"></span></p>
+                                <p><span class="font-bold text-slate-700">Audio:</span> <span id="modalWavPath"></span></p>
+                            </div>
                         </div>
-                        <div class="text-right">
-                            <p class="text-[10px] text-slate-400 font-bold uppercase mb-1">最后更新</p>
-                            <p class="text-sm font-bold text-slate-800">2023-10-24</p>
-                        </div>
+                    </div>
+                </div>
+
+                <div class="border-t border-slate-100 pt-5">
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-4">
+                        <details class="details-reset group">
+                            <summary class="cursor-pointer">
+                                <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+                                    <div class="flex flex-wrap items-center gap-x-5 gap-y-2 min-w-0">
+                                        <div class="flex items-center gap-2 min-w-0">
+                                            <span class="material-symbols-outlined text-blue-600 text-[18px]">mic</span>
+                                            <h3 class="text-sm font-bold text-slate-800">录音模块</h3>
+                                        </div>
+                                        <p class="text-xs text-slate-500"><span class="font-bold text-slate-700">录音文件:</span> <span id="modalAudioFile"></span></p>
+                                        <p class="text-xs text-slate-500"><span class="font-bold text-slate-700">大小:</span> <span id="modalAudioSize"></span></p>
+                                    </div>
+                                    <span class="flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-blue-700 transition-colors xl:shrink-0">
+                                        重要缺失项
+                                        <span class="material-symbols-outlined details-arrow text-slate-400 text-[18px]">expand_more</span>
+                                    </span>
+                                </div>
+                            </summary>
+                            <div class="pt-4 mt-4 border-t border-slate-100">
+                                <ul id="modalMissingInfo" class="space-y-3 text-sm text-slate-700"></ul>
+                            </div>
+                        </details>
+                        <audio id="modalAudio" controls class="w-full mt-4" style="max-height: 40px;">
+                            您的浏览器不支持音频播放。
+                        </audio>
                     </div>
                 </div>
             </section>
 
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                <!-- Left Column: Clinical Info -->
-                <div class="lg:col-span-2 space-y-8">
-                    <!-- 2. 本次摘要 -->
-                    <section>
-                        <h3 class="flex items-center gap-2 text-slate-800 font-bold mb-4">
-                            <span class="material-symbols-outlined text-blue-600 text-xl">subject</span>
-                            本次就诊摘要
-                        </h3>
-                        <div class="bg-blue-50/40 border border-blue-100 rounded-xl p-5">
-                            <p class="text-[15px] text-slate-700 leading-relaxed">
-                                患者今日诉腰骶部偶有钝痛，活动后稍有加重。PSA指标自4.2ng/mL升至5.1ng/mL，虽处于低位但增长趋势明显（Doubling Time缩短）。影像学提示L3椎体可疑新发转移灶。目前患者对恩扎卢胺耐受良好，未见明显乏力或胃肠道反应。
-                            </p>
+            <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+                <div class="xl:col-span-7 space-y-5">
+                    <section class="priority-panel priority-panel-blue priority-panel-view p-4">
+                        <div class="priority-panel-header">
+                            <div class="priority-panel-title">
+                                <span class="material-symbols-outlined priority-panel-icon">clinical_notes</span>
+                                <h3 class="priority-panel-heading">医生判断/初步结论</h3>
+                            </div>
                         </div>
+                        <ul id="modalConclusion" class="priority-list text-sm text-slate-700"></ul>
                     </section>
 
-                    <!-- 3. 关键问题与风险 -->
-                    <section>
-                        <h3 class="flex items-center gap-2 text-slate-800 font-bold mb-4">
-                            <span class="material-symbols-outlined text-red-500 text-xl">report_problem</span>
-                            关键问题与风险
-                        </h3>
-                        <div class="overflow-hidden border border-slate-200 rounded-xl bg-white">
-                            <table class="w-full text-left text-sm">
-                                <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 font-semibold">
-                                    <tr>
-                                        <th class="px-5 py-3">问题名称</th>
-                                        <th class="px-5 py-3">风险等级</th>
-                                        <th class="px-5 py-3">潜在影响</th>
-                                    </tr>
-                                </thead>
-                                <tbody class="divide-y divide-slate-100">
-                                    <tr>
-                                        <td class="px-5 py-4 font-medium text-slate-800">生化进展 (PSA上升)</td>
-                                        <td class="px-5 py-4"><span class="text-orange-600 font-bold">中等</span></td>
-                                        <td class="px-5 py-4 text-slate-600">提示一线治疗药物可能出现耐药萌芽</td>
-                                    </tr>
-                                    <tr>
-                                        <td class="px-5 py-4 font-medium text-slate-800">骨转移灶进展 (L3椎体)</td>
-                                        <td class="px-5 py-4"><span class="text-red-600 font-bold">高风险</span></td>
-                                        <td class="px-5 py-4 text-slate-600">骨折风险、脊髓压迫风险、疼痛加剧</td>
-                                    </tr>
-                                    <tr>
-                                        <td class="px-5 py-4 font-medium text-slate-800">代谢综合征风险</td>
-                                        <td class="px-5 py-4"><span class="text-slate-500 font-bold">低风险</span></td>
-                                        <td class="px-5 py-4 text-slate-600">ADT治疗相关心血管风险监测</td>
-                                    </tr>
-                                </tbody>
-                            </table>
+                    <section class="priority-panel priority-panel-red priority-panel-view p-4">
+                        <div class="priority-panel-header">
+                            <div class="priority-panel-title">
+                                <span class="material-symbols-outlined priority-panel-icon">warning</span>
+                                <h3 class="priority-panel-heading">风险信号</h3>
+                            </div>
                         </div>
+                        <ul id="modalRisks" class="priority-list text-sm text-slate-700"></ul>
                     </section>
 
-                    <!-- 6. 关键数据 (PSA 趋势) -->
-                    <section>
-                        <div class="flex items-center justify-between mb-4">
-                            <h3 class="flex items-center gap-2 text-slate-800 font-bold">
-                                <span class="material-symbols-outlined text-blue-600 text-xl">insights</span>
-                                关键临床指标趋势 (PSA)
-                            </h3>
-                            <span class="text-xs text-slate-400">最近6个月数据</span>
-                        </div>
-                        <div class="bg-white border border-slate-200 rounded-xl p-6 h-48 flex items-end justify-between gap-4">
-                            <!-- Mock Chart Visualization -->
-                            <div class="flex-1 flex flex-col items-center gap-2">
-                                <div class="w-full bg-blue-100 rounded-t-lg transition-all hover:bg-blue-200" style="height: 30%"></div>
-                                <span class="text-[10px] text-slate-400">05-24</span>
-                            </div>
-                            <div class="flex-1 flex flex-col items-center gap-2">
-                                <div class="w-full bg-blue-100 rounded-t-lg" style="height: 25%"></div>
-                                <span class="text-[10px] text-slate-400">06-24</span>
-                            </div>
-                            <div class="flex-1 flex flex-col items-center gap-2">
-                                <div class="w-full bg-blue-100 rounded-t-lg" style="height: 20%"></div>
-                                <span class="text-[10px] text-slate-400">07-24</span>
-                            </div>
-                            <div class="flex-1 flex flex-col items-center gap-2">
-                                <div class="w-full bg-blue-200 rounded-t-lg" style="height: 28%"></div>
-                                <span class="text-[10px] text-slate-400">08-24</span>
-                            </div>
-                            <div class="flex-1 flex flex-col items-center gap-2">
-                                <div class="w-full bg-blue-400 rounded-t-lg" style="height: 45%"></div>
-                                <span class="text-[10px] text-slate-400">09-24</span>
-                            </div>
-                            <div class="flex-1 flex flex-col items-center gap-2">
-                                <div class="w-full bg-blue-600 rounded-t-lg shadow-sm" style="height: 65%"></div>
-                                <span class="text-[10px] text-slate-800 font-bold">10-24</span>
-                            </div>
-                        </div>
-                        <div class="mt-4 grid grid-cols-2 gap-4">
-                            <div class="p-3 bg-white border border-slate-100 rounded-lg flex justify-between items-center">
-                                <span class="text-sm text-slate-500">ALP (碱性磷酸酶)</span>
-                                <span class="text-sm font-bold text-red-600">145 U/L ↑</span>
-                            </div>
-                            <div class="p-3 bg-white border border-slate-100 rounded-lg flex justify-between items-center">
-                                <span class="text-sm text-slate-500">血钙</span>
-                                <span class="text-sm font-bold text-slate-800">2.35 mmol/L</span>
-                            </div>
-                        </div>
+                    <section class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+                        <h3 class="flex items-center gap-2 text-slate-800 font-bold mb-4">
+                            <span class="material-symbols-outlined text-blue-600 text-xl">symptoms</span>
+                            主诉与核心症状
+                        </h3>
+                        <ul id="modalChiefComplaint" class="space-y-3 text-sm text-slate-700"></ul>
+                    </section>
+
+                    <section class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+                        <h3 class="flex items-center gap-2 text-slate-800 font-bold mb-4">
+                            <span class="material-symbols-outlined text-blue-600 text-xl">history</span>
+                            既往相关病史
+                        </h3>
+                        <ul id="modalHistory" class="space-y-3 text-sm text-slate-700"></ul>
+                    </section>
+
+                    <section class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+                        <h3 class="flex items-center gap-2 text-slate-800 font-bold mb-4">
+                            <span class="material-symbols-outlined text-slate-500 text-xl">history_edu</span>
+                            关键原文证据
+                        </h3>
+                        <div id="modalEvidence" class="space-y-3"></div>
                     </section>
                 </div>
 
-                <!-- Right Column: Actions & To-dos -->
-                <div class="space-y-8">
-                    <!-- 4. 本次处置 / 医生待办 -->
-                    <section class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
-                        <div class="bg-slate-900 text-white px-5 py-3 flex items-center gap-2">
-                            <span class="material-symbols-outlined text-blue-400 text-sm">checklist_rtl</span>
-                            <h3 class="text-xs font-bold uppercase tracking-widest">本次处置 / 医生待办</h3>
-                        </div>
-                        <div class="p-5 space-y-4">
-                            <div class="space-y-2">
-                                <p class="text-[10px] font-bold text-slate-400 uppercase">药物调整</p>
-                                <ul class="space-y-2">
-                                    <li class="flex items-start gap-3 text-sm">
-                                        <span class="material-symbols-outlined text-blue-600 text-[18px]">vaccines</span>
-                                        <span>继续 <span class="font-bold">恩扎卢胺</span> 160mg qd</span>
-                                    </li>
-                                    <li class="flex items-start gap-3 text-sm">
-                                        <span class="material-symbols-outlined text-blue-600 text-[18px]">add_circle</span>
-                                        <span>新增 <span class="font-bold">地舒单抗</span> 120mg sc q4w</span>
-                                    </li>
-                                </ul>
-                            </div>
-                            <div class="pt-4 border-t border-slate-100 space-y-2">
-                                <p class="text-[10px] font-bold text-slate-400 uppercase">检查安排</p>
-                                <div class="bg-slate-50 p-3 rounded-lg text-sm text-slate-700 font-medium">
-                                    预约下周一 全身骨显像 (ECT)
-                                </div>
-                            </div>
-                            <div class="pt-4 border-t border-slate-100 space-y-2">
-                                <p class="text-[10px] font-bold text-slate-400 uppercase">今日动作</p>
-                                <button class="w-full bg-primary text-white py-3 rounded-lg font-bold text-sm hover:bg-blue-800 transition-colors shadow-lg shadow-blue-100">
-                                    发起 MDT 多学科会诊
-                                </button>
+                <div class="xl:col-span-5 space-y-5">
+                    <section class="priority-panel priority-panel-indigo priority-panel-action p-4">
+                        <div class="priority-panel-header">
+                            <div class="priority-panel-title">
+                                <span class="material-symbols-outlined priority-panel-icon">event_note</span>
+                                <h3 class="priority-panel-heading">医嘱与下一步计划</h3>
                             </div>
                         </div>
+                        <ul id="modalPlan" class="priority-list text-sm text-slate-700"></ul>
                     </section>
 
-                    <!-- 5. 患者配合事项 -->
-                    <section class="bg-blue-600 text-white rounded-xl p-5 shadow-lg relative overflow-hidden">
-                        <span class="material-symbols-outlined absolute -right-4 -bottom-4 text-8xl opacity-10">volunteer_activism</span>
-                        <h3 class="font-bold mb-4 flex items-center gap-2">
-                            <span class="material-symbols-outlined text-sm">handshake</span>
-                            患者配合事项
+                    <section class="priority-panel priority-panel-orange priority-panel-action p-4">
+                        <div class="priority-panel-header">
+                            <div class="priority-panel-title">
+                                <span class="material-symbols-outlined priority-panel-icon">task_alt</span>
+                                <h3 class="priority-panel-heading">患者待办事项</h3>
+                            </div>
+                        </div>
+                        <ul id="modalTodo" class="priority-list text-sm text-slate-700"></ul>
+                    </section>
+
+                    <section class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+                        <h3 class="flex items-center gap-2 text-slate-800 font-bold mb-4">
+                            <span class="material-symbols-outlined text-blue-600 text-xl">monitor_heart</span>
+                            当前关键检查/结果
                         </h3>
-                        <ul class="space-y-3 relative z-10">
-                            <li class="flex gap-3 text-sm leading-snug">
-                                <span class="h-5 w-5 rounded-full bg-white/20 flex items-center justify-center shrink-0 text-[10px] font-bold">1</span>
-                                <span>严格每日 10:00 准时服用恩扎卢胺，不可空腹。</span>
-                            </li>
-                            <li class="flex gap-3 text-sm leading-snug">
-                                <span class="h-5 w-5 rounded-full bg-white/20 flex items-center justify-center shrink-0 text-[10px] font-bold">2</span>
-                                <span>记录每日疼痛分值(0-10)，如有突发下肢无力立即就医。</span>
-                            </li>
-                            <li class="flex gap-3 text-sm leading-snug">
-                                <span class="h-5 w-5 rounded-full bg-white/20 flex items-center justify-center shrink-0 text-[10px] font-bold">3</span>
-                                <span>每日补充 600mg 钙剂及维生素 D。</span>
-                            </li>
-                        </ul>
+                        <ul id="modalFindings" class="space-y-3 text-sm text-slate-700"></ul>
+                    </section>
+
+                    <section class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+                        <h3 class="flex items-center gap-2 text-slate-800 font-bold mb-4">
+                            <span class="material-symbols-outlined text-blue-600 text-xl">medication</span>
+                            当前药物与治疗
+                        </h3>
+                        <ul id="modalTreatment" class="space-y-3 text-sm text-slate-700"></ul>
                     </section>
                 </div>
             </div>
-
-            <!-- 7. 证据与溯源 (折叠展示) -->
-            <section class="border-t border-slate-200 pt-8">
-                <details class="group bg-white rounded-xl border border-slate-200 overflow-hidden" open="">
-                    <summary class="flex items-center justify-between p-4 cursor-pointer hover:bg-slate-50 transition-colors">
-                        <div class="flex items-center gap-2 font-bold text-slate-800">
-                            <span class="material-symbols-outlined text-slate-400">history_edu</span>
-                            证据与溯源 (Clinical Evidence)
-                        </div>
-                        <span class="material-symbols-outlined text-slate-400 group-open:rotate-180 transition-transform">expand_more</span>
-                    </summary>
-                    <div class="p-6 bg-slate-50/50 border-t border-slate-100 space-y-4">
-                        <div class="flex gap-4 items-start">
-                            <div class="bg-white p-3 rounded-lg border border-slate-200 flex-1">
-                                <p class="text-[10px] text-slate-400 font-bold mb-2 flex items-center gap-1">
-                                    <span class="material-symbols-outlined text-[14px]">mic</span> 录音转译片段 (2023-10-24 14:20)
-                                </p>
-                                <p class="text-sm text-slate-600 italic">
-                                    "...最近两个礼拜腰这块儿有点疼，尤其是晚上翻身的时候。平时吃药都挺准时的，就是觉得劲儿没以前大了..."
-                                </p>
-                            </div>
-                            <div class="bg-white p-3 rounded-lg border border-slate-200 flex-1">
-                                <p class="text-[10px] text-slate-400 font-bold mb-2 flex items-center gap-1">
-                                    <span class="material-symbols-outlined text-[14px]">description</span> 检查报告依据
-                                </p>
-                                <p class="text-sm text-slate-600">
-                                    PACS号: 202309241102; 结论：L3椎体局限性骨密度增高影，转移不除外。
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </details>
-            </section>
         </div>
     </div>
 
-    <!-- Modal Footer -->
-    <footer class="p-6 border-t border-slate-100 bg-white flex justify-end gap-3">
+    <footer class="p-5 border-t border-slate-100 bg-white flex justify-end gap-3">
         <button onclick="closePatientModal()" class="px-6 py-2.5 rounded-lg border border-slate-200 text-slate-600 font-semibold hover:bg-slate-50 transition-all">关闭</button>
-        <button class="px-8 py-2.5 rounded-lg bg-primary text-white font-semibold hover:bg-primary/90 transition-all shadow-lg">查看完整档案</button>
     </footer>
 </div>
 `;
 
-// 打开患者摘要弹窗
-function openPatientModal(patientName) {
-    const modal = document.getElementById('patientModal');
-    if (modal) {
-        modal.innerHTML = patientModalHTML;
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-        document.body.style.overflow = 'hidden';
-    }
+function getRecordingMap() {
+    return window.patientRecordingMap || null;
 }
 
-// 关闭患者摘要弹窗
+function resolvePatientRecord(patientRef) {
+    if (!patientRef) {
+        return null;
+    }
+
+    const normalized = String(patientRef).trim();
+    const map = getRecordingMap();
+    if (!map || !map.recordsById) {
+        return null;
+    }
+
+    return map.recordsById[normalized] || null;
+}
+
+function escapeHtml(value) {
+    return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
+function formatAudioSize(size) {
+    if (!size || Number.isNaN(size)) {
+        return '--';
+    }
+
+    if (size < 1024 * 1024) {
+        return `${Math.round(size / 1024)} KB`;
+    }
+
+    return `${(size / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+function splitLabeledContent(value) {
+    const text = String(value || '').trim();
+    if (!text) {
+        return null;
+    }
+
+    const fullWidthIndex = text.indexOf('：');
+    const asciiIndex = text.indexOf(':');
+    const candidates = [fullWidthIndex, asciiIndex].filter(index => index > 0);
+    if (candidates.length === 0) {
+        return null;
+    }
+
+    const splitIndex = Math.min(...candidates);
+    const label = text.slice(0, splitIndex).trim();
+    const content = text.slice(splitIndex + 1).trim();
+    if (!label || !content || label.length > 24) {
+        return null;
+    }
+
+    return {
+        label,
+        value: content
+    };
+}
+
+function renderStructuredText(value, options = {}) {
+    const parsed = splitLabeledContent(value);
+    const plainClass = options.plainClass || 'detail-value';
+    const labelClass = options.labelClass || 'detail-label text-slate-700';
+    const valueClass = options.valueClass || 'detail-value';
+
+    if (!parsed) {
+        return `<span class="${plainClass}">${escapeHtml(value)}</span>`;
+    }
+
+    return `
+        <div class="detail-pair">
+            <span class="${labelClass}">${escapeHtml(parsed.label)}：</span>
+            <span class="${valueClass}">${escapeHtml(parsed.value)}</span>
+        </div>
+    `;
+}
+
+function renderCheckToggle(options = {}) {
+    const toggleClass = options.checkClass || 'check-toggle';
+    const icon = options.checkIcon || 'done';
+    return `
+        <button type="button" class="${toggleClass}" data-check-toggle aria-pressed="false">
+            <span class="material-symbols-outlined text-[14px]">${icon}</span>
+        </button>
+    `;
+}
+
+function renderSectionList(containerId, items, options = {}) {
+    const container = document.getElementById(containerId);
+    if (!container) {
+        return;
+    }
+
+    if (!Array.isArray(items) || items.length === 0) {
+        container.innerHTML = `<li class="${options.emptyItemClass || ''}"><span class="${options.emptyClass || 'text-slate-400'}">${escapeHtml(options.emptyText || '当前没有内容。')}</span></li>`;
+        return;
+    }
+
+    const itemClass = options.itemClass || 'flex items-start gap-2.5 leading-snug';
+    const contentClass = options.contentClass || '';
+
+    container.innerHTML = items.map((item, index) => {
+        const contentHtml = renderStructuredText(item, options);
+
+        if (options.checkable) {
+            return `
+                <li class="checklist-item ${itemClass}" data-checkable-item="true">
+                    ${renderCheckToggle(options)}
+                    <div class="flex-1 min-w-0 ${contentClass}">${contentHtml}</div>
+                </li>
+            `;
+        }
+
+        if (options.numbered) {
+            return `
+                <li class="${itemClass}">
+                    <span class="${options.badgeClass || 'h-6 w-6 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center shrink-0 text-[11px] font-bold'}">${index + 1}</span>
+                    <div class="flex-1 min-w-0 ${contentClass}">${contentHtml}</div>
+                </li>
+            `;
+        }
+
+        return `
+            <li class="${itemClass}">
+                <span class="${options.iconClass || 'material-symbols-outlined text-blue-600 text-[18px] mt-0.5'}">${options.icon || 'chevron_right'}</span>
+                <div class="flex-1 min-w-0 ${contentClass}">${contentHtml}</div>
+            </li>
+        `;
+    }).join('');
+}
+
+function renderEvidence(items) {
+    const container = document.getElementById('modalEvidence');
+    if (!container) {
+        return;
+    }
+
+    if (!Array.isArray(items) || items.length === 0) {
+        container.innerHTML = '<p class="text-sm text-slate-400">当前没有关键原文证据。</p>';
+        return;
+    }
+
+    container.innerHTML = items.map(item => `
+        <blockquote class="border-l-4 border-blue-100 pl-4 py-1 text-sm text-slate-600 italic bg-slate-50 rounded-r-lg">
+            ${escapeHtml(item)}
+        </blockquote>
+    `).join('');
+}
+
+function populateRecordModal(record) {
+    document.getElementById('modalAvatar').textContent = String(record.patientId || '--').slice(-2);
+    document.getElementById('modalPatientName').textContent = record.patientId || '--';
+    document.getElementById('modalPatientId').textContent = record.patientId || '--';
+    document.getElementById('modalVisitType').textContent = record.visitType || '未标注';
+    document.getElementById('modalSourceGroup').textContent = record.sourceGroup || '未知来源';
+    document.getElementById('modalDoctor').textContent = record.doctorName || '未标注';
+    document.getElementById('modalRecordedAt').textContent = record.recordedAt || '未标注';
+    document.getElementById('modalCaseLabel').textContent = record.label || record.baseName || record.patientId || '--';
+    document.getElementById('modalScene').textContent = record.scene || '暂无就诊场景说明。';
+    document.getElementById('modalMdPath').textContent = record.mdPathRelative || '--';
+    document.getElementById('modalWavPath').textContent = record.wavPathRelative || '--';
+    document.getElementById('modalAudioFile').textContent = record.wavFileName || '--';
+    document.getElementById('modalAudioSize').textContent = formatAudioSize(record.wavSize);
+
+    const audioPlayer = document.getElementById('modalAudio');
+    if (audioPlayer) {
+        audioPlayer.src = record.wavUrl || '';
+        audioPlayer.load();
+    }
+
+    renderSectionList('modalConclusion', record.conclusion, {
+        emptyText: '当前 MD 未抽取到“医生判断/初步结论”。',
+        icon: 'visibility',
+        iconClass: 'material-symbols-outlined w-5 h-5 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center shrink-0 text-[13px] mt-0.5',
+        labelClass: 'detail-label text-blue-700'
+    });
+
+    renderSectionList('modalRisks', record.risks, {
+        emptyText: '当前 MD 未抽取到“风险信号”。',
+        icon: 'priority_high',
+        iconClass: 'material-symbols-outlined w-5 h-5 rounded-full bg-red-100 text-red-600 flex items-center justify-center shrink-0 text-[13px] mt-0.5',
+        labelClass: 'detail-label text-red-700'
+    });
+
+    renderSectionList('modalChiefComplaint', record.chiefComplaint, {
+        emptyText: '当前 MD 未抽取到“主诉与核心症状”。'
+    });
+
+    renderSectionList('modalHistory', record.history, {
+        emptyText: '当前 MD 未抽取到“既往相关病史”。'
+    });
+
+    renderSectionList('modalFindings', record.findings, {
+        emptyText: '当前 MD 未抽取到“当前关键检查/结果”。'
+    });
+
+    renderSectionList('modalTreatment', record.treatment, {
+        emptyText: '当前 MD 未抽取到“当前药物与治疗”。'
+    });
+
+    renderSectionList('modalMissingInfo', record.missingInfo, {
+        emptyText: '当前 MD 未抽取到缺失项。',
+        emptyItemClass: 'pt-0'
+    });
+
+    renderSectionList('modalPlan', record.plan, {
+        emptyText: '当前 MD 未抽取到“医嘱与下一步计划”。',
+        checkable: true,
+        checkClass: 'check-toggle check-toggle-indigo',
+        labelClass: 'detail-label text-indigo-700'
+    });
+
+    renderSectionList('modalTodo', record.todo, {
+        emptyText: '当前 MD 未抽取到“患者待办事项”。',
+        checkable: true,
+        checkClass: 'check-toggle check-toggle-orange',
+        labelClass: 'detail-label text-orange-700'
+    });
+
+    renderEvidence(record.evidence);
+}
+
+function renderMissingModal(patientRef) {
+    const modal = document.getElementById('patientModal');
+    if (!modal) {
+        return;
+    }
+
+    modal.innerHTML = `
+        <div class="bg-white w-full max-w-xl rounded-2xl shadow-2xl p-8 animate-scale-in">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="material-symbols-outlined text-red-500">error</span>
+                <h2 class="text-xl font-bold text-slate-900">未找到对应 Mapping</h2>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">
+                当前没有为患者 <span class="font-bold text-slate-900">${escapeHtml(patientRef)}</span> 生成对应的 md/wav Mapping。
+            </p>
+            <div class="mt-6 flex justify-end">
+                <button onclick="closePatientModal()" class="px-6 py-2.5 rounded-lg border border-slate-200 text-slate-600 font-semibold hover:bg-slate-50 transition-all">关闭</button>
+            </div>
+        </div>
+    `;
+}
+
+async function openPatientModal(patientRef) {
+    const modal = document.getElementById('patientModal');
+    if (!modal) {
+        return;
+    }
+
+    const record = resolvePatientRecord(patientRef);
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+
+    if (!record) {
+        renderMissingModal(patientRef);
+        return;
+    }
+
+    modal.innerHTML = patientModalHTML;
+    populateRecordModal(record);
+}
+
+function openPatientModalWithMedia(patientRef) {
+    return openPatientModal(patientRef);
+}
+
 function closePatientModal() {
     const modal = document.getElementById('patientModal');
-    if (modal) {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-        document.body.style.overflow = 'auto';
+    if (!modal) {
+        return;
     }
+
+    const audioPlayer = document.getElementById('modalAudio');
+    if (audioPlayer) {
+        audioPlayer.pause();
+        audioPlayer.removeAttribute('src');
+        audioPlayer.load();
+    }
+
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    modal.innerHTML = '';
+    document.body.style.overflow = 'auto';
 }
 
-// 点击弹窗背景关闭
-document.addEventListener('click', function(e) {
+function getPatientProfileUrl(patientRef) {
+    const patientId = encodeURIComponent(String(patientRef || '').trim());
+    const isInPagesDir = window.location.pathname.includes('/pages/');
+    const basePath = isInPagesDir ? './patient-profile.html' : './pages/patient-profile.html';
+    return `${basePath}?patientId=${patientId}`;
+}
+
+function goToPatientProfile(patientRef) {
+    window.location.href = getPatientProfileUrl(patientRef);
+}
+
+document.addEventListener('click', function (event) {
     const modal = document.getElementById('patientModal');
-    if (modal && e.target === modal) {
+    if (modal && event.target === modal) {
         closePatientModal();
     }
 });
 
-// ESC键关闭弹窗
-document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') {
+document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') {
         closePatientModal();
     }
 });
 
-// 智能工作台可折叠菜单功能
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('click', function (event) {
+    const toggle = event.target.closest('[data-check-toggle]');
+    if (!toggle) {
+        return;
+    }
+
+    const isChecked = toggle.getAttribute('aria-pressed') === 'true';
+    const nextChecked = !isChecked;
+    toggle.setAttribute('aria-pressed', String(nextChecked));
+
+    const item = toggle.closest('.checklist-item');
+    if (item) {
+        item.classList.toggle('is-checked', nextChecked);
+    }
+});
+
+document.addEventListener('DOMContentLoaded', function () {
     const accordionButtons = document.querySelectorAll('.group button');
-
     accordionButtons.forEach(button => {
-        button.addEventListener('click', function(e) {
+        button.addEventListener('click', function () {
             const group = this.closest('.group');
             if (group) {
-                // 切换 active 类
                 group.classList.toggle('active');
             }
         });
