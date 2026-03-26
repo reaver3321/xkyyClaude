@@ -1,7 +1,119 @@
 // 模拟患者数据
 const mockPatients = [
+    // 患者29427 - 高血压查房
     {
-        id: "1029384756",
+        id: "29427",
+        name: "29427",
+        age: 65,
+        gender: "男",
+        disease: "高血压",
+        stage: "术前评估",
+        riskLevel: "medium",
+        riskText: "中风险",
+        lastUpdate: "2024-03-23",
+        matchReason: "高血压病史7年，拟行RDN手术，术前查房评估。",
+        doctor: "韩主任",
+        treatment: "美阿沙坦钾 + 拜新同 + 比索洛尔",
+        summary: "高血压患者，拟行RDN手术（肾动脉消融术），术前评估。血压控制不佳，下午波动明显。",
+        hasRecording: true,
+        recordingPath: "data/patients/29427/recording.wav",
+        recordingDate: "2024-03-23",
+        recordingDuration: "约10分钟",
+        recordingType: "住院查房",
+        hasAnalysis: true,
+        analysisPath: "data/patients/29427/analysis.md",
+        analysisDate: "2024-03-23",
+        keyProblems: [
+            { name: "血压控制不佳", level: "高风险", impact: "下午血压升高明显(145/105 mmHg)" },
+            { name: "心率快", level: "中等", impact: "交感兴奋型高血压" },
+            { name: "甲状腺结节", level: "低风险", impact: "需关注是否有功能" }
+        ]
+    },
+    // 患者29428 - 冠心病复查
+    {
+        id: "29428",
+        name: "29428",
+        age: 70,
+        gender: "男",
+        disease: "冠心病",
+        stage: "门诊复查",
+        riskLevel: "low",
+        riskText: "低风险",
+        lastUpdate: "2024-03-23",
+        matchReason: "冠心病、心衰后复查，起搏器植入术后随访。",
+        doctor: "李主任",
+        treatment: "起搏器植入术后",
+        summary: "冠心病患者，2021年植入起搏器，去年心衰恢复良好。偶发胸口痛，需复查。",
+        hasRecording: true,
+        recordingPath: "data/patients/29428/recording.wav",
+        recordingDate: "2024-03-23",
+        recordingDuration: "约8分钟",
+        recordingType: "门诊复查",
+        hasAnalysis: true,
+        analysisPath: "data/patients/29428/analysis.md",
+        analysisDate: "2024-03-23",
+        keyProblems: [
+            { name: "偶发胸口痛", level: "低风险", impact: "医生判断问题不大" },
+            { name: "晕车", level: "低风险", impact: "内耳平衡问题" }
+        ]
+    },
+    // 患者29426 - 房颤失眠
+    {
+        id: "29426",
+        name: "29426",
+        age: 68,
+        gender: "男",
+        disease: "房颤",
+        stage: "门诊随访",
+        riskLevel: "medium",
+        riskText: "中风险",
+        lastUpdate: "2024-03-23",
+        matchReason: "房颤术后，合并严重失眠和焦虑，需精神心理科联合评估。",
+        doctor: "李主任",
+        treatment: "可达龙（胺碘酮）+ 抗焦虑药物",
+        summary: "房颤患者，目前服用可达龙和抗焦虑药物。主诉严重失眠、昼夜节律失调、焦虑。",
+        hasRecording: true,
+        recordingPath: "data/patients/29426/recording.wav",
+        recordingDate: "2024-03-23",
+        recordingDuration: "约12分钟",
+        recordingType: "门诊随访",
+        hasAnalysis: true,
+        analysisPath: "data/patients/29426/analysis.md",
+        analysisDate: "2024-03-23",
+        keyProblems: [
+            { name: "严重失眠", level: "高风险", impact: "昼夜节律完全失调" },
+            { name: "焦虑情绪", level: "高风险", impact: "疾病后心理创伤" },
+            { name: "抗焦虑药依赖", level: "中等", impact: "需专业精神科调整" }
+        ]
+    },
+    // 患者29461 - 待补充诊断信息
+    {
+        id: "29461",
+        name: "29461",
+        age: null,
+        gender: null,
+        disease: "待补充",
+        stage: "待评估",
+        riskLevel: "medium",
+        riskText: "待评估",
+        lastUpdate: "2024-03-25",
+        matchReason: "新添加患者，待完善诊断和治疗信息。",
+        doctor: "待分配",
+        treatment: "待确定",
+        summary: "患者29461的医患对话录音已添加，待完善分析文档。",
+        hasRecording: true,
+        recordingPath: "data/patients/29461/recording.wav",
+        recordingDate: "2024-03-25",
+        recordingDuration: "约3分钟",
+        recordingType: "医患对话",
+        hasAnalysis: false,
+        analysisPath: null,
+        analysisDate: null,
+        keyProblems: []
+    },
+    // 示例患者 PX001 - 前列腺癌
+    {
+        id: "PX001",
         name: "张晓华",
         age: 68,
         gender: "男",
@@ -14,6 +126,15 @@ const mockPatients = [
         doctor: "陈建国教授团队",
         treatment: "恩扎卢胺 160mg/d + 地舒单抗 120mg Q4W",
         summary: "患者目前处于 mCRPC 稳定治疗期，但近期 PSA 出现异常波动（上升35%），可能存在二线耐药风险。",
+        // 录音和分析文档字段
+        hasRecording: true,
+        recordingPath: "data/patients/PX001/recording.wav",
+        recordingDate: "2024-03-20",
+        recordingDuration: "5分32秒",
+        recordingType: "医患对话",
+        hasAnalysis: true,
+        analysisPath: "data/patients/PX001/analysis.md",
+        analysisDate: "2024-03-25",
         keyProblems: [
             { name: "生化进展 (PSA上升)", level: "中等", impact: "提示一线治疗药物可能出现耐药萌芽" },
             { name: "骨转移灶进展 (L3椎体)", level: "高风险", impact: "骨折风险、脊髓压迫风险、疼痛加剧" },
@@ -29,7 +150,7 @@ const mockPatients = [
         ]
     },
     {
-        id: "1029384789",
+        id: "PX002",
         name: "王志国",
         age: 72,
         gender: "男",
@@ -42,12 +163,14 @@ const mockPatients = [
         doctor: "陈建国教授团队",
         treatment: "恩扎卢胺 160mg/d",
         summary: "患者主诉骨痛加剧（VAS 7分），影像学检查提示骨盆多发病变。",
+        hasRecording: false,
+        hasAnalysis: false,
         keyProblems: [
             { name: "骨痛加剧", level: "中等", impact: "影响生活质量，需镇痛干预" }
         ]
     },
     {
-        id: "1029384990",
+        id: "PX003",
         name: "李大明",
         age: 65,
         gender: "男",
@@ -60,12 +183,14 @@ const mockPatients = [
         doctor: "陈建国教授团队",
         treatment: "恩扎卢胺 160mg/d",
         summary: "骨扫描异常且恩扎卢胺服药依从性下降，检测到危急值报警。",
+        hasRecording: false,
+        hasAnalysis: false,
         keyProblems: [
             { name: "依从性下降", level: "高风险", impact: "影响治疗效果，可能导致耐药" }
         ]
     },
     {
-        id: "1029384112",
+        id: "PX004",
         name: "赵立新",
         age: 70,
         gender: "男",
@@ -78,6 +203,8 @@ const mockPatients = [
         doctor: "陈建国教授团队",
         treatment: "恩扎卢胺 160mg/d",
         summary: "前列腺癌术后复发，正在评估恩扎卢胺治疗耐受性。",
+        hasRecording: false,
+        hasAnalysis: false,
         keyProblems: []
     }
 ];
