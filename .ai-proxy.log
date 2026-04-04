@@ -1,0 +1,6 @@
+
+> xkyy-claude-demo@0.1.0 ai:proxy
+> node scripts/ai-local-proxy.js
+
+AI proxy listening on http://127.0.0.1:8787
+Loaded 724 local evidence documents for 65 patients.
