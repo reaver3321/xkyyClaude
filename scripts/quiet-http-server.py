@@ -10,27 +10,26 @@ class QuietStaticHandler(SimpleHTTPRequestHandler):
     def log_message(self, format: str, *args) -> None:
         return
 
-    def send_head(self):
-        response = super().send_head()
-        if response is not None or self.command != "GET":
-            return response
-
+    def _rewrite_extensionless_html_path(self) -> None:
         parts = urlsplit(self.path)
         request_path = parts.path or "/"
         if request_path.endswith("/") or os.path.splitext(request_path)[1]:
-            return None
+            return
 
         fallback_path = f"{request_path}.html"
         fallback_fs_path = self.translate_path(fallback_path)
         if not os.path.isfile(fallback_fs_path):
-            return None
+            return
 
-        original_path = self.path
-        try:
-            self.path = fallback_path
-            return super().send_head()
-        finally:
-            self.path = original_path
+        self.path = fallback_path
+
+    def do_GET(self) -> None:
+        self._rewrite_extensionless_html_path()
+        super().do_GET()
+
+    def do_HEAD(self) -> None:
+        self._rewrite_extensionless_html_path()
+        super().do_HEAD()
 
 
 def parse_args() -> argparse.Namespace:
