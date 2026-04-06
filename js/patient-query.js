@@ -1,4 +1,4 @@
-const SHOW_ALL_PATIENTS = false;
+const SHOW_ALL_PATIENTS = true;
 const SAMPLE_PATIENT_IDS = ['29426', '29427', '29428', '29431', '29461', '29464'];
 
 function queryEscapeHtml(value) {
@@ -32,10 +32,40 @@ function getPatientHint(record) {
 }
 
 function getPatientReason(record) {
-    const candidate = [record.summary, ...(record.chiefComplaint || []), ...(record.conclusion || []), ...(record.plan || [])]
-        .find(item => item && item !== '暂无结构化摘要。');
+    const clinicalSummary = String(record.clinicalSummary || '')
+        .replace(/\r\n/g, '\n')
+        .trim();
 
-    return truncateText(candidate || '暂无摘要', 72);
+    if (!clinicalSummary) {
+        return '暂无临床总结';
+    }
+
+    const lines = clinicalSummary
+        .split('\n')
+        .map(item => item.trim())
+        .filter(Boolean);
+
+    const contentWithoutTitle = lines.length > 1 && /总结\s*$/.test(lines[0])
+        ? lines.slice(1)
+        : lines;
+
+    for (const line of contentWithoutTitle) {
+        const labelMatch = line.match(/^([^：:]{1,12})[：:]\s*(.*)$/);
+        if (labelMatch) {
+            const label = labelMatch[1].trim();
+            const content = labelMatch[2].trim();
+            if (label === '临床总结' && content) {
+                return truncateText(content, 96);
+            }
+            continue;
+        }
+
+        if (line) {
+            return truncateText(line, 96);
+        }
+    }
+
+    return '暂无临床总结';
 }
 
 function getPatientDisplayTime(record) {

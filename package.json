@@ -5,8 +5,16 @@
   "main": "index.html",
   "scripts": {
     "start": "npx serve . -p 8000",
-    "dev": "npx serve . -p 8000 -o",
-    "build:recording-map": "node scripts/build-recording-map.js"
+    "dev": "npx serve . -p 8000",
+    "ai:proxy": "node scripts/ai-local-proxy.js",
+    "backfill:fileids": "node scripts/backfill-audio-fileids.js",
+    "build:recording-map": "node scripts/build-recording-map.js",
+    "upload:recordings": "node scripts/upload-recordings-to-cos.js",
+    "sync:recordings": "npm run upload:recordings && npm run build:recording-map",
+    "sync:fileids": "npm run backfill:fileids && npm run build:recording-map"
+  },
+  "dependencies": {
+    "cos-nodejs-sdk-v5": "^2.15.4"
   },
   "keywords": [
     "healthcare",

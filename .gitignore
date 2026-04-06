@@ -1,0 +1,8 @@
+node_modules/
+recordings_20260323/**/*.wav
+data/patients/**/recording.wav
+.env
+.env.local
+.env.*.local
+.serve.log
+.serve.err.log

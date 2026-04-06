@@ -79,10 +79,21 @@ const patientModalHTML = `
                                 <ul id="modalMissingInfo" class="space-y-3 text-sm text-slate-700"></ul>
                             </div>
                         </details>
+                        <p id="modalAudioStatus" class="mt-4 text-sm text-slate-500"></p>
                         <audio id="modalAudio" controls class="w-full mt-4" style="max-height: 40px;">
                             您的浏览器不支持音频播放。
                         </audio>
                     </div>
+                </div>
+
+                <div>
+                    <section class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+                        <h3 class="flex items-center gap-2 text-slate-800 font-bold mb-4">
+                            <span class="material-symbols-outlined text-blue-600 text-xl">summarize</span>
+                            智能临床总结
+                        </h3>
+                        <div id="modalClinicalSummary" class="space-y-3 text-sm text-slate-700 leading-7"></div>
+                    </section>
                 </div>
             </section>
 
@@ -196,6 +207,73 @@ function resolvePatientRecord(patientRef) {
     }
 
     return map.recordsById[normalized] || null;
+}
+
+function buildCosAudioUrl(record) {
+    if (!record) {
+        return '';
+    }
+
+    if (record.wavUrl) {
+        return record.wavUrl;
+    }
+
+    if (!record.audioBucket || !record.audioRegion || !record.cosKey) {
+        return '';
+    }
+
+    const encodedKey = String(record.cosKey)
+        .split('/')
+        .filter(Boolean)
+        .map(segment => encodeURIComponent(segment))
+        .join('/');
+
+    return `https://${record.audioBucket}.cos.${record.audioRegion}.myqcloud.com/${encodedKey}`;
+}
+
+function prepareModalAudio(audioPlayer, record) {
+    if (!audioPlayer) {
+        return;
+    }
+
+    if (record && record.audioPlayable === false) {
+        audioPlayer.pause();
+        audioPlayer.removeAttribute('src');
+        audioPlayer.load();
+        audioPlayer.preload = 'none';
+        audioPlayer.dataset.audioUrl = '';
+        audioPlayer.dataset.audioReady = 'false';
+        audioPlayer.classList.add('hidden');
+        return;
+    }
+
+    audioPlayer.classList.remove('hidden');
+    const audioUrl = buildCosAudioUrl(record);
+
+    audioPlayer.pause();
+    audioPlayer.removeAttribute('src');
+    audioPlayer.load();
+    audioPlayer.preload = 'none';
+    audioPlayer.dataset.audioUrl = audioUrl;
+    audioPlayer.dataset.audioReady = 'false';
+
+    if (!audioUrl) {
+        return;
+    }
+
+    const hydrateAudioSource = () => {
+        if (audioPlayer.dataset.audioReady === 'true') {
+            return;
+        }
+
+        audioPlayer.src = audioPlayer.dataset.audioUrl;
+        audioPlayer.dataset.audioReady = 'true';
+        audioPlayer.load();
+    };
+
+    audioPlayer.addEventListener('pointerdown', hydrateAudioSource, { once: true });
+    audioPlayer.addEventListener('focus', hydrateAudioSource, { once: true });
+    audioPlayer.addEventListener('play', hydrateAudioSource, { once: true });
 }
 
 function escapeHtml(value) {
@@ -335,6 +413,85 @@ function renderEvidence(items) {
     `).join('');
 }
 
+function renderClinicalSummary(summary) {
+    const container = document.getElementById('modalClinicalSummary');
+    if (!container) {
+        return;
+    }
+
+    const normalized = String(summary || '')
+        .replace(/\r\n/g, '\n')
+        .trim();
+
+    if (!normalized) {
+        container.innerHTML = '<p class="text-sm text-slate-400">当前没有可展示的智能临床总结。</p>';
+        return;
+    }
+
+    const lines = normalized
+        .split('\n')
+        .map(item => item.trim());
+
+    const contentWithoutTitle = lines.length > 1 && /总结\s*$/.test(lines[0])
+        ? lines.slice(1).join('\n').trim()
+        : normalized;
+
+    const paragraphs = contentWithoutTitle
+        .split(/\n{2,}/)
+        .map(item => item.trim())
+        .filter(Boolean);
+
+    container.innerHTML = paragraphs.map((item) => {
+        const rendered = item
+            .split('\n')
+            .map((line, index) => {
+                const trimmedLine = line.trim();
+                const match = trimmedLine.match(/^([^：:]{1,12})[：:]\s*(.*)$/);
+                if (!match) {
+                    if (index === 0) {
+                        return `
+                            <p class="text-[14px] leading-6.5 text-slate-700">
+                                <span class="font-bold text-slate-900">临床总结：</span>
+                                <span>${escapeHtml(trimmedLine)}</span>
+                            </p>
+                        `;
+                    }
+
+                    return `<p class="whitespace-pre-line text-[13px] leading-6 text-slate-700">${escapeHtml(trimmedLine)}</p>`;
+                }
+
+                const label = match[1].trim();
+                const content = match[2].trim();
+                let labelClass = 'font-bold text-slate-900';
+                let displayLabel = label;
+
+                if (label === '\u4e34\u5e8a\u601d\u8003') {
+                    labelClass = 'font-bold text-red-800';
+                    displayLabel = '智能思考';
+                } else if (label === '\u95e8\u8bca\u610f\u89c1') {
+                    labelClass = 'font-bold text-slate-900';
+                } else if (label === '\u5f85\u529e') {
+                    labelClass = 'font-bold text-slate-900';
+                    displayLabel = '待办事项';
+                }
+
+                return `
+                    <p class="text-[13px] leading-6 text-slate-700">
+                        <span class="${labelClass}">${escapeHtml(displayLabel)}：</span>
+                        <span>${escapeHtml(content)}</span>
+                    </p>
+                `;
+            })
+            .join('');
+
+        return `
+            <div class="rounded-lg border border-slate-100 bg-slate-50 px-3 py-2.5">
+                ${rendered}
+            </div>
+        `;
+    }).join('');
+}
+
 function populateRecordModal(record) {
     document.getElementById('modalAvatar').textContent = String(record.patientId || '--').slice(-2);
     document.getElementById('modalPatientName').textContent = record.patientId || '--';
@@ -346,15 +503,19 @@ function populateRecordModal(record) {
     document.getElementById('modalCaseLabel').textContent = record.label || record.baseName || record.patientId || '--';
     document.getElementById('modalScene').textContent = record.scene || '暂无就诊场景说明。';
     document.getElementById('modalMdPath').textContent = record.mdPathRelative || '--';
-    document.getElementById('modalWavPath').textContent = record.wavPathRelative || '--';
+    document.getElementById('modalWavPath').textContent = record.fileId || record.cosKey || record.wavPathRelative || '--';
     document.getElementById('modalAudioFile').textContent = record.wavFileName || '--';
     document.getElementById('modalAudioSize').textContent = formatAudioSize(record.wavSize);
+    document.getElementById('modalAudioStatus').textContent = record.audioPlayable === false
+        ? (record.audioIssueMessage || '当前录音不可播放。')
+        : (record.audioSource === 'cos' ? '音频将从 COS 对象存储加载。' : '音频将从本地文件加载。');
+    document.getElementById('modalAudioStatus').className = record.audioPlayable === false
+        ? 'mt-4 text-sm text-red-600'
+        : 'mt-4 text-sm text-slate-500';
 
     const audioPlayer = document.getElementById('modalAudio');
-    if (audioPlayer) {
-        audioPlayer.src = record.wavUrl || '';
-        audioPlayer.load();
-    }
+    prepareModalAudio(audioPlayer, record);
+    renderClinicalSummary(record.clinicalSummary);
 
     renderSectionList('modalConclusion', record.conclusion, {
         emptyText: '当前 MD 未抽取到“医生判断/初步结论”。',
@@ -484,6 +645,42 @@ function goToPatientProfile(patientRef) {
     window.location.href = getPatientProfileUrl(patientRef);
 }
 
+function getManagedPatientCount() {
+    const recordingMap = window.patientRecordingMap;
+    if (recordingMap) {
+        if (Number.isFinite(recordingMap.totalPatients)) {
+            return recordingMap.totalPatients;
+        }
+
+        if (Array.isArray(recordingMap.orderedIds)) {
+            return recordingMap.orderedIds.length;
+        }
+
+        if (recordingMap.recordsById && typeof recordingMap.recordsById === 'object') {
+            return Object.keys(recordingMap.recordsById).length;
+        }
+    }
+
+    return null;
+}
+
+function syncManagedPatientCount() {
+    const totalPatients = getManagedPatientCount();
+    if (!Number.isFinite(totalPatients)) {
+        return;
+    }
+
+    const managedPatientCount = document.getElementById('managedPatientCount');
+    if (managedPatientCount) {
+        managedPatientCount.textContent = totalPatients.toLocaleString('zh-CN');
+    }
+
+    const aiSummaryIntro = document.getElementById('aiSummaryIntro');
+    if (aiSummaryIntro) {
+        aiSummaryIntro.textContent = `基于上海市第六人民医院 ${totalPatients} 名在管前列腺癌患者数据，今日系统自动识别出 3 个重点趋势：`;
+    }
+}
+
 document.addEventListener('click', function (event) {
     const modal = document.getElementById('patientModal');
     if (modal && event.target === modal) {
@@ -514,6 +711,8 @@ document.addEventListener('click', function (event) {
 });
 
 document.addEventListener('DOMContentLoaded', function () {
+    syncManagedPatientCount();
+
     const accordionButtons = document.querySelectorAll('.group button');
     accordionButtons.forEach(button => {
         button.addEventListener('click', function () {

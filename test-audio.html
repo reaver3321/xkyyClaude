@@ -2,68 +2,124 @@
 <html lang="zh-CN">
 <head>
     <meta charset="utf-8"/>
-    <title>音频播放器测试</title>
+    <title>Audio Test</title>
     <style>
-        body { padding: 20px; font-family: Arial, sans-serif; }
-        .test-section { margin: 20px 0; padding: 20px; border: 1px solid #ccc; }
+        body { padding: 20px; font-family: Arial, sans-serif; max-width: 900px; margin: 0 auto; }
+        .test-section { margin: 20px 0; padding: 20px; border: 1px solid #ccc; border-radius: 8px; }
         audio { width: 100%; margin-top: 10px; }
+        code { background: #f5f5f5; padding: 2px 4px; border-radius: 4px; }
     </style>
 </head>
 <body>
-    <h1>音频播放器测试页面</h1>
+    <h1>Audio Test</h1>
+    <p>Patient: <strong id="patientId">29461</strong></p>
 
     <div class="test-section">
-        <h2>测试1: 直接使用音频标签</h2>
-        <p>路径: ../data/patients/29461/recording.wav</p>
-        <audio id="audio1" controls>
-            <source src="../data/patients/29461/recording.wav" type="audio/wav">
-            您的浏览器不支持音频播放。
-        </audio>
+        <h2>Test 1: direct src from patientRecordingMap</h2>
+        <p>URL: <code id="audio1Url">loading...</code></p>
+        <audio id="audio1" controls preload="none"></audio>
     </div>
 
     <div class="test-section">
-        <h2>测试2: JavaScript设置src</h2>
-        <p>点击下方按钮加载音频</p>
-        <button onclick="loadAudio()">加载音频</button>
-        <audio id="audio2" controls>
-            您的浏览器不支持音频播放。
-        </audio>
+        <h2>Test 2: JS lazy assign</h2>
+        <button id="loadAudioButton" type="button">Load audio</button>
+        <p>cosKey: <code id="cosKey">loading...</code></p>
+        <audio id="audio2" controls preload="none"></audio>
     </div>
 
     <div class="test-section">
-        <h2>测试3: 检查文件是否存在</h2>
-        <button onclick="checkFile()">检查文件</button>
+        <h2>Test 3: fetch verification</h2>
+        <button id="checkFileButton" type="button">Check URL</button>
         <p id="fileStatus"></p>
     </div>
 
+    <script src="data/patient-recording-map.js"></script>
     <script>
+        const targetPatientId = '29461';
+
+        function buildAudioUrl(record) {
+            if (!record) {
+                return '';
+            }
+
+            if (record.wavUrl) {
+                return record.wavUrl;
+            }
+
+            if (!record.audioBucket || !record.audioRegion || !record.cosKey) {
+                return '';
+            }
+
+            const encodedKey = String(record.cosKey)
+                .split('/')
+                .filter(Boolean)
+                .map(segment => encodeURIComponent(segment))
+                .join('/');
+
+            return `https://${record.audioBucket}.cos.${record.audioRegion}.myqcloud.com/${encodedKey}`;
+        }
+
+        function getTargetRecord() {
+            return window.patientRecordingMap
+                && window.patientRecordingMap.recordsById
+                && window.patientRecordingMap.recordsById[targetPatientId];
+        }
+
         function loadAudio() {
+            const record = getTargetRecord();
             const audio = document.getElementById('audio2');
-            audio.src = '../data/patients/29461/recording.wav';
-            console.log('音频路径已设置:', audio.src);
+            const audioUrl = buildAudioUrl(record);
+            if (!audioUrl) {
+                return;
+            }
+
+            audio.src = audioUrl;
+            audio.load();
         }
 
         async function checkFile() {
+            const record = getTargetRecord();
             const status = document.getElementById('fileStatus');
+            const audioUrl = buildAudioUrl(record);
+            if (!audioUrl) {
+                status.textContent = 'record not found';
+                status.style.color = 'red';
+                return;
+            }
+
             try {
-                const response = await fetch('../data/patients/29461/recording.wav');
-                if (response.ok) {
-                    const size = response.headers.get('Content-Length');
-                    status.textContent = `✅ 文件存在！大小: ${(size / 1024 / 1024).toFixed(2)} MB`;
-                    status.style.color = 'green';
-                } else {
-                    status.textContent = `❌ 文件无法访问: ${response.status}`;
-                    status.style.color = 'red';
+                const response = await fetch(audioUrl, { method: 'HEAD' });
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
                 }
+
+                const size = response.headers.get('Content-Length');
+                status.textContent = `OK: ${(size / 1024 / 1024).toFixed(2)} MB`;
+                status.style.color = 'green';
             } catch (error) {
-                status.textContent = `❌ 错误: ${error.message}`;
+                status.textContent = `ERROR: ${error.message}`;
                 status.style.color = 'red';
             }
         }
 
-        // 页面加载时自动检查
         window.addEventListener('load', () => {
-            console.log('测试页面已加载');
+            const record = getTargetRecord();
+            const audioUrl = buildAudioUrl(record);
+            document.getElementById('patientId').textContent = targetPatientId;
+
+            if (!record) {
+                document.getElementById('audio1Url').textContent = 'record not found';
+                document.getElementById('cosKey').textContent = 'record not found';
+                return;
+            }
+
+            document.getElementById('audio1Url').textContent = audioUrl || '';
+            document.getElementById('cosKey').textContent = record.cosKey || '';
+            document.getElementById('audio1').src = audioUrl || '';
+            document.getElementById('audio1').load();
+
+            document.getElementById('loadAudioButton').addEventListener('click', loadAudio);
+            document.getElementById('checkFileButton').addEventListener('click', checkFile);
             checkFile();
         });
     </script>

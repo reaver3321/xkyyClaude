@@ -1,323 +1,269 @@
 <!DOCTYPE html>
-<html class="light" lang="zh-CN">
+<html lang="zh-CN" class="light">
 <head>
-<meta charset="utf-8">
-<meta content="width=device-width, initial-scale=1.0" name="viewport">
-<title>医智协同工作台 - 智能工作台</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Inter:wght@400;500;600&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
-<script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    colors: {
-                        "primary": "#005EB8",
-                        "on-primary": "#ffffff",
-                        "background": "#f9f9ff",
-                        "surface": "#ffffff",
-                        "on-surface": "#111c2d",
-                        "error": "#ba1a1a",
-                        "warning-amber": "#FFB300",
-                        "action-orange": "#F57C00",
-                        "surface-container-low": "#f0f3ff",
-                        "outline-variant": "#c2c6d4",
-                        "primary-container": "#005EB8",
-                        "secondary": "#545f72",
-                    },
-                    fontFamily: {
-                        "headline": ["Noto Serif SC"],
-                        "body": ["Inter"],
-                        "label": ["Public Sans"]
-                    },
-                    borderRadius: {
-                        "DEFAULT": "0.125rem",
-                        "lg": "0.25rem",
-                        "xl": "0.5rem",
-                        "full": "0.75rem"
-                    },
-                },
-            },
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>上海市胸科医院 - 智能工作台</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700&family=Inter:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap">
+  <link rel="stylesheet" href="../css/common.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#005EB8',
+            background: '#F4F7FB',
+            error: '#BA1A1A'
+          },
+          fontFamily: {
+            headline: ['Noto Serif SC'],
+            body: ['Inter'],
+            label: ['Public Sans']
+          }
         }
-    </script>
-<link href="../css/common.css" rel="stylesheet">
-<style>
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-        }
-        .glass-card {
-            background: rgba(255, 255, 255, 0.7);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-        }
-        ::-webkit-scrollbar { width: 4px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
-    </style>
+      }
+    };
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+    details.prompt-group summary {
+      list-style: none;
+    }
+    details.prompt-group summary::-webkit-details-marker {
+      display: none;
+    }
+    details.prompt-group[open] .prompt-group-chevron {
+      transform: rotate(180deg);
+    }
+    mark.search-hit {
+      background: #DBEAFE;
+      color: #1D4ED8;
+      font-weight: 800;
+      padding: 0 0.15rem;
+      border-radius: 0.25rem;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+    .skeleton-shimmer {
+      background: linear-gradient(90deg, #e2e8f0 25%, #f8fafc 50%, #e2e8f0 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.2s infinite linear;
+    }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+  </style>
 </head>
-<body class="bg-background font-body text-on-surface flex overflow-hidden h-screen">
-<!-- Sidebar Section (Refined Interaction) -->
-<aside class="fixed left-0 top-0 h-screen w-72 bg-slate-50 border-r border-slate-200 flex flex-col z-50">
-<div class="p-6">
-<h2 class="text-xl font-bold text-primary font-headline">上海市第六人民医院</h2>
-<p class="text-xs text-slate-500">Healthcare Dashboard</p>
-</div>
-<nav class="flex-1 px-3 space-y-1 overflow-y-auto pb-4">
-<!-- Main Navigation Items -->
-<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200 transition-colors" href="../index.html">
-<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
-<span class="text-sm font-label">总览工作台</span>
-</a>
-<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200 transition-colors" href="./patient-query.html">
-<span class="material-symbols-outlined" data-icon="person_search">person_search</span>
-<span class="text-sm font-label">患者查询</span>
-</a>
-<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200 transition-colors" href="./risk-tasks.html">
-<span class="material-symbols-outlined" data-icon="warning">warning</span>
-<span class="text-sm font-label">风险任务中心</span>
-</a>
-<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200 transition-colors" href="./rule-adjustment.html">
-<span class="material-symbols-outlined" data-icon="settings_input_component">settings_input_component</span>
-<span class="text-sm font-label">规则调整中心</span>
-</a>
-<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200 transition-colors" href="./relationship-graph.html">
-<span class="material-symbols-outlined" data-icon="hub">hub</span>
-<span class="text-sm font-label">关系图谱与洞察</span>
-</a>
-<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200 transition-colors" href="./quality-control.html">
-<span class="material-symbols-outlined" data-icon="fact_check">fact_check</span>
-<span class="text-sm font-label">智能质控</span>
-</a>
-<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200 transition-colors" href="./knowledge-training.html">
-<span class="material-symbols-outlined" data-icon="school">school</span>
-<span class="text-sm font-label">知识训练</span>
-</a>
-<div class="py-1 group">
-<button class="w-full flex items-center justify-between px-4 py-3 bg-blue-50 text-primary hover:bg-slate-200 transition-colors outline-none font-bold border-r-4 border-primary">
-<div class="flex items-center gap-3">
-<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
-<span class="text-sm font-label flex items-center gap-1">智能工作台 <span class="text-[10px] text-slate-400 font-normal">(测试)</span></span>
-</div>
-<span class="material-symbols-outlined text-slate-400 text-sm rotate-icon">expand_more</span>
-</button>
-<div class="ml-4 pl-4 border-l border-slate-200 mt-1 space-y-1">
-<a href="./ai-workbench.html" class="w-full flex items-center gap-2 px-3 py-1.5 text-xs font-bold text-primary bg-white border border-primary/20 rounded hover:bg-primary hover:text-white transition-all mb-2">
-<span class="material-symbols-outlined text-sm">add_comment</span>
-新建对话
-</a>
-<div class="text-[10px] text-slate-400 font-bold px-3 mb-1 uppercase tracking-wider">最近对话</div>
-<a class="block px-3 py-1.5 text-xs text-slate-500 hover:text-primary truncate" href="./ai-workbench.html">张晓华病情总结</a>
-<a class="block px-3 py-1.5 text-xs text-slate-500 hover:text-primary truncate" href="./ai-workbench.html">恩扎卢胺用药禁忌</a>
-<a class="block px-3 py-1.5 text-xs text-slate-500 hover:text-primary truncate" href="./ai-workbench.html">PSA 趋势分析 (2023)</a>
-</div>
-</div>
-</nav>
-<div class="p-4 border-t border-slate-200">
-<button class="w-full flex items-center space-x-3 text-slate-500 px-4 py-3 hover:bg-slate-200 transition-all rounded-lg">
-<span class="material-symbols-outlined" data-icon="logout">logout</span>
-<span class="font-label text-sm">退出登录</span>
-</button>
-</div>
-</aside>
+<body class="min-h-screen bg-background font-body text-slate-900">
+  <header class="fixed inset-x-0 top-0 z-50 flex h-16 items-center justify-between border-b border-slate-200 bg-white px-6">
+    <div class="flex items-center gap-4">
+      <span class="font-headline text-xl font-bold text-primary">上海市胸科医院</span>
+      <div class="relative ml-8 hidden lg:block">
+        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+        <input type="text" class="w-72 rounded-lg border-none bg-slate-50 py-1.5 pl-10 pr-4 text-sm focus:ring-2 focus:ring-primary/20" placeholder="搜索患者、病历或知识库...">
+      </div>
+    </div>
+    <div class="flex items-center gap-4">
+      <button id="openSettingsButton" type="button" class="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm hover:bg-slate-50">
+        <span class="material-symbols-outlined text-base">vpn_key</span>
+        模型设置
+      </button>
+    </div>
+  </header>
 
-<!-- Main Content Shell -->
-<main class="flex-1 ml-72 flex flex-col relative h-screen bg-white">
-<!-- TopAppBar -->
-<header class="flex justify-between items-center w-full px-6 h-16 sticky top-0 z-40 bg-white border-b border-slate-200">
-<div class="flex items-center gap-6">
-<div class="text-xl font-headline font-bold text-primary flex items-center gap-2">
-<span class="material-symbols-outlined" data-icon="local_hospital">local_hospital</span>智能工作台</div>
-<div class="relative">
-<span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
-<span class="material-symbols-outlined text-sm" data-icon="search">search</span>
-</span>
-<input class="pl-10 pr-4 py-1.5 bg-slate-50 border-none rounded-lg text-sm w-80 focus:ring-2 focus:ring-primary/20" placeholder="搜索患者或文献..." type="text">
-</div>
-</div>
-<div class="flex items-center gap-4">
-<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors relative">
-<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
-<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
-</button>
-<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors">
-<span class="material-symbols-outlined" data-icon="settings">settings</span>
-</button>
-<div class="flex items-center gap-3 pl-4 border-l border-slate-200">
-<div class="text-right">
-<div class="text-sm font-bold text-on-surface">王医生</div>
-<div class="text-[10px] text-slate-500">上海市第六人民医院</div>
-</div>
-<img alt="医生头像" class="w-8 h-8 rounded-full object-cover border border-slate-200" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtTKuT-AZsPJufvJUiZtHRVSM08q3drt9ZOE2eWFxyyL10NsQ206AVfKnLZdNqlJMm1ELtJJfZIaOii1Zh88R55Z2krm4VH_OKWJWjQO3RGuLmyQQnBBS0W-UzNuUflHnpr_ggcdwqAXSX-wdapA5TgUyH2BI3sh1pGs1hs7PGbfP0N4d__vEATO2gzp3qqaa9oTmrNg7kZpC7mM76AlHBy-E5nPvzU0jlOG3b99Uooo-rsm2V6SkwtKZ7FjDfZRlpAAlJrvki8d4Y">
-</div>
-</div>
-</header>
+  <aside class="fixed left-0 top-16 z-40 flex h-[calc(100vh-64px)] w-60 flex-col border-r border-slate-200 bg-slate-50">
+    <div class="p-6">
+      <h2 class="font-headline text-lg font-bold text-primary">临床管理系统</h2>
+      <p class="text-xs text-slate-500">Healthcare Dashboard</p>
+    </div>
+    <nav class="flex-1 space-y-1 overflow-y-auto px-3">
+      <a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200" href="../index.html">
+        <span class="material-symbols-outlined">dashboard</span>
+        <span class="text-sm font-label">总览工作台</span>
+      </a>
+      <a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200" href="./patient-query.html">
+        <span class="material-symbols-outlined">person_search</span>
+        <span class="text-sm font-label">患者查询</span>
+      </a>
+      <a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200" href="./risk-tasks.html">
+        <span class="material-symbols-outlined">warning</span>
+        <span class="text-sm font-label">风险任务</span>
+      </a>
+      <a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200" href="./rule-adjustment.html">
+        <span class="material-symbols-outlined">settings_input_component</span>
+        <span class="text-sm font-label">规则管理</span>
+      </a>
+      <a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200" href="./relationship-graph.html">
+        <span class="material-symbols-outlined">hub</span>
+        <span class="text-sm font-label">图谱洞察</span>
+      </a>
+      <a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200" href="./quality-control.html">
+        <span class="material-symbols-outlined">fact_check</span>
+        <span class="text-sm font-label">智能质控</span>
+      </a>
+      <a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200" href="./knowledge-training.html">
+        <span class="material-symbols-outlined">school</span>
+        <span class="text-sm font-label">知识训练</span>
+      </a>
+      <div class="border-r-4 border-primary bg-blue-50 px-4 py-3 font-semibold text-primary">
+        智能工作台
+      </div>
+    </nav>
+  </aside>
 
-<!-- Two Column Layout Body -->
-<section class="flex-1 flex overflow-hidden">
-<!-- Left Column: Chat Interface -->
-<div class="flex-1 flex flex-col bg-slate-50/30">
-<!-- Context Header -->
-<div class="px-6 py-3 bg-white border-b border-slate-100 flex items-center justify-between">
-<div class="flex items-center gap-4">
-<span class="text-xs bg-blue-50 text-primary font-bold px-2 py-1 rounded">前列腺癌 (mCRPC)</span>
-<span class="text-xs text-slate-500 flex items-center gap-1">
-<span class="material-symbols-outlined text-sm" data-icon="person">person</span>
-                        患者：张晓华
-                    </span>
-<span class="text-xs text-slate-500 flex items-center gap-1">
-<span class="material-symbols-outlined text-sm" data-icon="calendar_month">calendar_month</span>
-                        周期：最近6个月
-                    </span>
-</div>
-<button class="text-xs text-primary font-bold hover:underline">切换上下文</button>
-</div>
+  <main class="ml-60 mt-16 max-w-[1680px] p-8">
+    <h1 class="mb-8 font-headline text-2xl font-bold text-slate-900">智能工作台</h1>
 
-<!-- Chat Flow -->
-<div class="flex-1 overflow-y-auto p-6 space-y-8">
-<!-- Doctor Message -->
-<div class="flex gap-4 max-w-3xl ml-auto flex-row-reverse">
-<div class="flex-shrink-0 w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center text-primary">
-<span class="material-symbols-outlined text-sm" data-icon="person">person</span>
-</div>
-<div class="bg-primary text-white p-4 rounded-2xl rounded-tr-none shadow-sm">
-<p class="text-sm leading-relaxed">总结张晓华最近两次就诊的 PSA 变化趋势，并对比恩扎卢胺的治疗效果。</p>
-</div>
-</div>
+    <section class="grid grid-cols-1 gap-6 xl:grid-cols-5">
+      <div class="space-y-6 xl:col-span-3">
+        <section class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+          <div class="flex items-center justify-between gap-4 border-b border-slate-100 px-6 py-4">
+            <div>
+              <div class="text-sm font-bold text-slate-900">患者检索与问题输入</div>
+              <div id="configSummary" class="mt-1 text-xs text-slate-500">尚未配置模型，请先完成配置。</div>
+            </div>
+            <div id="workbenchStatus" class="text-xs font-semibold text-slate-500">请先完成模型配置或解锁。</div>
+          </div>
 
-<!-- AI Response Card -->
-<div class="flex gap-4 max-w-4xl">
-<div class="flex-shrink-0 w-8 h-8 rounded-full bg-slate-900 flex items-center justify-center text-blue-400">
-<span class="material-symbols-outlined text-sm" data-icon="smart_toy">smart_toy</span>
-</div>
-<div class="flex-1 space-y-4">
-<div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
-<h3 class="font-headline font-bold text-slate-900 mb-4 flex items-center gap-2">
-<span class="material-symbols-outlined text-primary" data-icon="analytics">analytics</span>
-                                张晓华 PSA 趋势分析报告
-                            </h3>
-<div class="grid grid-cols-2 gap-6 mb-6">
-<div class="bg-blue-50/50 p-4 rounded-xl border border-blue-100">
-<div class="text-xs text-slate-500 mb-1">当前 PSA 数值</div>
-<div class="text-2xl font-bold text-slate-900">5.1 <span class="text-xs font-normal">ng/mL</span></div>
-<div class="text-[10px] text-error font-bold flex items-center mt-1">
-<span class="material-symbols-outlined text-xs" data-icon="trending_up">trending_up</span>
-                                        较前次上升 21.4%
-                                    </div>
-</div>
-<div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
-<div class="text-xs text-slate-500 mb-1">恩扎卢胺治疗阶段</div>
-<div class="text-lg font-bold text-slate-900">第 4 周期 (稳定)</div>
-<div class="text-[10px] text-slate-400 mt-1">每日 160mg 口服</div>
-</div>
-</div>
-<div class="space-y-3 mb-6">
-<p class="text-sm text-slate-700 leading-relaxed">根据最近两次就诊记录 (2023-11-15 vs 2024-01-20)：</p>
-<ul class="space-y-2 text-sm text-slate-600">
-<li class="flex items-start gap-2">
-<span class="w-1.5 h-1.5 rounded-full bg-primary mt-1.5"></span>
-<span>PSA 指标从 <span class="font-bold text-slate-900">4.2ng/mL</span> 升至 <span class="font-bold text-slate-900">5.1ng/mL</span>，提示生化进展风险。</span>
-</li>
-<li class="flex items-start gap-2">
-<span class="w-1.5 h-1.5 rounded-full bg-primary mt-1.5"></span>
-<span>恩扎卢胺虽控制了骨痛症状，但 PSA 的持续上涨建议结合骨扫描进一步评估。</span>
-</li>
-</ul>
-</div>
-<div class="bg-blue-50/30 border-l-4 border-primary p-4 rounded-r-lg">
-<div class="text-xs font-bold text-primary mb-1 uppercase">专家建议</div>
-<p class="text-sm font-medium text-slate-900">鉴于 PSA 动态变化，建议考虑增加 <span class="text-primary font-bold">地舒单抗 (Denosumab)</span> 联合治疗以预防骨相关事件，并考虑进行 PSMA-PET/CT 检查。</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-
-<!-- Bottom Input Box -->
-<div class="p-4 bg-white border-t border-slate-200">
-<div class="max-w-4xl mx-auto relative bg-slate-50 border border-slate-200 rounded-2xl focus-within:ring-2 focus-within:ring-primary/20 transition-all p-2">
-<textarea class="w-full bg-transparent border-none focus:ring-0 text-sm py-2 px-3 min-h-[80px] resize-none" placeholder="描述您需要 AI 辅助的操作或输入问题..." rows="2"></textarea>
-<div class="flex items-center justify-between px-2 pb-1">
-<div class="flex items-center gap-1">
-<button class="p-2 text-slate-500 hover:text-primary hover:bg-white rounded-lg transition-colors">
-<span class="material-symbols-outlined text-xl" data-icon="attach_file">attach_file</span>
-</button>
-<button class="p-2 text-slate-500 hover:text-primary hover:bg-white rounded-lg transition-colors">
-<span class="material-symbols-outlined text-xl" data-icon="mic">mic</span>
-</button>
-<button class="p-2 text-slate-500 hover:text-primary hover:bg-white rounded-lg transition-colors">
-<span class="material-symbols-outlined text-xl" data-icon="image">image</span>
-</button>
-</div>
-<button class="bg-primary text-white p-2 rounded-xl flex items-center justify-center hover:brightness-110 transition-all">
-<span class="material-symbols-outlined" data-icon="send">send</span>
-</button>
-</div>
-</div>
-<div class="text-[10px] text-slate-400 text-center mt-2 font-label">AI 助手可能生成错误信息，请务必核实医学证据。</div>
-</div>
-</div>
-
-<!-- Right Column: Evidence & Action Panel -->
-<aside class="w-80 bg-slate-50 border-l border-slate-200 flex flex-col">
-<div class="p-5 flex-1 overflow-y-auto space-y-6">
-<!-- Patient Summary Card -->
-<div class="bg-white rounded-xl p-4 shadow-sm border border-slate-100">
-<div class="flex items-center gap-3 mb-4">
-<div class="w-12 h-12 rounded-lg bg-blue-50 flex items-center justify-center text-primary font-bold text-lg">
-                            张
-                        </div>
-<div>
-<div class="text-sm font-bold text-slate-900">张晓华 (男, 68岁)</div>
-<div class="text-[10px] text-slate-500">ID: SH62910392</div>
-</div>
-</div>
-<div class="flex items-center justify-between px-3 py-2 bg-red-50 rounded-lg">
-<span class="text-xs font-bold text-error">风险等级：高危</span>
-<span class="material-symbols-outlined text-error text-sm" data-icon="warning">warning</span>
-</div>
-</div>
-
-<!-- Citation Sources -->
-<div>
-<div class="text-xs font-label font-bold text-slate-500 mb-3 flex items-center gap-2">
-<span class="material-symbols-outlined text-sm" data-icon="menu_book">menu_book</span>
-                        引用依据 (4)
-                    </div>
-<div class="space-y-2">
-<div class="bg-white p-3 rounded-lg border border-slate-100 text-[11px] hover:border-primary/30 transition-colors cursor-pointer group">
-<div class="text-primary font-bold mb-1 group-hover:underline">2023-10-24 门诊记录</div>
-<div class="text-slate-500 line-clamp-1 italic">"PSA: 4.2ng/mL, 患者自述骨痛减轻..."</div>
-</div>
-<div class="bg-white p-3 rounded-lg border border-slate-100 text-[11px] hover:border-primary/30 transition-colors cursor-pointer group">
-<div class="text-primary font-bold mb-1 group-hover:underline">临床路径指南 v4.2</div>
-<div class="text-slate-500 line-clamp-1 italic">"mCRPC 阶段恩扎卢胺联合骨靶向..."</div>
-</div>
-<div class="bg-white p-3 rounded-lg border border-slate-100 text-[11px] hover:border-primary/30 transition-colors cursor-pointer">
-<div class="text-primary font-bold mb-1 group-hover:underline">ASCO 2023 研究摘要</div>
-<div class="text-slate-500 line-clamp-1 italic">"关于恩扎卢胺耐药机制的最新进展..."</div>
-</div>
-</div>
-</div>
-</div>
-
-<!-- Action Footer -->
-<div class="p-5 border-t border-slate-200 bg-white space-y-2">
-<button class="w-full bg-slate-50 border border-slate-200 text-slate-700 py-2.5 rounded-lg text-xs font-bold flex items-center justify-center gap-2 hover:bg-slate-100 transition-colors">
-<span class="material-symbols-outlined text-sm" data-icon="task">task</span>
-                    生成风险任务
+          <div class="grid gap-6 p-6 lg:grid-cols-2">
+            <section class="rounded-3xl border border-slate-200 bg-slate-50 p-5">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-blue-700">person_search</span>
+                <h2 class="text-sm font-bold text-slate-900">患者搜索</h2>
+              </div>
+              <div class="mt-4 space-y-3">
+                <input id="patientSearchInput" type="text" class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15" placeholder="例如：29426 / 患者1 / 李主任 / 韩主任_查房">
+                <button id="searchPatientButton" type="button" class="inline-flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm hover:bg-slate-50">
+                  <span class="material-symbols-outlined text-base">manage_search</span>
+                  搜索患者
                 </button>
-<button class="w-full bg-slate-50 border border-slate-200 text-slate-700 py-2.5 rounded-lg text-xs font-bold flex items-center justify-center gap-2 hover:bg-slate-100 transition-colors">
-<span class="material-symbols-outlined text-sm" data-icon="feedback">feedback</span>
-                    提交规则反馈
-                </button>
-<button class="w-full bg-primary text-white py-2.5 rounded-lg text-xs font-bold flex items-center justify-center gap-2 hover:brightness-110 transition-all shadow-md">
-<span class="material-symbols-outlined text-sm" data-icon="download">download</span>
-                    导出分析报告
-                </button>
-</div>
-</aside>
-</section>
-</main>
+              </div>
+            </section>
+
+            <section class="rounded-3xl border border-slate-200 bg-slate-50 p-5">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-blue-700">quiz</span>
+                <h2 class="text-sm font-bold text-slate-900">问题输入</h2>
+              </div>
+              <div class="mt-4 space-y-3">
+                <textarea id="questionInput" rows="4" class="w-full resize-none rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm leading-7 text-slate-800 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15" placeholder="例如：请总结当前患者本次就诊的主要不适、关键检查、当前用药和下一步计划。"></textarea>
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <p id="questionInlineHint" class="text-xs font-semibold text-amber-600">请先输入问题或选择一个预设问题。</p>
+                  <button id="runRetrievalButton" type="button" class="inline-flex items-center gap-2 rounded-2xl bg-primary px-4 py-2.5 text-sm font-bold text-white hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50">
+                    <span class="material-symbols-outlined text-base">send</span>
+                    <span id="runRetrievalButtonText">本地查找</span>
+                  </button>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <section class="border-t border-slate-100 bg-white px-6 py-3.5">
+            <div class="flex items-start justify-between gap-4">
+              <h2 class="text-sm font-bold text-slate-900">心内科预设问题</h2>
+              <span class="rounded-full bg-blue-50 px-2 py-1 text-xs font-bold text-blue-700">JSON 配置驱动</span>
+            </div>
+            <div class="mt-2.5 rounded-3xl border border-slate-200 bg-slate-50/80 p-2.5">
+              <button id="promptPickerButton" type="button" aria-expanded="false" class="flex w-full items-center justify-between gap-4 rounded-2xl bg-white px-3.5 py-2.5 text-left shadow-sm hover:bg-slate-50">
+                <div class="min-w-0">
+                  <div class="text-xs font-bold uppercase tracking-wide text-slate-400">当前选择</div>
+                  <div id="selectedPromptLabel" class="mt-1 truncate text-sm font-bold text-slate-900">未选择预设问题</div>
+                  <div id="selectedPromptDescription" class="mt-0.5 truncate text-xs leading-5 text-slate-500"></div>
+                </div>
+                <span class="prompt-group-chevron material-symbols-outlined text-slate-400">expand_more</span>
+              </button>
+              <div id="promptPickerPanel" class="mt-2.5 space-y-1.5"></div>
+            </div>
+          </section>
+        </section>
+
+        <section id="summarySection" class="hidden rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <h2 class="text-sm font-bold text-slate-900">模型总结结果</h2>
+              <p class="mt-1 text-xs text-slate-500">选择患者后会自动基于当前患者资料和命中证据生成总结。</p>
+            </div>
+            <span class="material-symbols-outlined text-slate-300">smart_toy</span>
+          </div>
+          <div id="summaryResultPanel" class="mt-4"></div>
+        </section>
+      </div>
+
+      <aside class="xl:col-span-2">
+        <section class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <h2 class="text-sm font-bold text-slate-900">查询结果</h2>
+              <p id="retrievalDebug" class="mt-1 text-xs text-slate-500">暂无检索结果</p>
+            </div>
+            <span class="material-symbols-outlined text-slate-300">query_stats</span>
+          </div>
+          <div id="retrievalResultsPanel" class="mt-4"></div>
+        </section>
+      </aside>
+    </section>
+  </main>
+
+  <div id="settingsModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-2xl rounded-3xl bg-white shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-100 px-6 py-4">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900">模型设置</h3>
+          <p class="mt-1 text-xs text-slate-500">配置兼容接口，并用浏览器本地口令加密保存。</p>
+        </div>
+        <button id="closeSettingsButton" type="button" class="rounded-full p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-600">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <div class="space-y-5 px-6 py-5">
+        <div class="grid gap-4 md:grid-cols-2">
+          <label class="block">
+            <span class="mb-2 block text-xs font-bold uppercase tracking-wide text-slate-500">Base URL</span>
+            <input id="configBaseUrl" type="text" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15" placeholder="https://dashscope.aliyuncs.com/compatible-mode/v1">
+          </label>
+          <label class="block">
+            <span class="mb-2 block text-xs font-bold uppercase tracking-wide text-slate-500">Model</span>
+            <input id="configModel" type="text" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15" placeholder="qwen-plus">
+          </label>
+        </div>
+        <label class="block">
+          <span class="mb-2 block text-xs font-bold uppercase tracking-wide text-slate-500">API Key</span>
+          <input id="configApiKey" type="password" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15" placeholder="sk-...">
+        </label>
+        <div class="grid gap-4 md:grid-cols-2">
+          <label class="block">
+            <span class="mb-2 block text-xs font-bold uppercase tracking-wide text-slate-500">加密保存口令</span>
+            <input id="configPassphrase" type="password" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15" placeholder="仅保存在当前浏览器">
+          </label>
+          <label class="block">
+            <span class="mb-2 block text-xs font-bold uppercase tracking-wide text-slate-500">解锁口令</span>
+            <input id="unlockPassphrase" type="password" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15" placeholder="打开页面后用来解锁">
+          </label>
+        </div>
+        <div class="rounded-2xl bg-slate-50 px-4 py-3">
+          <p id="configState" class="text-xs font-semibold text-slate-500">保存后，API Key 将以加密形式存放在浏览器本地。</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 px-6 py-4">
+        <button id="clearConfigButton" type="button" class="rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-50">清除本地配置</button>
+        <div class="flex flex-wrap items-center gap-3">
+          <button id="unlockConfigButton" type="button" class="rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">解锁配置</button>
+          <button id="validateConfigButton" type="button" class="rounded-xl border border-primary/20 bg-blue-50 px-4 py-2 text-sm font-semibold text-primary hover:bg-blue-100">验证模型</button>
+          <button id="saveConfigButton" type="button" class="rounded-xl bg-primary px-4 py-2 text-sm font-bold text-white hover:brightness-110">加密保存</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="patientModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-slate-900/60 p-4 md:p-8 backdrop-blur-md"></div>
+
+  <script src="../data/patient-recording-map.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/ai-workbench.js"></script>
 </body>
 </html>

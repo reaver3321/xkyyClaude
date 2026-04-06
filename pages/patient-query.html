@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>患者查询 - 上海市第六人民医院</title>
+<title>患者查询 - 上海市胸科医院</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700&amp;family=Inter:wght@400;500;600&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
@@ -39,7 +39,7 @@
 <!-- TopNavBar -->
 <header class="fixed top-0 left-0 right-0 h-16 bg-white border-b border-slate-200 flex justify-between items-center px-6 z-50">
 <div class="flex items-center gap-4">
-<span class="text-xl font-bold text-primary font-headline">上海市第六人民医院</span>
+<span class="text-xl font-bold text-primary font-headline">上海市胸科医院</span>
 <div class="ml-8 relative">
 <span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-400">search</span>
 <input class="pl-10 pr-4 py-1.5 bg-slate-50 border-none rounded-lg text-sm w-80 focus:ring-2 focus:ring-primary/20" placeholder="搜索患者、病例或知识库..." type="text"/>
@@ -77,15 +77,15 @@
 </a>
 <a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200 transition-colors" href="./risk-tasks.html">
 <span class="material-symbols-outlined" data-icon="warning">warning</span>
-<span class="text-sm font-label">风险任务中心</span>
+<span class="text-sm font-label">风险任务</span>
 </a>
 <a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200 transition-colors" href="./rule-adjustment.html">
 <span class="material-symbols-outlined" data-icon="settings_input_component">settings_input_component</span>
-<span class="text-sm font-label">规则调整中心</span>
+<span class="text-sm font-label">规则管理</span>
 </a>
 <a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200 transition-colors" href="./relationship-graph.html">
 <span class="material-symbols-outlined" data-icon="hub">hub</span>
-<span class="text-sm font-label">关系图谱与洞察</span>
+<span class="text-sm font-label">图谱洞察</span>
 </a>
 <a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200 transition-colors" href="./quality-control.html">
 <span class="material-symbols-outlined" data-icon="fact_check">fact_check</span>
@@ -132,24 +132,24 @@
 <div class="p-3">
 <span class="material-symbols-outlined text-primary text-3xl">auto_awesome</span>
 </div>
-<input class="flex-1 border-none focus:ring-0 text-lg py-3 placeholder:text-slate-400 font-medium" placeholder="使用自然语言描述您想查找的患者特征..." type="text" value="寻找上个月接受恩扎卢胺治疗的高风险前列腺癌患者"/>
+<input class="flex-1 border-none focus:ring-0 text-lg py-3 placeholder:text-slate-400 font-medium" placeholder="使用自然语言描述您想查找的患者特征..." type="text" value="查找近一个月反复胸闷气促且复查 CT 异常的高风险患者"/>
 <button class="bg-primary text-white px-8 py-4 rounded-xl font-bold hover:bg-primary/90 transition-all flex items-center gap-2 shadow-lg">智能查询</button>
 </div>
 <div class="mt-4 flex items-center gap-3">
 <span class="text-sm text-slate-500 font-medium">建议查询:</span>
 <div class="flex flex-wrap gap-2">
 <button class="text-xs bg-white text-slate-600 px-3 py-1.5 rounded-full border border-slate-200 hover:border-primary hover:text-primary transition-all shadow-sm">
-                    近三个月内HbA1c &gt; 7%的糖尿病患者
+                    近两周咳嗽咳痰加重且血氧下降的患者
                 </button>
 <button class="text-xs bg-white text-slate-600 px-3 py-1.5 rounded-full border border-slate-200 hover:border-primary hover:text-primary transition-all shadow-sm">
-                    肺癌IV期且伴有骨转移的患者
+                    肺结节复查异常并建议住院评估的患者
                 </button>
 </div>
 </div>
 </section>
 
 <!-- Unified Filters -->
-<section class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 mb-8">
+<section class="hidden bg-white p-4 rounded-xl shadow-sm border border-slate-100 mb-8">
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-4 items-end">
 <div class="space-y-1.5">
 <label class="text-xs font-bold text-slate-500 uppercase font-label">患者姓名</label>
@@ -231,7 +231,7 @@
 <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase">患者 ID</th>
 <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase">年龄/性别</th>
 <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase">最后更新</th>
-<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase">匹配原因</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase">临床总结</th>
 <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase text-right">操作</th>
 </tr>
 </thead>
