@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8"/>
+    <title>Audio Test</title>
+    <style>
+        body { padding: 20px; font-family: Arial, sans-serif; max-width: 900px; margin: 0 auto; }
+        .test-section { margin: 20px 0; padding: 20px; border: 1px solid #ccc; border-radius: 8px; }
+        audio { width: 100%; margin-top: 10px; }
+        code { background: #f5f5f5; padding: 2px 4px; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <h1>Audio Test</h1>
+    <p>Patient: <strong id="patientId">29461</strong></p>
+
+    <div class="test-section">
+        <h2>Test 1: direct src from patientRecordingMap</h2>
+        <p>URL: <code id="audio1Url">loading...</code></p>
+        <audio id="audio1" controls preload="none"></audio>
+    </div>
+
+    <div class="test-section">
+        <h2>Test 2: JS lazy assign</h2>
+        <button id="loadAudioButton" type="button">Load audio</button>
+        <p>cosKey: <code id="cosKey">loading...</code></p>
+        <audio id="audio2" controls preload="none"></audio>
+    </div>
+
+    <div class="test-section">
+        <h2>Test 3: fetch verification</h2>
+        <button id="checkFileButton" type="button">Check URL</button>
+        <p id="fileStatus"></p>
+    </div>
+
+    <script src="data/patient-recording-map.js"></script>
+    <script>
+        const targetPatientId = '29461';
+
+        function buildAudioUrl(record) {
+            if (!record) {
+                return '';
+            }
+
+            if (record.wavUrl) {
+                return record.wavUrl;
+            }
+
+            if (!record.audioBucket || !record.audioRegion || !record.cosKey) {
+                return '';
+            }
+
+            const encodedKey = String(record.cosKey)
+                .split('/')
+                .filter(Boolean)
+                .map(segment => encodeURIComponent(segment))
+                .join('/');
+
+            return `https://${record.audioBucket}.cos.${record.audioRegion}.myqcloud.com/${encodedKey}`;
+        }
+
+        function getTargetRecord() {
+            return window.patientRecordingMap
+                && window.patientRecordingMap.recordsById
+                && window.patientRecordingMap.recordsById[targetPatientId];
+        }
+
+        function loadAudio() {
+            const record = getTargetRecord();
+            const audio = document.getElementById('audio2');
+            const audioUrl = buildAudioUrl(record);
+            if (!audioUrl) {
+                return;
+            }
+
+            audio.src = audioUrl;
+            audio.load();
+        }
+
+        async function checkFile() {
+            const record = getTargetRecord();
+            const status = document.getElementById('fileStatus');
+            const audioUrl = buildAudioUrl(record);
+            if (!audioUrl) {
+                status.textContent = 'record not found';
+                status.style.color = 'red';
+                return;
+            }
+
+            try {
+                const response = await fetch(audioUrl, { method: 'HEAD' });
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+
+                const size = response.headers.get('Content-Length');
+                status.textContent = `OK: ${(size / 1024 / 1024).toFixed(2)} MB`;
+                status.style.color = 'green';
+            } catch (error) {
+                status.textContent = `ERROR: ${error.message}`;
+                status.style.color = 'red';
+            }
+        }
+
+        window.addEventListener('load', () => {
+            const record = getTargetRecord();
+            const audioUrl = buildAudioUrl(record);
+            document.getElementById('patientId').textContent = targetPatientId;
+
+            if (!record) {
+                document.getElementById('audio1Url').textContent = 'record not found';
+                document.getElementById('cosKey').textContent = 'record not found';
+                return;
+            }
+
+            document.getElementById('audio1Url').textContent = audioUrl || '';
+            document.getElementById('cosKey').textContent = record.cosKey || '';
+            document.getElementById('audio1').src = audioUrl || '';
+            document.getElementById('audio1').load();
+
+            document.getElementById('loadAudioButton').addEventListener('click', loadAudio);
+            document.getElementById('checkFileButton').addEventListener('click', checkFile);
+            checkFile();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,897 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>患者查询 - 上海市胸科医院</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700&amp;family=Inter:wght@400;500;600&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#005EB8",
+              "on-primary": "#ffffff",
+              "background": "#f9f9ff",
+              "surface": "#ffffff",
+              "on-surface": "#111c2d",
+              "error": "#ba1a1a",
+              "warning-amber": "#FFB300",
+              "action-orange": "#F57C00"
+            },
+            fontFamily: {
+              "headline": ["Noto Serif SC"],
+              "body": ["Inter"],
+              "label": ["Public Sans"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<link href="../css/common.css" rel="stylesheet"/>
+</head>
+<body class="bg-background text-on-surface min-h-screen">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 right-0 h-16 bg-white border-b border-slate-200 flex justify-between items-center px-6 z-50">
+<div class="flex items-center gap-4">
+<span class="text-xl font-bold text-primary font-headline">上海市胸科医院</span>
+<div class="ml-8 relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-400">search</span>
+<input class="pl-10 pr-4 py-1.5 bg-slate-50 border-none rounded-lg text-sm w-80 focus:ring-2 focus:ring-primary/20" placeholder="搜索患者、病例或知识库..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-slate-600 hover:bg-slate-50 p-2 rounded-full transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<div class="flex items-center gap-3 pl-4 border-l border-slate-200">
+<div class="text-right">
+<p class="text-xs font-bold text-on-surface">张主任</p>
+<p class="text-[10px] text-slate-500">胸内科 主任医师</p>
+</div>
+<img alt="Doctor's Profile" class="w-8 h-8 rounded-full border border-slate-200" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtTKuT-AZsPJufvJUiZtHRVSM08q3drt9ZOE2eWFxyyL10NsQ206AVfKnLZdNqlJMm1ELtJJfZIaOii1Zh88R55Z2krm4VH_OKWJWjQO3RGuLmyQQnBBS0W-UzNuUflHnpr_ggcdwqAXSX-wdapA5TgUyH2BI3sh1pGs1hs7PGbfP0N4d__vEATO2gzp3qqaa9oTmrNg7kZpC7mM76AlHBy-E5nPvzU0jlOG3b99Uooo-rsm2V6SkwtKZ7FjDfZRlpAAlJrvki8d4Y"/>
+</div>
+</div>
+</header>
+
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-64px)] w-64 bg-slate-50 border-r border-slate-200 flex flex-col z-40">
+<div class="p-6">
+<h2 class="text-lg font-bold text-primary font-headline">临床管理系统</h2>
+<p class="text-xs text-slate-500">Healthcare Dashboard</p>
+</div>
+<nav class="flex-1 px-3 space-y-1 overflow-y-auto">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200 transition-colors" href="../index.html">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-sm font-label">总览工作台</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-blue-50 text-primary font-bold border-r-4 border-primary" href="./patient-query.html">
+<span class="material-symbols-outlined" data-icon="person_search">person_search</span>
+<span class="text-sm font-label">患者查询</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200 transition-colors" href="./risk-tasks.html">
+<span class="material-symbols-outlined" data-icon="warning">warning</span>
+<span class="text-sm font-label">风险任务</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200 transition-colors" href="./rule-adjustment.html">
+<span class="material-symbols-outlined" data-icon="settings_input_component">settings_input_component</span>
+<span class="text-sm font-label">规则管理</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200 transition-colors" href="./relationship-graph.html">
+<span class="material-symbols-outlined" data-icon="hub">hub</span>
+<span class="text-sm font-label">图谱洞察</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200 transition-colors" href="./quality-control.html">
+<span class="material-symbols-outlined" data-icon="fact_check">fact_check</span>
+<span class="text-sm font-label">智能质控</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200 transition-colors" href="./knowledge-training.html">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+<span class="text-sm font-label">知识训练</span>
+</a>
+<div class="py-1 group">
+<button class="w-full flex items-center justify-between px-4 py-3 text-slate-600 hover:bg-slate-200 transition-colors outline-none">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+<span class="text-sm font-label flex items-center gap-1">智能工作台 <span class="text-[10px] text-slate-400 font-normal">(测试)</span></span>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-sm rotate-icon">expand_more</span>
+</button>
+<div class="submenu-collapsed ml-4 pl-4 border-l border-slate-200 mt-1 space-y-1">
+<a href="./ai-workbench.html" class="w-full flex items-center gap-2 px-3 py-1.5 text-xs font-bold text-primary bg-white border border-primary/20 rounded hover:bg-primary hover:text-white transition-all mb-2">
+<span class="material-symbols-outlined text-sm">add_comment</span>
+新建对话
+</a>
+<div class="text-[10px] text-slate-400 font-bold px-3 mb-1 uppercase tracking-wider">最近对话</div>
+<a class="block px-3 py-1.5 text-xs text-slate-500 hover:text-primary truncate" href="./ai-workbench.html">前列腺癌耐药规则分析...</a>
+<a class="block px-3 py-1.5 text-xs text-slate-500 hover:text-primary truncate" href="./ai-workbench.html">PSA 趋势异常报告解读</a>
+<a class="block px-3 py-1.5 text-xs text-slate-500 hover:text-primary truncate" href="./ai-workbench.html">张*华治疗方案优化建议</a>
+</div>
+</div>
+</nav>
+</aside>
+
+<!-- Main Content -->
+<main class="ml-64 mt-16 p-8 max-w-[1600px]">
+<!-- Header Section -->
+<div class="mb-8">
+<h1 class="text-2xl font-bold text-on-surface font-headline mb-1">患者查询</h1>
+<p class="text-slate-500 text-sm">使用智能检索功能快速找到目标患者</p>
+</div>
+
+<!-- AI Search Section -->
+<section class="mb-8">
+<h2 class="text-lg font-bold text-on-surface font-headline mb-4">智能临床检索</h2>
+<div class="bg-white p-2 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-3">
+<div class="p-3">
+<span class="material-symbols-outlined text-primary text-3xl">auto_awesome</span>
+</div>
+<input class="flex-1 border-none focus:ring-0 text-lg py-3 placeholder:text-slate-400 font-medium" placeholder="使用自然语言描述您想查找的患者特征..." type="text" value="查找近一个月反复胸闷气促且复查 CT 异常的高风险患者"/>
+<button class="bg-primary text-white px-8 py-4 rounded-xl font-bold hover:bg-primary/90 transition-all flex items-center gap-2 shadow-lg">智能查询</button>
+</div>
+<div class="mt-4 flex items-center gap-3">
+<span class="text-sm text-slate-500 font-medium">建议查询:</span>
+<div class="flex flex-wrap gap-2">
+<button class="text-xs bg-white text-slate-600 px-3 py-1.5 rounded-full border border-slate-200 hover:border-primary hover:text-primary transition-all shadow-sm">
+                    近两周咳嗽咳痰加重且血氧下降的患者
+                </button>
+<button class="text-xs bg-white text-slate-600 px-3 py-1.5 rounded-full border border-slate-200 hover:border-primary hover:text-primary transition-all shadow-sm">
+                    肺结节复查异常并建议住院评估的患者
+                </button>
+</div>
+</div>
+</section>
+
+<!-- Unified Filters -->
+<section class="hidden bg-white p-4 rounded-xl shadow-sm border border-slate-100 mb-8">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-4 items-end">
+<div class="space-y-1.5">
+<label class="text-xs font-bold text-slate-500 uppercase font-label">患者姓名</label>
+<input class="w-full rounded-lg border-slate-200 text-sm focus:border-primary focus:ring-primary h-10" placeholder="输入姓名" type="text"/>
+</div>
+<div class="space-y-1.5">
+<label class="text-xs font-bold text-slate-500 uppercase font-label">患者 ID</label>
+<input class="w-full rounded-lg border-slate-200 text-sm focus:border-primary focus:ring-primary h-10" placeholder="输入 ID" type="text"/>
+</div>
+<div class="space-y-1.5">
+<label class="text-xs font-bold text-slate-500 uppercase font-label">病种</label>
+<select class="w-full rounded-lg border-slate-200 text-sm focus:border-primary focus:ring-primary h-10">
+<option>全部病种</option>
+<option selected="">前列腺癌</option>
+<option>肺癌</option>
+<option>结直肠癌</option>
+</select>
+</div>
+<div class="space-y-1.5">
+<label class="text-xs font-bold text-slate-500 uppercase font-label">治疗阶段</label>
+<select class="w-full rounded-lg border-slate-200 text-sm focus:border-primary focus:ring-primary h-10">
+<option>全部阶段</option>
+<option>首诊检查</option>
+<option>化疗中</option>
+<option>术后随访</option>
+</select>
+</div>
+<div class="space-y-1.5">
+<label class="text-xs font-bold text-slate-500 uppercase font-label">最后更新时间</label>
+<div class="relative">
+<input class="w-full rounded-lg border-slate-200 text-sm focus:border-primary focus:ring-primary h-10 pr-10" type="date"/>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="text-xs font-bold text-slate-500 uppercase font-label">服务状态</label>
+<select class="w-full rounded-lg border-slate-200 text-sm focus:border-primary focus:ring-primary h-10">
+<option>全部状态</option>
+<option>在院</option>
+<option>随访中</option>
+<option>已出院</option>
+</select>
+</div>
+<div class="xl:col-span-1 flex gap-2">
+<button class="flex-1 bg-primary text-white h-10 rounded-lg font-bold hover:bg-primary/90 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-lg">search</span>
+        查询
+    </button>
+<button class="w-10 h-10 flex items-center justify-center text-slate-500 border border-slate-200 rounded-lg hover:text-primary transition-colors" title="重置筛选">
+<span class="material-symbols-outlined">refresh</span>
+</button>
+</div>
+</div>
+</section>
+
+<!-- Patient List -->
+<section>
+<div class="flex justify-between items-end mb-6">
+<div>
+<h2 class="text-xl font-bold flex items-center gap-2">
+                    匹配患者 <span id="patientCountBadge" class="bg-primary/10 text-primary text-sm px-2 py-0.5 rounded-full">0</span>
+</h2>
+<p id="patientSampleNotice" class="text-xs text-slate-400 mt-2">当前先加载少量样本患者进行 Mapping 校验。</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 text-sm bg-white border border-slate-200 px-4 py-2 rounded-lg hover:bg-slate-50 transition-all shadow-sm">
+<span class="material-symbols-outlined text-[18px]">sort</span> 排序
+                </button>
+<button class="flex items-center gap-2 text-sm bg-white border border-slate-200 px-4 py-2 rounded-lg hover:bg-slate-50 transition-all shadow-sm">
+<span class="material-symbols-outlined text-[18px]">download</span> 导出数据
+                </button>
+</div>
+</div>
+
+<div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-slate-50/50 border-b border-slate-100">
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase">患者姓名</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase">患者 ID</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase">年龄/性别</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase">最后更新</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase">临床总结</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase text-right">操作</th>
+</tr>
+</thead>
+<tbody id="patientTableBody" class="divide-y divide-slate-50" style="display: none;">
+<!-- 患者29427 - 高血压查房 -->
+<tr class="hover:bg-blue-50/20 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-orange-100 flex items-center justify-center text-orange-700 font-bold text-sm">29</div>
+<div class="flex flex-col">
+<span class="font-bold text-slate-900 group-hover:text-primary transition-colors">29427</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="material-symbols-outlined text-blue-600 text-[14px]" title="有录音">mic</span>
+<span class="material-symbols-outlined text-green-600 text-[14px]" title="有分析文档">description</span>
+</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-sm text-slate-600">29427</td>
+<td class="px-6 py-5 text-sm text-slate-600">65 岁 / 男</td>
+<td class="px-6 py-5">
+<span class="px-2.5 py-1 rounded-md bg-orange-100 text-orange-700 text-[11px] font-bold">中风险</span>
+</td>
+<td class="px-6 py-5 text-sm text-slate-600">2024-03-23</td>
+<td class="px-6 py-5">
+<p class="text-xs text-slate-500 max-w-xs leading-relaxed">高血压病史7年，拟行RDN手术，术前查房评估。</p>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="text-primary hover:underline font-bold text-sm px-3 py-1.5 hover:bg-blue-50 rounded-lg transition-colors" onclick="event.stopPropagation(); openPatientModal('29427')">前次摘要</button>
+<button class="text-primary hover:underline font-bold text-sm px-3 py-1.5 hover:bg-blue-50 rounded-lg transition-colors" onclick="event.stopPropagation(); goToPatientProfile('29427')">完整档案</button>
+</div>
+</td>
+</tr>
+<!-- 患者29428 - 冠心病复查 -->
+<tr class="hover:bg-blue-50/20 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-green-100 flex items-center justify-center text-green-700 font-bold text-sm">29</div>
+<div class="flex flex-col">
+<span class="font-bold text-slate-900 group-hover:text-primary transition-colors">29428</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="material-symbols-outlined text-blue-600 text-[14px]" title="有录音">mic</span>
+<span class="material-symbols-outlined text-green-600 text-[14px]" title="有分析文档">description</span>
+</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-sm text-slate-600">29428</td>
+<td class="px-6 py-5 text-sm text-slate-600">70 岁 / 男</td>
+<td class="px-6 py-5">
+<span class="px-2.5 py-1 rounded-md bg-green-100 text-green-700 text-[11px] font-bold">低风险</span>
+</td>
+<td class="px-6 py-5 text-sm text-slate-600">2024-03-23</td>
+<td class="px-6 py-5">
+<p class="text-xs text-slate-500 max-w-xs leading-relaxed">冠心病、心衰后复查，起搏器植入术后随访。</p>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="text-primary hover:underline font-bold text-sm px-3 py-1.5 hover:bg-blue-50 rounded-lg transition-colors" onclick="event.stopPropagation(); openPatientModal('29428')">前次摘要</button>
+<button class="text-primary hover:underline font-bold text-sm px-3 py-1.5 hover:bg-blue-50 rounded-lg transition-colors" onclick="event.stopPropagation(); goToPatientProfile('29428')">完整档案</button>
+</div>
+</td>
+</tr>
+<!-- 患者29426 - 房颤失眠 -->
+<tr class="hover:bg-blue-50/20 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-red-100 flex items-center justify-center text-red-700 font-bold text-sm">29</div>
+<div class="flex flex-col">
+<span class="font-bold text-slate-900 group-hover:text-primary transition-colors">29426</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="material-symbols-outlined text-blue-600 text-[14px]" title="有录音">mic</span>
+<span class="material-symbols-outlined text-green-600 text-[14px]" title="有分析文档">description</span>
+</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-sm text-slate-600">29426</td>
+<td class="px-6 py-5 text-sm text-slate-600">68 岁 / 男</td>
+<td class="px-6 py-5">
+<span class="px-2.5 py-1 rounded-md bg-orange-100 text-orange-700 text-[11px] font-bold">中风险</span>
+</td>
+<td class="px-6 py-5 text-sm text-slate-600">2024-03-23</td>
+<td class="px-6 py-5">
+<p class="text-xs text-slate-500 max-w-xs leading-relaxed">房颤术后，合并严重失眠和焦虑，需精神心理科联合评估。</p>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="text-primary hover:underline font-bold text-sm px-3 py-1.5 hover:bg-blue-50 rounded-lg transition-colors" onclick="event.stopPropagation(); openPatientModal('29426')">前次摘要</button>
+<button class="text-primary hover:underline font-bold text-sm px-3 py-1.5 hover:bg-blue-50 rounded-lg transition-colors" onclick="event.stopPropagation(); goToPatientProfile('29426')">完整档案</button>
+</div>
+</td>
+</tr>
+<!-- 患者29461 - 新添加 -->
+<tr class="hover:bg-blue-50/20 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 font-bold text-sm">29</div>
+<div class="flex flex-col">
+<span class="font-bold text-slate-900 group-hover:text-primary transition-colors">29461</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="material-symbols-outlined text-blue-600 text-[14px]" title="有录音">mic</span>
+</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-sm text-slate-600">29461</td>
+<td class="px-6 py-5 text-sm text-slate-600">待补充</td>
+<td class="px-6 py-5">
+<span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-[11px] font-bold">待评估</span>
+</td>
+<td class="px-6 py-5 text-sm text-slate-600">2024-03-25</td>
+<td class="px-6 py-5">
+<p class="text-xs text-slate-500 max-w-xs leading-relaxed">新添加患者，医患对话录音已添加，待完善诊断和治疗信息。</p>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="text-primary hover:underline font-bold text-sm px-3 py-1.5 hover:bg-blue-50 rounded-lg transition-colors" onclick="event.stopPropagation(); openPatientModal('29461')">前次摘要</button>
+<button class="text-primary hover:underline font-bold text-sm px-3 py-1.5 hover:bg-blue-50 rounded-lg transition-colors" onclick="event.stopPropagation(); goToPatientProfile('29461')">完整档案</button>
+</div>
+</td>
+</tr>
+<!-- 患者29429 - 查房对话 -->
+<tr class="hover:bg-blue-50/20 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center text-slate-700 font-bold text-sm">29</div>
+<div class="flex flex-col">
+<span class="font-bold text-slate-900 group-hover:text-primary transition-colors">29429</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="material-symbols-outlined text-blue-600 text-[14px]" title="有录音">mic</span>
+<span class="material-symbols-outlined text-green-600 text-[14px]" title="有分析文档">description</span>
+</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-sm text-slate-600">29429</td>
+<td class="px-6 py-5 text-sm text-slate-600">待补充</td>
+<td class="px-6 py-5">
+<span class="px-2.5 py-1 rounded-md bg-green-100 text-green-700 text-[11px] font-bold">低风险</span>
+</td>
+<td class="px-6 py-5 text-sm text-slate-600">2024-03-23</td>
+<td class="px-6 py-5">
+<p class="text-xs text-slate-500 max-w-xs leading-relaxed">基于提供的转录文本，内容极度稀疏且缺乏具体的医疗信息。</p>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="text-primary hover:underline font-bold text-sm px-3 py-1.5 hover:bg-blue-50 rounded-lg transition-colors" onclick="event.stopPropagation(); openPatientModal('29429')">前次摘要</button>
+<button class="text-primary hover:underline font-bold text-sm px-3 py-1.5 hover:bg-blue-50 rounded-lg transition-colors" onclick="event.stopPropagation(); goToPatientProfile('29429')">完整档案</button>
+</div>
+</td>
+</tr>
+<!-- 患者29431 - 心脏血管堵塞 -->
+<tr class="hover:bg-blue-50/20 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-orange-100 flex items-center justify-center text-orange-700 font-bold text-sm">29</div>
+<div class="flex flex-col">
+<span class="font-bold text-slate-900 group-hover:text-primary transition-colors">29431</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="material-symbols-outlined text-blue-600 text-[14px]" title="有录音">mic</span>
+<span class="material-symbols-outlined text-green-600 text-[14px]" title="有分析文档">description</span>
+</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-sm text-slate-600">29431</td>
+<td class="px-6 py-5 text-sm text-slate-600">待补充</td>
+<td class="px-6 py-5">
+<span class="px-2.5 py-1 rounded-md bg-red-100 text-red-700 text-[11px] font-bold">高风险</span>
+</td>
+<td class="px-6 py-5 text-sm text-slate-600">2024-03-23</td>
+<td class="px-6 py-5">
+<p class="text-xs text-slate-500 max-w-xs leading-relaxed">心脏血管堵塞，疼痛频率增加，今日安排被撤除，等待造影检查。</p>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="text-primary hover:underline font-bold text-sm px-3 py-1.5 hover:bg-blue-50 rounded-lg transition-colors" onclick="event.stopPropagation(); openPatientModal('29431')">前次摘要</button>
+<button class="text-primary hover:underline font-bold text-sm px-3 py-1.5 hover:bg-blue-50 rounded-lg transition-colors" onclick="event.stopPropagation(); goToPatientProfile('29431')">完整档案</button>
+</div>
+</td>
+</tr>
+<!-- 患者29427 - 高血压RDN手术 -->
+<tr class="hover:bg-blue-50/20 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-orange-100 flex items-center justify-center text-orange-700 font-bold text-sm">27</div>
+<div class="flex flex-col">
+<span class="font-bold text-slate-900 group-hover:text-primary transition-colors">29427</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="material-symbols-outlined text-blue-600 text-[14px]" title="有录音">mic</span>
+<span class="material-symbols-outlined text-green-600 text-[14px]" title="有分析文档">description</span>
+</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-sm text-slate-600">29427</td>
+<td class="px-6 py-5 text-sm text-slate-600">待补充</td>
+<td class="px-6 py-5">
+<span class="px-2.5 py-1 rounded-md bg-red-100 text-red-700 text-[11px] font-bold">高风险</span>
+</td>
+<td class="px-6 py-5 text-sm text-slate-600">2024-03-23</td>
+<td class="px-6 py-5">
+<p class="text-xs text-slate-500 max-w-xs leading-relaxed">高血压7年，拟行RDN手术，血压控制不佳，下午血压145/105 mmHg。</p>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="text-primary hover:underline font-bold text-sm px-3 py-1.5 hover:bg-blue-50 rounded-lg transition-colors" onclick="event.stopPropagation(); openPatientModal('29427')">前次摘要</button>
+<button class="text-primary hover:underline font-bold text-sm px-3 py-1.5 hover:bg-blue-50 rounded-lg transition-colors" onclick="event.stopPropagation(); goToPatientProfile('29427')">完整档案</button>
+</div>
+</td>
+</tr>
+<!-- 患者29433 - 肿瘤免疫治疗 -->
+<tr class="hover:bg-blue-50/20 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-orange-100 flex items-center justify-center text-orange-700 font-bold text-sm">29</div>
+<div class="flex flex-col">
+<span class="font-bold text-slate-900 group-hover:text-primary transition-colors">29433</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="material-symbols-outlined text-blue-600 text-[14px]" title="有录音">mic</span>
+<span class="material-symbols-outlined text-green-600 text-[14px]" title="有分析文档">description</span>
+</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-sm text-slate-600">29433</td>
+<td class="px-6 py-5 text-sm text-slate-600">待补充</td>
+<td class="px-6 py-5">
+<span class="px-2.5 py-1 rounded-md bg-orange-100 text-orange-700 text-[11px] font-bold">中风险</span>
+</td>
+<td class="px-6 py-5 text-sm text-slate-600">2024-03-23</td>
+<td class="px-6 py-5">
+<p class="text-xs text-slate-500 max-w-xs leading-relaxed">肿瘤免疫治疗2次，药物可能对心肌有损伤，需立即停药并调整方案。</p>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="text-primary hover:underline font-bold text-sm px-3 py-1.5 hover:bg-blue-50 rounded-lg transition-colors" onclick="event.stopPropagation(); openPatientModal('29433')">前次摘要</button>
+<button class="text-primary hover:underline font-bold text-sm px-3 py-1.5 hover:bg-blue-50 rounded-lg transition-colors" onclick="event.stopPropagation(); goToPatientProfile('29433')">完整档案</button>
+</div>
+</td>
+</tr>
+<!-- 患者29434 - 高风险手术 -->
+<tr class="hover:bg-blue-50/20 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-red-100 flex items-center justify-center text-red-700 font-bold text-sm">29</div>
+<div class="flex flex-col">
+<span class="font-bold text-slate-900 group-hover:text-primary transition-colors">29434</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="material-symbols-outlined text-blue-600 text-[14px]" title="有录音">mic</span>
+<span class="material-symbols-outlined text-green-600 text-[14px]" title="有分析文档">description</span>
+</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-sm text-slate-600">29434</td>
+<td class="px-6 py-5 text-sm text-slate-600">待补充</td>
+<td class="px-6 py-5">
+<span class="px-2.5 py-1 rounded-md bg-red-100 text-red-700 text-[11px] font-bold">高风险</span>
+</td>
+<td class="px-6 py-5 text-sm text-slate-600">2024-03-23</td>
+<td class="px-6 py-5">
+<p class="text-xs text-slate-500 max-w-xs leading-relaxed">两周前开始出现症状，吸烟史，明天进行高风险操作，家属表示恐惧。</p>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="text-primary hover:underline font-bold text-sm px-3 py-1.5 hover:bg-blue-50 rounded-lg transition-colors" onclick="event.stopPropagation(); openPatientModal('29434')">前次摘要</button>
+<button class="text-primary hover:underline font-bold text-sm px-3 py-1.5 hover:bg-blue-50 rounded-lg transition-colors" onclick="event.stopPropagation(); goToPatientProfile('29434')">完整档案</button>
+</div>
+</td>
+</tr>
+<!-- 患者29436 - 高龄患者 -->
+<tr class="hover:bg-blue-50/20 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-red-100 flex items-center justify-center text-red-700 font-bold text-sm">29</div>
+<div class="flex flex-col">
+<span class="font-bold text-slate-900 group-hover:text-primary transition-colors">29436</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="material-symbols-outlined text-blue-600 text-[14px]" title="有录音">mic</span>
+<span class="material-symbols-outlined text-green-600 text-[14px]" title="有分析文档">description</span>
+</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-sm text-slate-600">29436</td>
+<td class="px-6 py-5 text-sm text-slate-600">待补充</td>
+<td class="px-6 py-5">
+<span class="px-2.5 py-1 rounded-md bg-red-100 text-red-700 text-[11px] font-bold">高风险</span>
+</td>
+<td class="px-6 py-5 text-sm text-slate-600">2024-03-23</td>
+<td class="px-6 py-5">
+<p class="text-xs text-slate-500 max-w-xs leading-relaxed">88岁高龄患者，两个月病情不稳定，需吸氧，评估支架手术可行性。</p>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="text-primary hover:underline font-bold text-sm px-3 py-1.5 hover:bg-blue-50 rounded-lg transition-colors" onclick="event.stopPropagation(); openPatientModal('29436')">前次摘要</button>
+<button class="text-primary hover:underline font-bold text-sm px-3 py-1.5 hover:bg-blue-50 rounded-lg transition-colors" onclick="event.stopPropagation(); goToPatientProfile('29436')">完整档案</button>
+</div>
+</td>
+</tr>
+<!-- 患者29437 - 非医疗对话 -->
+<tr class="hover:bg-blue-50/20 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center text-slate-700 font-bold text-sm">29</div>
+<div class="flex flex-col">
+<span class="font-bold text-slate-900 group-hover:text-primary transition-colors">29437</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="material-symbols-outlined text-blue-600 text-[14px]" title="有录音">mic</span>
+<span class="material-symbols-outlined text-green-600 text-[14px]" title="有分析文档">description</span>
+</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-sm text-slate-600">29437</td>
+<td class="px-6 py-5 text-sm text-slate-600">待补充</td>
+<td class="px-6 py-5">
+<span class="px-2.5 py-1 rounded-md bg-green-100 text-green-700 text-[11px] font-bold">低风险</span>
+</td>
+<td class="px-6 py-5 text-sm text-slate-600">2024-03-23</td>
+<td class="px-6 py-5">
+<p class="text-xs text-slate-500 max-w-xs leading-relaxed">非医疗内容的对话，不包含任何医疗记录信息。</p>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="text-primary hover:underline font-bold text-sm px-3 py-1.5 hover:bg-blue-50 rounded-lg transition-colors" onclick="event.stopPropagation(); openPatientModal('29437')">前次摘要</button>
+<button class="text-primary hover:underline font-bold text-sm px-3 py-1.5 hover:bg-blue-50 rounded-lg transition-colors" onclick="event.stopPropagation(); goToPatientProfile('29437')">完整档案</button>
+</div>
+</td>
+</tr>
+<!-- 患者29439 - 瓣膜置换术后 -->
+<tr class="hover:bg-blue-50/20 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-orange-100 flex items-center justify-center text-orange-700 font-bold text-sm">29</div>
+<div class="flex flex-col">
+<span class="font-bold text-slate-900 group-hover:text-primary transition-colors">29439</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="material-symbols-outlined text-blue-600 text-[14px]" title="有录音">mic</span>
+<span class="material-symbols-outlined text-green-600 text-[14px]" title="有分析文档">description</span>
+</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-sm text-slate-600">29439</td>
+<td class="px-6 py-5 text-sm text-slate-600">待补充</td>
+<td class="px-6 py-5">
+<span class="px-2.5 py-1 rounded-md bg-orange-100 text-orange-700 text-[11px] font-bold">中风险</span>
+</td>
+<td class="px-6 py-5 text-sm text-slate-600">2024-03-23</td>
+<td class="px-6 py-5">
+<p class="text-xs text-slate-500 max-w-xs leading-relaxed">心脏瓣膜置换术后，近期出现活动后胸闷及搏动感，数值170高危。</p>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="text-primary hover:underline font-bold text-sm px-3 py-1.5 hover:bg-blue-50 rounded-lg transition-colors" onclick="event.stopPropagation(); openPatientModal('29439')">前次摘要</button>
+<button class="text-primary hover:underline font-bold text-sm px-3 py-1.5 hover:bg-blue-50 rounded-lg transition-colors" onclick="event.stopPropagation(); goToPatientProfile('29439')">完整档案</button>
+</div>
+</td>
+</tr>
+<!-- 患者29441 - 维生素咨询 -->
+<tr class="hover:bg-blue-50/20 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center text-slate-700 font-bold text-sm">29</div>
+<div class="flex flex-col">
+<span class="font-bold text-slate-900 group-hover:text-primary transition-colors">29441</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="material-symbols-outlined text-blue-600 text-[14px]" title="有录音">mic</span>
+<span class="material-symbols-outlined text-green-600 text-[14px]" title="有分析文档">description</span>
+</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-sm text-slate-600">29441</td>
+<td class="px-6 py-5 text-sm text-slate-600">待补充</td>
+<td class="px-6 py-5">
+<span class="px-2.5 py-1 rounded-md bg-green-100 text-green-700 text-[11px] font-bold">低风险</span>
+</td>
+<td class="px-6 py-5 text-sm text-slate-600">2024-03-23</td>
+<td class="px-6 py-5">
+<p class="text-xs text-slate-500 max-w-xs leading-relaxed">极短且碎片化对话，提及维生素A和E，缺乏完整医疗信息。</p>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="text-primary hover:underline font-bold text-sm px-3 py-1.5 hover:bg-blue-50 rounded-lg transition-colors" onclick="event.stopPropagation(); openPatientModal('29441')">前次摘要</button>
+<button class="text-primary hover:underline font-bold text-sm px-3 py-1.5 hover:bg-blue-50 rounded-lg transition-colors" onclick="event.stopPropagation(); goToPatientProfile('29441')">完整档案</button>
+</div>
+</td>
+</tr>
+<!-- 患者29443 - 血管淤积高血压 -->
+<tr class="hover:bg-blue-50/20 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-orange-100 flex items-center justify-center text-orange-700 font-bold text-sm">29</div>
+<div class="flex flex-col">
+<span class="font-bold text-slate-900 group-hover:text-primary transition-colors">29443</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="material-symbols-outlined text-blue-600 text-[14px]" title="有录音">mic</span>
+<span class="material-symbols-outlined text-green-600 text-[14px]" title="有分析文档">description</span>
+</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-sm text-slate-600">29443</td>
+<td class="px-6 py-5 text-sm text-slate-600">待补充</td>
+<td class="px-6 py-5">
+<span class="px-2.5 py-1 rounded-md bg-orange-100 text-orange-700 text-[11px] font-bold">中风险</span>
+</td>
+<td class="px-6 py-5 text-sm text-slate-600">2024-03-23</td>
+<td class="px-6 py-5">
+<p class="text-xs text-slate-500 max-w-xs leading-relaxed">血管淤积20年，当前血压180，需每日监测两周后复诊调药。</p>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="text-primary hover:underline font-bold text-sm px-3 py-1.5 hover:bg-blue-50 rounded-lg transition-colors" onclick="event.stopPropagation(); openPatientModal('29443')">前次摘要</button>
+<button class="text-primary hover:underline font-bold text-sm px-3 py-1.5 hover:bg-blue-50 rounded-lg transition-colors" onclick="event.stopPropagation(); goToPatientProfile('29443')">完整档案</button>
+</div>
+</td>
+</tr>
+<!-- 患者29444 - 语音识别错误 -->
+<tr class="hover:bg-blue-50/20 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center text-slate-700 font-bold text-sm">29</div>
+<div class="flex flex-col">
+<span class="font-bold text-slate-900 group-hover:text-primary transition-colors">29444</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="material-symbols-outlined text-blue-600 text-[14px]" title="有录音">mic</span>
+<span class="material-symbols-outlined text-green-600 text-[14px]" title="有分析文档">description</span>
+</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-sm text-slate-600">29444</td>
+<td class="px-6 py-5 text-sm text-slate-600">待补充</td>
+<td class="px-6 py-5">
+<span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-[11px] font-bold">待评估</span>
+</td>
+<td class="px-6 py-5 text-sm text-slate-600">2024-03-23</td>
+<td class="px-6 py-5">
+<p class="text-xs text-slate-500 max-w-xs leading-relaxed">语音识别错误严重，文本破碎，无法构成有效医疗记录。</p>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="text-primary hover:underline font-bold text-sm px-3 py-1.5 hover:bg-blue-50 rounded-lg transition-colors" onclick="event.stopPropagation(); openPatientModal('29444')">前次摘要</button>
+<button class="text-primary hover:underline font-bold text-sm px-3 py-1.5 hover:bg-blue-50 rounded-lg transition-colors" onclick="event.stopPropagation(); goToPatientProfile('29444')">完整档案</button>
+</div>
+</td>
+</tr>
+<!-- 患者29446 - 检查基本正常 -->
+<tr class="hover:bg-blue-50/20 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-green-100 flex items-center justify-center text-green-700 font-bold text-sm">29</div>
+<div class="flex flex-col">
+<span class="font-bold text-slate-900 group-hover:text-primary transition-colors">29446</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="material-symbols-outlined text-blue-600 text-[14px]" title="有录音">mic</span>
+<span class="material-symbols-outlined text-green-600 text-[14px]" title="有分析文档">description</span>
+</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-sm text-slate-600">29446</td>
+<td class="px-6 py-5 text-sm text-slate-600">待补充</td>
+<td class="px-6 py-5">
+<span class="px-2.5 py-1 rounded-md bg-green-100 text-green-700 text-[11px] font-bold">低风险</span>
+</td>
+<td class="px-6 py-5 text-sm text-slate-600">2024-03-23</td>
+<td class="px-6 py-5">
+<p class="text-xs text-slate-500 max-w-xs leading-relaxed">检查基本没事，血压无大问题，下午做超声，可尝试中药治疗。</p>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="text-primary hover:underline font-bold text-sm px-3 py-1.5 hover:bg-blue-50 rounded-lg transition-colors" onclick="event.stopPropagation(); openPatientModal('29446')">前次摘要</button>
+<button class="text-primary hover:underline font-bold text-sm px-3 py-1.5 hover:bg-blue-50 rounded-lg transition-colors" onclick="event.stopPropagation(); goToPatientProfile('29446')">完整档案</button>
+</div>
+</td>
+</tr>
+<!-- 患者29447 - 日程安排 -->
+<tr class="hover:bg-blue-50/20 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center text-slate-700 font-bold text-sm">29</div>
+<div class="flex flex-col">
+<span class="font-bold text-slate-900 group-hover:text-primary transition-colors">29447</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="material-symbols-outlined text-blue-600 text-[14px]" title="有录音">mic</span>
+<span class="material-symbols-outlined text-green-600 text-[14px]" title="有分析文档">description</span>
+</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-sm text-slate-600">29447</td>
+<td class="px-6 py-5 text-sm text-slate-600">待补充</td>
+<td class="px-6 py-5">
+<span class="px-2.5 py-1 rounded-md bg-green-100 text-green-700 text-[11px] font-bold">低风险</span>
+</td>
+<td class="px-6 py-5 text-sm text-slate-600">2024-03-23</td>
+<td class="px-6 py-5">
+<p class="text-xs text-slate-500 max-w-xs leading-relaxed">日程安排对话，不包含任何医疗相关的临床信息。</p>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="text-primary hover:underline font-bold text-sm px-3 py-1.5 hover:bg-blue-50 rounded-lg transition-colors" onclick="event.stopPropagation(); openPatientModal('29447')">前次摘要</button>
+<button class="text-primary hover:underline font-bold text-sm px-3 py-1.5 hover:bg-blue-50 rounded-lg transition-colors" onclick="event.stopPropagation(); goToPatientProfile('29447')">完整档案</button>
+</div>
+</td>
+</tr>
+<!-- 患者29448 - 心功能高危 -->
+<tr class="hover:bg-blue-50/20 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-red-100 flex items-center justify-center text-red-700 font-bold text-sm">29</div>
+<div class="flex flex-col">
+<span class="font-bold text-slate-900 group-hover:text-primary transition-colors">29448</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="material-symbols-outlined text-blue-600 text-[14px]" title="有录音">mic</span>
+<span class="material-symbols-outlined text-green-600 text-[14px]" title="有分析文档">description</span>
+</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-sm text-slate-600">29448</td>
+<td class="px-6 py-5 text-sm text-slate-600">待补充</td>
+<td class="px-6 py-5">
+<span class="px-2.5 py-1 rounded-md bg-red-100 text-red-700 text-[11px] font-bold">高风险</span>
+</td>
+<td class="px-6 py-5 text-sm text-slate-600">2024-03-23</td>
+<td class="px-6 py-5">
+<p class="text-xs text-slate-500 max-w-xs leading-relaxed">肾功能下降，心脏功能有问题，夜间缺氧，高危因素多。</p>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="text-primary hover:underline font-bold text-sm px-3 py-1.5 hover:bg-blue-50 rounded-lg transition-colors" onclick="event.stopPropagation(); openPatientModal('29448')">前次摘要</button>
+<button class="text-primary hover:underline font-bold text-sm px-3 py-1.5 hover:bg-blue-50 rounded-lg transition-colors" onclick="event.stopPropagation(); goToPatientProfile('29448')">完整档案</button>
+</div>
+</td>
+</tr>
+<!-- 患者29451 - 冠脉造影 -->
+<tr class="hover:bg-blue-50/20 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-orange-100 flex items-center justify-center text-orange-700 font-bold text-sm">29</div>
+<div class="flex flex-col">
+<span class="font-bold text-slate-900 group-hover:text-primary transition-colors">29451</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="material-symbols-outlined text-blue-600 text-[14px]" title="有录音">mic</span>
+<span class="material-symbols-outlined text-green-600 text-[14px]" title="有分析文档">description</span>
+</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-sm text-slate-600">29451</td>
+<td class="px-6 py-5 text-sm text-slate-600">待补充</td>
+<td class="px-6 py-5">
+<span class="px-2.5 py-1 rounded-md bg-orange-100 text-orange-700 text-[11px] font-bold">中风险</span>
+</td>
+<td class="px-6 py-5 text-sm text-slate-600">2024-03-23</td>
+<td class="px-6 py-5">
+<p class="text-xs text-slate-500 max-w-xs leading-relaxed">高血压糖尿病史，急诊检查有问题，需进行冠脉造影后手术。</p>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="text-primary hover:underline font-bold text-sm px-3 py-1.5 hover:bg-blue-50 rounded-lg transition-colors" onclick="event.stopPropagation(); openPatientModal('29451')">前次摘要</button>
+<button class="text-primary hover:underline font-bold text-sm px-3 py-1.5 hover:bg-blue-50 rounded-lg transition-colors" onclick="event.stopPropagation(); goToPatientProfile('29451')">完整档案</button>
+</div>
+</td>
+</tr>
+<!-- 患者29452 - 转诊精神科 -->
+<tr class="hover:bg-blue-50/20 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-orange-100 flex items-center justify-center text-orange-700 font-bold text-sm">29</div>
+<div class="flex flex-col">
+<span class="font-bold text-slate-900 group-hover:text-primary transition-colors">29452</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="material-symbols-outlined text-blue-600 text-[14px]" title="有录音">mic</span>
+<span class="material-symbols-outlined text-green-600 text-[14px]" title="有分析文档">description</span>
+</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-sm text-slate-600">29452</td>
+<td class="px-6 py-5 text-sm text-slate-600">待补充</td>
+<td class="px-6 py-5">
+<span class="px-2.5 py-1 rounded-md bg-orange-100 text-orange-700 text-[11px] font-bold">中风险</span>
+</td>
+<td class="px-6 py-5 text-sm text-slate-600">2024-03-23</td>
+<td class="px-6 py-5">
+<p class="text-xs text-slate-500 max-w-xs leading-relaxed">坐骨神经痛，非心脏问题，建议转诊精神卫生中心宛平路。</p>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="text-primary hover:underline font-bold text-sm px-3 py-1.5 hover:bg-blue-50 rounded-lg transition-colors" onclick="event.stopPropagation(); openPatientModal('29452')">前次摘要</button>
+<button class="text-primary hover:underline font-bold text-sm px-3 py-1.5 hover:bg-blue-50 rounded-lg transition-colors" onclick="event.stopPropagation(); goToPatientProfile('29452')">完整档案</button>
+</div>
+</td>
+</tr>
+<!-- 患者29454 - 血脂控制 -->
+<tr class="hover:bg-blue-50/20 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-green-100 flex items-center justify-center text-green-700 font-bold text-sm">29</div>
+<div class="flex flex-col">
+<span class="font-bold text-slate-900 group-hover:text-primary transition-colors">29454</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="material-symbols-outlined text-blue-600 text-[14px]" title="有录音">mic</span>
+<span class="material-symbols-outlined text-green-600 text-[14px]" title="有分析文档">description</span>
+</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-sm text-slate-600">29454</td>
+<td class="px-6 py-5 text-sm text-slate-600">待补充</td>
+<td class="px-6 py-5">
+<span class="px-2.5 py-1 rounded-md bg-green-100 text-green-700 text-[11px] font-bold">低风险</span>
+</td>
+<td class="px-6 py-5 text-sm text-slate-600">2024-03-23</td>
+<td class="px-6 py-5">
+<p class="text-xs text-slate-500 max-w-xs leading-relaxed">无特殊不适，医嘱控制好血脂，通过微信联系医生。</p>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="text-primary hover:underline font-bold text-sm px-3 py-1.5 hover:bg-blue-50 rounded-lg transition-colors" onclick="event.stopPropagation(); openPatientModal('29454')">前次摘要</button>
+<button class="text-primary hover:underline font-bold text-sm px-3 py-1.5 hover:bg-blue-50 rounded-lg transition-colors" onclick="event.stopPropagation(); goToPatientProfile('29454')">完整档案</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+
+<!-- Pagination -->
+<div class="px-6 py-5 bg-slate-50/50 border-t border-slate-100 flex items-center justify-between">
+<span id="patientPaginationSummary" class="text-sm text-slate-500">正在加载样本患者...</span>
+<div class="flex gap-2">
+<button class="w-10 h-10 flex items-center justify-center border border-slate-200 rounded-lg bg-white text-slate-400 hover:text-primary transition-all shadow-sm">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg bg-primary text-white font-bold shadow-md">1</button>
+<button class="w-10 h-10 flex items-center justify-center border border-slate-200 rounded-lg bg-white text-slate-600 hover:border-primary hover:text-primary transition-all shadow-sm">2</button>
+<button class="w-10 h-10 flex items-center justify-center border border-slate-200 rounded-lg bg-white text-slate-600 hover:border-primary hover:text-primary transition-all shadow-sm">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<!-- 患者快速摘要弹窗 -->
+<div id="patientModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-md z-[100] hidden items-center justify-center p-4 md:p-8 animate-fade-in"></div>
+
+<script src="../data/patient-recording-map.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/patient-query.js"></script>
+
+</body>
+</html>

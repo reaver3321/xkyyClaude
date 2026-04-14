@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>知识训练中心 - 上海市胸科医院</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700&amp;family=Inter:wght@400;500;600&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#005EB8",
+              "on-primary": "#ffffff",
+              "background": "#f9f9ff",
+              "surface": "#ffffff",
+              "on-surface": "#111c2d",
+              "error": "#ba1a1a",
+              "warning-amber": "#FFB300",
+              "action-orange": "#F57C00"
+            },
+            fontFamily: {
+              "headline": ["Noto Serif SC"],
+              "body": ["Inter"],
+              "label": ["Public Sans"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<link href="../css/common.css" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, h4, .brand-font { font-family: 'Noto Serif SC', serif; }
+        .label-font { font-family: 'Public Sans', sans-serif; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes scaleIn { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .animate-fade-in { animation: fadeIn 0.3s ease-out; }
+        .animate-scale-in { animation: scaleIn 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+        .backdrop-blur-custom { backdrop-filter: blur(8px); }
+    </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 right-0 h-16 bg-white border-b border-slate-200 flex justify-between items-center px-6 z-50">
+<div class="flex items-center gap-4">
+<span class="text-xl font-bold text-primary font-headline">上海市胸科医院</span>
+<div class="ml-8 relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-400">search</span>
+<input class="pl-10 pr-4 py-1.5 bg-slate-50 border-none rounded-lg text-sm w-80 focus:ring-2 focus:ring-primary/20" placeholder="搜索患者、病例或知识库..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-slate-600 hover:bg-slate-50 p-2 rounded-full transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<div class="flex items-center gap-3 pl-4 border-l border-slate-200">
+<div class="text-right">
+<p class="text-xs font-bold text-on-surface">李医生</p>
+<p class="text-[10px] text-slate-500">胸内科 主任医师</p>
+</div>
+<img alt="Doctor's Profile" class="w-8 h-8 rounded-full border border-slate-200" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0JhftLh6geeJ1DOhmQ8AKE8nK1HfmwZVcWu72m3HdUP4EWqfYSsQxILw7ewXtMpk2tEuRfv44ltIQUsJTW7W-drbYR3DtOupfQJuYWTLyR5dwCkNYFhx9eNk2TgCyYPgtPdnh7yiBtFfFnJ1iL93juBXNVhOKFQGFZ30ds3z5tb31g6KCXG5JRf7geoNfxMpoxwp4-c6DBi5ha-JJuZSMNUUhcH8BYmLppN61Ew6u0vlbGhWwIE3V05zcgLUzyTi2MO3byOB0wINb"/>
+</div>
+</div>
+</header>
+
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-64px)] w-64 bg-slate-50 border-r border-slate-200 flex flex-col z-40">
+<div class="p-6">
+<h2 class="text-lg font-bold text-primary font-headline">临床管理系统</h2>
+<p class="text-xs text-slate-500">Healthcare Dashboard</p>
+</div>
+<nav class="flex-1 px-3 space-y-1 overflow-y-auto">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200 transition-colors" href="../index.html">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-sm font-label">总览工作台</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200 transition-colors" href="./patient-query.html">
+<span class="material-symbols-outlined" data-icon="person_search">person_search</span>
+<span class="text-sm font-label">患者查询</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200 transition-colors" href="./risk-tasks.html">
+<span class="material-symbols-outlined" data-icon="warning">warning</span>
+<span class="text-sm font-label">风险任务</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200 transition-colors" href="./rule-adjustment.html">
+<span class="material-symbols-outlined" data-icon="settings_input_component">settings_input_component</span>
+<span class="text-sm font-label">规则管理</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200 transition-colors" href="./relationship-graph.html">
+<span class="material-symbols-outlined" data-icon="hub">hub</span>
+<span class="text-sm font-label">图谱洞察</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200 transition-colors" href="./quality-control.html">
+<span class="material-symbols-outlined" data-icon="fact_check">fact_check</span>
+<span class="text-sm font-label">智能质控</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-blue-50 text-primary font-bold border-r-4 border-primary" href="./knowledge-training.html">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+<span class="text-sm font-label">知识训练</span>
+</a>
+<div class="py-1 group">
+<button class="w-full flex items-center justify-between px-4 py-3 text-slate-600 hover:bg-slate-200 transition-colors outline-none">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+<span class="text-sm font-label flex items-center gap-1">智能工作台 <span class="text-[10px] text-slate-400 font-normal">(测试)</span></span>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-sm rotate-icon">expand_more</span>
+</button>
+<div class="submenu-collapsed ml-4 pl-4 border-l border-slate-200 mt-1 space-y-1">
+<a href="./ai-workbench.html" class="w-full flex items-center gap-2 px-3 py-1.5 text-xs font-bold text-primary bg-white border border-primary/20 rounded hover:bg-primary hover:text-white transition-all mb-2">
+<span class="material-symbols-outlined text-sm">add_comment</span>
+新建对话
+</a>
+<div class="text-[10px] text-slate-400 font-bold px-3 mb-1 uppercase tracking-wider">最近对话</div>
+<a class="block px-3 py-1.5 text-xs text-slate-500 hover:text-primary truncate" href="./ai-workbench.html">COPD急性加重预警规则分析...</a>
+<a class="block px-3 py-1.5 text-xs text-slate-500 hover:text-primary truncate" href="./ai-workbench.html">肺功能趋势异常报告解读</a>
+<a class="block px-3 py-1.5 text-xs text-slate-500 hover:text-primary truncate" href="./ai-workbench.html">张*华治疗方案优化建议</a>
+</div>
+</div>
+</nav>
+</aside>
+
+<!-- Main Content -->
+<main class="ml-64 mt-16 p-8 max-w-[1600px]">
+<!-- Header Section -->
+<div class="mb-8">
+<h1 class="text-2xl font-bold text-on-surface font-headline mb-1">知识训练中心 (Knowledge Training Center)</h1>
+<p class="text-slate-500 text-sm">基于 COPD 稳定期维持治疗方案的知识沉淀与智能学习成果。</p>
+</div>
+
+<!-- Category Filters -->
+<div class="bg-white border border-slate-200 rounded-xl p-6 mb-6 shadow-sm">
+<div class="flex flex-wrap items-center gap-4">
+<div class="flex items-center gap-2">
+<label class="text-xs font-bold text-slate-400 uppercase tracking-wider label-font">病种:</label>
+<select class="text-sm bg-slate-50 border-slate-200 rounded-md py-1.5 pl-3 pr-8 focus:ring-primary focus:border-primary">
+<option>慢性阻塞性肺疾病</option>
+<option>支气管哮喘</option>
+</select>
+</div>
+<div class="flex items-center gap-2">
+<label class="text-xs font-bold text-slate-400 uppercase tracking-wider label-font">策略类型:</label>
+<select class="text-sm bg-slate-50 border-slate-200 rounded-md py-1.5 pl-3 pr-8 focus:ring-primary focus:border-primary">
+<option>用药依从性</option>
+<option>不良反应预警</option>
+</select>
+</div>
+<div class="flex items-center gap-2">
+<label class="text-xs font-bold text-slate-400 uppercase tracking-wider label-font">知识状态:</label>
+<div class="flex gap-1.5">
+<button class="px-3 py-1 text-xs font-semibold rounded-full bg-blue-100 text-primary">全部</button>
+<button class="px-3 py-1 text-xs font-semibold rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200">已上线</button>
+<button class="px-3 py-1 text-xs font-semibold rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200">待审核</button>
+</div>
+</div>
+<div class="flex items-center gap-2 ml-auto">
+<label class="text-xs font-bold text-slate-400 uppercase tracking-wider label-font">时间范围:</label>
+<select class="text-sm bg-white border-slate-200 rounded-md py-1.5 pl-3 pr-8 focus:ring-primary focus:border-primary">
+<option>近30天</option>
+<option>近三个月</option>
+</select>
+</div>
+<button onclick="openNewTrainingModal()" class="bg-primary text-white px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 hover:opacity-90 transition-opacity ml-auto">
+<span class="material-symbols-outlined text-lg">add_circle</span>
+                            新增训练任务
+                        </button>
+</div>
+</div>
+
+<!-- Knowledge Cards Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Left Column: Knowledge Cards -->
+<div class="lg:col-span-2 space-y-6">
+<!-- Positive Knowledge Card -->
+<div class="group border border-slate-200 rounded-xl hover:shadow-md transition-shadow">
+<div class="p-4 bg-slate-50/50 flex justify-between items-start">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-emerald-600 bg-emerald-50 p-1.5 rounded-lg" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div>
+<h4 class="font-bold text-slate-800">FEV1 连续下降自动触发复诊建议</h4>
+<div class="flex items-center gap-3 mt-1">
+<span class="text-[11px] bg-blue-50 text-blue-700 px-2 py-0.5 rounded uppercase font-bold label-font">正向知识</span>
+<span class="text-[11px] bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded font-bold label-font">已上线</span>
+</div>
+</div>
+</div>
+<button onclick="openTrainingDetailModal()" class="text-primary text-sm font-semibold hover:underline">查看对比详情</button>
+</div>
+<div class="p-4 grid grid-cols-2 gap-4">
+<div class="bg-slate-50 p-3 rounded-lg border-l-4 border-slate-300">
+<p class="text-xs font-bold text-slate-500 mb-1">优化前 (规则逻辑)</p>
+<p class="text-sm text-slate-600 italic">"FEV1 &lt; 预计值50% 时提示异常"</p>
+</div>
+<div class="bg-primary/5 p-3 rounded-lg border-l-4 border-primary">
+<p class="text-xs font-bold text-primary mb-1">优化后 (智能体学习成果)</p>
+<p class="text-sm text-on-surface font-medium leading-relaxed">识别 FEV1 动态变化，若连续两次下降幅度 &gt; 15% 且绝对值 &lt; 预计值60%，自动触发早期复诊建议。</p>
+</div>
+</div>
+<div class="px-4 pb-4 flex justify-between items-center text-[11px] text-slate-400">
+<div class="flex gap-4">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span> 学习于 2023.10.24</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">verified_user</span> 适用阶段: 稳定期管理</span>
+</div>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">history_edu</span> 吸入制剂依从性监测</span>
+</div>
+</div>
+
+<!-- Negative Knowledge Card -->
+<div class="group border border-slate-200 rounded-xl hover:shadow-md transition-shadow">
+<div class="p-4 bg-slate-50/50 flex justify-between items-start">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-warning-amber bg-amber-50 p-1.5 rounded-lg" style="font-variation-settings: 'FILL' 1;">error</span>
+<div>
+<h4 class="font-bold text-slate-800">排除非病理性 FEV1 波动的误报经验</h4>
+<div class="flex items-center gap-3 mt-1">
+<span class="text-[11px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded uppercase font-bold label-font">反向知识</span>
+<span class="text-[11px] bg-blue-100 text-blue-700 px-2 py-0.5 rounded font-bold label-font">已采纳</span>
+</div>
+</div>
+</div>
+<button onclick="openTrainingDetailModal()" class="text-primary text-sm font-semibold hover:underline">查看对比详情</button>
+</div>
+<div class="p-4 grid grid-cols-2 gap-4">
+<div class="bg-slate-50 p-3 rounded-lg border-l-4 border-slate-300">
+<p class="text-xs font-bold text-slate-500 mb-1">优化前 (规则逻辑)</p>
+<p class="text-sm text-slate-600 italic">"所有 FEV1 波动均视为病情进展风险"</p>
+</div>
+<div class="bg-primary/5 p-3 rounded-lg border-l-4 border-primary">
+<p class="text-xs font-bold text-primary mb-1">优化后 (智能体学习成果)</p>
+<p class="text-sm text-on-surface font-medium leading-relaxed">排除剧烈运动或轻微感染导致的临时波动。增加 72 小时复测建议，减少 15% 的无效复诊预警。</p>
+</div>
+</div>
+<div class="px-4 pb-4 flex justify-between items-center text-[11px] text-slate-400">
+<div class="flex gap-4">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span> 学习于 2023.11.02</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">verified_user</span> 适用阶段: 急性加重恢复期</span>
+</div>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">history_edu</span> 三联吸入制剂协同策略</span>
+</div>
+</div>
+
+<!-- Pending Audit Card -->
+<div class="group border border-slate-200 rounded-xl opacity-80 grayscale-[0.2]">
+<div class="p-4 bg-slate-50/50 flex justify-between items-start">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-400 bg-white p-1.5 rounded-lg border border-slate-100">pending</span>
+<div>
+<h4 class="font-bold text-slate-800">吸入性糖皮质激素长期使用的骨质疏松预防</h4>
+<div class="flex items-center gap-3 mt-1">
+<span class="text-[11px] bg-blue-50 text-blue-700 px-2 py-0.5 rounded uppercase font-bold label-font">策略优化</span>
+<span class="text-[11px] bg-amber-100 text-amber-700 px-2 py-0.5 rounded font-bold label-font">审核中</span>
+</div>
+</div>
+</div>
+<button class="text-slate-400 text-sm font-semibold cursor-not-allowed">审核中...</button>
+</div>
+<div class="px-4 py-4">
+<p class="text-sm text-slate-600 line-clamp-2">摘要：结合患者骨密度基线，在ICS使用超过6个月后启动骨密度监测提醒逻辑...</p>
+</div>
+</div>
+</div>
+
+<!-- Right Column: Context & Metadata -->
+<div class="space-y-6">
+<!-- Training Sources -->
+<div>
+<h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">训练来源</h4>
+<div class="space-y-3">
+<div class="flex items-center gap-3 bg-white p-3 rounded-lg shadow-sm border border-slate-100">
+<span class="material-symbols-outlined text-primary">article</span>
+<div class="overflow-hidden">
+<p class="text-xs font-bold text-slate-800 truncate">噻托溴铵说明书 v4.0</p>
+<p class="text-[10px] text-slate-500">来源: 厂家更新文档</p>
+</div>
+</div>
+<div class="flex items-center gap-3 bg-white p-3 rounded-lg shadow-sm border border-slate-100">
+<span class="material-symbols-outlined text-action-orange">analytics</span>
+<div class="overflow-hidden">
+<p class="text-xs font-bold text-slate-800 truncate">RWE 真实世界研究数据</p>
+<p class="text-[10px] text-slate-500">来源: 医院数据集成 (N=1200)</p>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Processing Status Statistics -->
+<div>
+<h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">处理状态统计</h4>
+<div class="grid grid-cols-2 gap-2">
+<div class="bg-white p-4 rounded-lg text-center border border-slate-100">
+<p class="text-2xl font-bold text-primary brand-font">124</p>
+<p class="text-[10px] text-slate-500">已上线知识</p>
+</div>
+<div class="bg-white p-4 rounded-lg text-center border border-slate-100">
+<p class="text-2xl font-bold text-warning-amber brand-font">8</p>
+<p class="text-[10px] text-slate-500">待审核</p>
+</div>
+<div class="bg-white p-4 rounded-lg text-center border border-slate-100">
+<p class="text-2xl font-bold text-slate-400 brand-font">3</p>
+<p class="text-[10px] text-slate-500">已废弃</p>
+</div>
+<div class="bg-white p-4 rounded-lg text-center border border-slate-100">
+<p class="text-2xl font-bold text-emerald-600 brand-font">98%</p>
+<p class="text-[10px] text-slate-500">采纳率</p>
+</div>
+</div>
+</div>
+
+<!-- Supplementary Materials Upload -->
+<div class="pt-6 border-t border-slate-200">
+<h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">补充资料区</h4>
+<div class="border-2 border-dashed border-slate-300 rounded-xl p-6 text-center hover:border-primary hover:bg-primary/5 transition-all cursor-pointer">
+<span class="material-symbols-outlined text-3xl text-slate-300 mb-2">upload_file</span>
+<p class="text-xs font-semibold text-slate-600">点击或拖拽上传</p>
+<p class="text-[10px] text-slate-400 mt-1">支持 PDF, CSV 格式知识补强</p>
+</div>
+<button class="w-full mt-4 py-2 text-sm font-semibold text-primary border border-primary/20 rounded-lg hover:bg-primary/5">
+                            管理文献库
+                        </button>
+</div>
+
+<!-- Weekly Training Efficiency -->
+<div class="bg-primary rounded-xl p-4 text-white">
+<div class="flex justify-between items-center mb-2">
+<p class="text-xs font-bold opacity-80 uppercase tracking-widest">本周训练效能</p>
+<span class="material-symbols-outlined text-sm">trending_up</span>
+</div>
+<p class="text-2xl font-bold brand-font mb-1">+24 条新知识</p>
+<p class="text-[10px] opacity-70">较上周提升 18% · 处于高效学习状态</p>
+</div>
+</div>
+</div>
+</main>
+
+<!-- Full Page Modal Overlay for Training Detail -->
+<div id="trainingDetailModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-slate-900/60 backdrop-blur-md p-4 md:p-8 animate-fade-in">
+<!-- Main Large Modal Container -->
+<div class="bg-white w-full max-w-6xl max-h-[90vh] rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-scale-in border border-slate-200">
+<!-- Modal Header -->
+<header class="px-8 py-5 border-b border-slate-100 flex justify-between items-center bg-white sticky top-0 z-10">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">psychology_alt</span>
+<h2 class="text-xl font-bold text-slate-900 brand-font">知识训练详情</h2>
+</div>
+<button onclick="closeTrainingDetailModal()" class="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-full transition-all">
+<span class="material-symbols-outlined">close</span>
+</button>
+</header>
+
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto bg-slate-50/50">
+<div class="p-8 space-y-8">
+<!-- 1. 全景摘要区 -->
+<section class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+<div class="flex items-center gap-6">
+<div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-primary to-blue-800 flex items-center justify-center text-white text-3xl font-bold shadow-lg">
+<span class="material-symbols-outlined text-4xl">auto_awesome</span>
+</div>
+<div>
+<div class="flex items-center gap-3 mb-2">
+<h1 class="text-2xl font-bold text-slate-900 brand-font">FEV1 连续下降自动触发复诊建议</h1>
+<span class="px-3 py-1 rounded-full bg-blue-100 text-primary text-xs font-bold ring-1 ring-blue-200">智能学习成果</span>
+</div>
+<div class="flex flex-wrap items-center gap-y-2 gap-x-4 text-sm text-slate-500">
+<span class="flex items-center gap-1"><span class="font-medium text-slate-700">业务领域:</span> 慢性阻塞性肺疾病 (COPD)</span>
+<span class="w-1 h-1 rounded-full bg-slate-300"></span>
+<span>LAMA/LABA 联合吸入治疗</span>
+<span class="w-1 h-1 rounded-full bg-slate-300"></span>
+<span class="text-slate-700 font-medium">版本: v1.2.0</span>
+</div>
+</div>
+</div>
+<div class="flex gap-4 border-l border-slate-100 pl-6 hidden lg:flex">
+<div class="text-right">
+<p class="text-[10px] text-slate-400 font-bold uppercase mb-1">训练周期</p>
+<p class="text-sm font-bold text-slate-800">2023-11-01 ~ 11-15</p>
+</div>
+<div class="text-right">
+<p class="text-[10px] text-slate-400 font-bold uppercase mb-1">最后更新</p>
+<p class="text-sm font-bold text-slate-800">2023-11-20</p>
+</div>
+</div>
+</div>
+</section>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Left Column: Knowledge Info -->
+<div class="lg:col-span-2 space-y-8">
+<!-- 2. 知识/策略摘要 -->
+<section>
+<h3 class="flex items-center gap-2 text-slate-800 font-bold mb-4">
+<span class="material-symbols-outlined text-primary text-xl">description</span>
+                                知识/策略摘要
+                            </h3>
+<div class="bg-primary/5 border border-primary/10 rounded-xl p-6">
+<p class="text-[15px] text-slate-700 leading-relaxed">
+                                    基于 FEV1 动态变化（FEV1 年下降率）智能识别慢性阻塞性肺疾病 (COPD) 急性加重风险。当检测到 FEV1 连续三次下降且年下降速率大于 40ml/年时，系统将自动推荐临床干预措施，包括但不限于肺功能复查预约与个体化复诊计划生成。
+                                </p>
+</div>
+</section>
+
+<!-- 3. 优化前后对比 -->
+<section>
+<h3 class="flex items-center gap-2 text-slate-800 font-bold mb-4">
+<span class="material-symbols-outlined text-action-orange text-xl">compare_arrows</span>
+                                临床规则逻辑演进对比
+                            </h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-slate-200 border border-slate-200 rounded-xl overflow-hidden">
+<div class="bg-white p-6">
+<div class="flex items-center gap-2 mb-4 text-slate-400">
+<span class="material-symbols-outlined text-sm">history</span>
+<span class="text-xs font-bold uppercase tracking-wider">优化前 (传统规则逻辑)</span>
+</div>
+<div class="space-y-3">
+<p class="text-sm text-slate-600 leading-relaxed italic">
+                                            "仅设定单一阈值：FEV1 &lt; 预计值50% 时，上报数值异常，提示医生关注"
+                                        </p>
+<div class="flex flex-wrap gap-2">
+<span class="text-[10px] bg-slate-100 text-slate-500 px-2 py-1 rounded">静态阈值</span>
+<span class="text-[10px] bg-slate-100 text-slate-500 px-2 py-1 rounded">单点检测</span>
+<span class="text-[10px] bg-red-100 text-red-600 px-2 py-1 rounded">高漏报率</span>
+</div>
+</div>
+</div>
+<div class="bg-white p-6">
+<div class="flex items-center gap-2 mb-4 text-primary">
+<span class="material-symbols-outlined text-sm">auto_awesome</span>
+<span class="text-xs font-bold uppercase tracking-wider">优化后 (AI 学习成果)</span>
+</div>
+<div class="space-y-3">
+<p class="text-sm text-slate-700 leading-relaxed font-medium">
+                                            "基于 FEV1 动态趋势，连续 2 次下降幅度 &gt; 15% 且绝对值 &lt; 预计值60%，结合临床背景自动触发早期复诊建议"
+                                        </p>
+<div class="flex flex-wrap gap-2">
+<span class="text-[10px] bg-blue-100 text-blue-700 px-2 py-1 rounded">动态建模</span>
+<span class="text-[10px] bg-blue-100 text-blue-700 px-2 py-1 rounded">多因子关联</span>
+<span class="text-[10px] bg-emerald-100 text-emerald-700 px-2 py-1 rounded">准确率提升 35%</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 4. 影响范围说明 -->
+<section>
+<h3 class="flex items-center gap-2 text-slate-800 font-bold mb-4">
+<span class="material-symbols-outlined text-primary text-xl">scope</span>
+                                影响范围说明
+                            </h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="p-4 bg-white border border-slate-200 rounded-xl flex items-start gap-3">
+<span class="material-symbols-outlined text-primary bg-primary/10 p-2 rounded-lg">group</span>
+<div>
+<p class="text-xs font-bold text-slate-400 uppercase mb-1">目标人群</p>
+<p class="text-sm font-medium text-slate-800">COPD 稳定期管理患者</p>
+</div>
+</div>
+<div class="p-4 bg-white border border-slate-200 rounded-xl flex items-start gap-3">
+<span class="material-symbols-outlined text-primary bg-primary/10 p-2 rounded-lg">medication</span>
+<div>
+<p class="text-xs font-bold text-slate-400 uppercase mb-1">关联用药</p>
+<p class="text-sm font-medium text-slate-800">LAMA/LABA 维持治疗中</p>
+</div>
+</div>
+<div class="p-4 bg-white border border-slate-200 rounded-xl flex items-start gap-3">
+<span class="material-symbols-outlined text-primary bg-primary/10 p-2 rounded-lg">clinical_notes</span>
+<div>
+<p class="text-xs font-bold text-slate-400 uppercase mb-1">管理环节</p>
+<p class="text-sm font-medium text-slate-800">长期随访与药效监测</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+
+<!-- Right Column: Status & Sources -->
+<div class="space-y-8">
+<!-- 5. 训练来源与模型 -->
+<section class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+<div class="bg-slate-900 text-white px-5 py-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-blue-400 text-sm">database</span>
+<h3 class="text-xs font-bold uppercase tracking-widest">数据来源与训练模型</h3>
+</div>
+<div class="p-5 space-y-6">
+<div class="space-y-3">
+<p class="text-[10px] font-bold text-slate-400 uppercase">训练来源</p>
+<div class="flex items-center gap-3 p-3 bg-action-orange/10 border border-action-orange/20 rounded-lg">
+<span class="material-symbols-outlined text-action-orange">clinical_notes</span>
+<div>
+<p class="text-sm font-bold text-slate-800">临床真实世界数据 (RWE)</p>
+<p class="text-[10px] text-slate-500">累计包含 1,240 例脱敏病历样本</p>
+</div>
+</div>
+</div>
+<div class="space-y-3">
+<p class="text-[10px] font-bold text-slate-400 uppercase">采纳模型</p>
+<div class="flex items-center gap-3 p-3 bg-primary/5 border border-primary/10 rounded-lg">
+<span class="material-symbols-outlined text-primary">psychology</span>
+<div>
+<p class="text-sm font-bold text-slate-800">Medical-GPT v2.4</p>
+<p class="text-[10px] text-slate-500">参数量: 70B · 专家微调版</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 6. 处理状态轨迹 -->
+<section class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
+<h3 class="font-bold text-slate-800 mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">route</span>
+                                处理状态轨迹
+                            </h3>
+<div class="relative pl-6 space-y-8 before:absolute before:left-[7px] before:top-2 before:bottom-2 before:w-0.5 before:bg-slate-100">
+<div class="relative">
+<div class="absolute -left-[23px] top-1 w-3 h-3 rounded-full bg-emerald-500 ring-4 ring-emerald-50"></div>
+<p class="text-sm font-bold text-slate-800">已上线采纳</p>
+<p class="text-xs text-slate-500 mt-1">2023.11.20 14:20</p>
+<p class="text-[10px] text-slate-400 mt-0.5 italic">审核人: 胸内科 张主任</p>
+</div>
+<div class="relative">
+<div class="absolute -left-[23px] top-1 w-3 h-3 rounded-full bg-primary ring-4 ring-primary/10"></div>
+<p class="text-sm font-bold text-slate-800">通过专家评审</p>
+<p class="text-xs text-slate-500 mt-1">2023.11.18 10:30</p>
+<p class="text-[10px] text-slate-400 mt-0.5 italic">评审组: 华东区胸内科专家委员会</p>
+</div>
+<div class="relative">
+<div class="absolute -left-[23px] top-1 w-3 h-3 rounded-full bg-slate-300"></div>
+<p class="text-sm font-bold text-slate-500">训练任务完成</p>
+<p class="text-xs text-slate-400 mt-1">2023.11.15 16:45</p>
+<p class="text-[10px] text-slate-400 mt-0.5 italic">自动化流水线执行 · 耗时 4h 12m</p>
+</div>
+</div>
+</section>
+</div>
+</div>
+
+<!-- 7. 临床证据溯源 (折叠展示) -->
+<section class="border-t border-slate-200 pt-8">
+<details class="group bg-white rounded-xl border border-slate-200 overflow-hidden" open="">
+<summary class="flex items-center justify-between p-4 cursor-pointer hover:bg-slate-50 transition-colors">
+<div class="flex items-center gap-2 font-bold text-slate-800">
+<span class="material-symbols-outlined text-slate-400">history_edu</span>
+                                训练证据与核心关联规则
+                            </div>
+<span class="material-symbols-outlined text-slate-400 group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="p-6 bg-slate-50/50 border-t border-slate-100 space-y-4">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="bg-white p-4 rounded-lg border border-slate-200">
+<p class="text-[10px] text-slate-400 font-bold mb-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">psychology</span> 模型逻辑链摘要
+                                    </p>
+<p class="text-sm text-slate-600 leading-relaxed italic">
+                                        "识别到 COPD 秋冬季节为急性加重高发期，通过多维度肺功能动态建模，提前 14 天预测可能的急性加重事件，比单纯依靠单次 FEV1 检测更具预警价值。"
+                                    </p>
+</div>
+<div class="bg-white p-4 rounded-lg border border-slate-200">
+<p class="text-[10px] text-slate-400 font-bold mb-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">link</span> 关联知识库规则 ID
+                                    </p>
+<p class="text-sm text-slate-600">
+                                        COPD-STABLE-LAMA-0922, COPD-FEV1-DECLINE-001, CLIN-PATH-2023-V4
+                                    </p>
+</div>
+</div>
+<div class="bg-white p-4 rounded-lg border border-slate-200">
+<p class="text-[10px] text-slate-400 font-bold mb-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">library_books</span> 引用临床指南
+                                    </p>
+<div class="flex flex-wrap gap-2">
+<span class="text-[10px] bg-blue-50 text-blue-800 px-2 py-1 rounded font-medium">GOLD COPD 诊疗指南 2024</span>
+<span class="text-[10px] bg-blue-50 text-blue-800 px-2 py-1 rounded font-medium">GINA Asthma V.3.2024</span>
+<span class="text-[10px] bg-blue-50 text-blue-800 px-2 py-1 rounded font-medium">ATS/ERS COPD Guidelines 2024</span>
+</div>
+</div>
+</div>
+</details>
+</section>
+</div>
+</div>
+
+<!-- Modal Footer -->
+<footer class="px-8 py-5 bg-white border-t border-slate-100 flex justify-between items-center">
+<div class="flex items-center gap-4">
+<button class="text-sm font-semibold text-slate-500 hover:text-slate-700 transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">download</span>
+                            导出训练报告
+                        </button>
+<button class="text-sm font-semibold text-slate-500 hover:text-slate-700 transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">share</span>
+                            分享给团队
+                        </button>
+</div>
+<button onclick="closeTrainingDetailModal()" class="px-6 py-2.5 bg-primary text-white rounded-lg text-sm font-bold hover:bg-primary/90 transition-all">
+                            关闭
+                        </button>
+</footer>
+</div>
+</div>
+
+<script>
+    function openTrainingDetailModal() {
+        const modal = document.getElementById('trainingDetailModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeTrainingDetailModal() {
+        const modal = document.getElementById('trainingDetailModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = 'auto';
+    }
+
+    function openNewTrainingModal() {
+        // Placeholder for new training modal
+        alert('新增训练任务功能开发中...');
+    }
+
+    // Close modals on outside click
+    document.getElementById('trainingDetailModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeTrainingDetailModal();
+        }
+    });
+</script>
+</body>
+</html>

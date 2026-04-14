@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <title>Media Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; max-width: 900px; margin: 0 auto; }
+        h1, h2 { color: #333; }
+        #mdContent { border: 1px solid #ccc; padding: 15px; min-height: 200px; background: #f9f9f9; border-radius: 8px; }
+        #audioStatus { font-weight: bold; margin-top: 10px; }
+        .success { color: green; }
+        .error { color: red; }
+        code { background: #f5f5f5; padding: 2px 4px; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <h1>Media Test</h1>
+
+    <h2>Audio</h2>
+    <p>Patient: <strong>29427</strong></p>
+    <p>URL: <code id="wavUrl">loading...</code></p>
+    <audio id="audioTest" controls preload="none" style="width: 100%; max-width: 600px;"></audio>
+    <p id="audioStatus">loading...</p>
+
+    <h2>Markdown</h2>
+    <p>MD URL: <code id="mdUrl">loading...</code></p>
+    <div id="mdContent">loading...</div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="data/patient-recording-map.js"></script>
+    <script>
+        const targetPatientId = '29427';
+        const record = window.patientRecordingMap.recordsById[targetPatientId];
+        const audio = document.getElementById('audioTest');
+        const audioStatus = document.getElementById('audioStatus');
+        
+        function buildAudioUrl(currentRecord) {
+            if (!currentRecord) {
+                return '';
+            }
+
+            if (currentRecord.wavUrl) {
+                return currentRecord.wavUrl;
+            }
+
+            if (!currentRecord.audioBucket || !currentRecord.audioRegion || !currentRecord.cosKey) {
+                return '';
+            }
+
+            const encodedKey = String(currentRecord.cosKey)
+                .split('/')
+                .filter(Boolean)
+                .map(segment => encodeURIComponent(segment))
+                .join('/');
+
+            return `https://${currentRecord.audioBucket}.cos.${currentRecord.audioRegion}.myqcloud.com/${encodedKey}`;
+        }
+
+        const audioUrl = buildAudioUrl(record);
+
+        document.getElementById('wavUrl').textContent = record ? (audioUrl || '') : 'record not found';
+        document.getElementById('mdUrl').textContent = record ? (record.mdUrl || '') : 'record not found';
+
+        if (audioUrl) {
+            audio.src = audioUrl;
+            audio.load();
+        }
+
+        audio.addEventListener('loadedmetadata', () => {
+            audioStatus.textContent = `OK: duration ${Math.round(audio.duration)}s`;
+            audioStatus.className = 'success';
+        });
+
+        audio.addEventListener('canplay', () => {
+            if (audioStatus.textContent === 'loading...') {
+                audioStatus.textContent = 'OK: audio ready';
+                audioStatus.className = 'success';
+            }
+        });
+
+        audio.addEventListener('error', () => {
+            audioStatus.textContent = 'ERROR: audio failed to load';
+            audioStatus.className = 'error';
+        });
+
+        if (!record || !record.mdUrl) {
+            document.getElementById('mdContent').innerHTML = '<p class="error">record not found</p>';
+        } else {
+            fetch(record.mdUrl)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}`);
+                    }
+                    return response.text();
+                })
+                .then(markdownText => {
+                    document.getElementById('mdContent').innerHTML = marked.parse(markdownText);
+                })
+                .catch(error => {
+                    document.getElementById('mdContent').innerHTML = `<p class="error">ERROR: ${error.message}</p>`;
+                });
+        }
+    </script>
+</body>
+</html>

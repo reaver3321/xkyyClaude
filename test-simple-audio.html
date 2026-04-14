@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8"/>
+    <title>Simple Audio Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; max-width: 900px; margin: 0 auto; }
+        .test-box { border: 2px solid #005eb8; padding: 20px; margin: 20px 0; border-radius: 8px; background: #f0f8ff; }
+        .success { color: green; font-weight: bold; }
+        .error { color: red; font-weight: bold; }
+        button { background: #005eb8; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-size: 16px; margin: 10px 5px; }
+        audio { width: 100%; margin: 10px 0; }
+        #console { background: #f5f5f5; border: 1px solid #ddd; padding: 10px; margin: 10px 0; font-family: monospace; font-size: 12px; max-height: 200px; overflow-y: auto; }
+        code { background: #f5f5f5; padding: 2px 4px; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <h1>Simple Audio Test</h1>
+
+    <div class="test-box">
+        <h2>Test 1: HEAD request</h2>
+        <button type="button" onclick="checkAudioFile()">Check audio URL</button>
+        <div id="fileCheckResult"></div>
+    </div>
+
+    <div class="test-box">
+        <h2>Test 2: direct playback</h2>
+        <p>URL: <code id="directUrl">loading...</code></p>
+        <audio id="audio1" controls preload="none"></audio>
+    </div>
+
+    <div class="test-box">
+        <h2>Test 3: JavaScript lazy load</h2>
+        <button type="button" onclick="loadAudioWithJS()">Load via JavaScript</button>
+        <audio id="audio2" controls preload="none"></audio>
+        <div id="jsLoadResult"></div>
+    </div>
+
+    <div class="test-box">
+        <h2>Test 4: modal simulation</h2>
+        <button type="button" onclick="simulatePatientModal()">Simulate patient modal</button>
+        <div id="modalSimulator"></div>
+    </div>
+
+    <div class="test-box">
+        <h2>Console</h2>
+        <div id="console"></div>
+        <button type="button" onclick="clearConsole()">Clear</button>
+    </div>
+
+    <script src="data/patient-recording-map.js"></script>
+    <script>
+        const targetPatientId = '29461';
+
+        function buildAudioUrl(record) {
+            if (!record) {
+                return '';
+            }
+
+            if (record.wavUrl) {
+                return record.wavUrl;
+            }
+
+            if (!record.audioBucket || !record.audioRegion || !record.cosKey) {
+                return '';
+            }
+
+            const encodedKey = String(record.cosKey)
+                .split('/')
+                .filter(Boolean)
+                .map(segment => encodeURIComponent(segment))
+                .join('/');
+
+            return `https://${record.audioBucket}.cos.${record.audioRegion}.myqcloud.com/${encodedKey}`;
+        }
+
+        function getRecord() {
+            return window.patientRecordingMap.recordsById[targetPatientId];
+        }
+
+        function log(message) {
+            const consoleDiv = document.getElementById('console');
+            const time = new Date().toLocaleTimeString();
+            consoleDiv.innerHTML += `[${time}] ${message}<br>`;
+            consoleDiv.scrollTop = consoleDiv.scrollHeight;
+            console.log(message);
+        }
+
+        async function checkAudioFile() {
+            const resultDiv = document.getElementById('fileCheckResult');
+            const record = getRecord();
+            const audioUrl = buildAudioUrl(record);
+            resultDiv.innerHTML = 'checking...';
+
+            if (!audioUrl) {
+                resultDiv.innerHTML = '<span class="error">record not found</span>';
+                return;
+            }
+
+            try {
+                const response = await fetch(audioUrl, { method: 'HEAD' });
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+
+                const size = response.headers.get('Content-Length');
+                const type = response.headers.get('Content-Type');
+                resultDiv.innerHTML = `<span class="success">OK</span><br>size: ${(size / 1024 / 1024).toFixed(2)} MB<br>type: ${type}`;
+                log(`HEAD OK: ${audioUrl}`);
+            } catch (error) {
+                resultDiv.innerHTML = `<span class="error">ERROR: ${error.message}</span>`;
+                log(`HEAD ERROR: ${error.message}`);
+            }
+        }
+
+        function loadAudioWithJS() {
+            const record = getRecord();
+            const audioUrl = buildAudioUrl(record);
+            const audio = document.getElementById('audio2');
+            const resultDiv = document.getElementById('jsLoadResult');
+
+            if (!audioUrl) {
+                resultDiv.innerHTML = '<span class="error">record not found</span>';
+                return;
+            }
+
+            audio.src = audioUrl;
+            audio.load();
+            resultDiv.innerHTML = `<span class="success">OK</span><br>cosKey: <code>${record.cosKey || ''}</code>`;
+            log(`JS load: ${audioUrl}`);
+        }
+
+        function simulatePatientModal() {
+            const record = getRecord();
+            const audioUrl = buildAudioUrl(record);
+            const modalDiv = document.getElementById('modalSimulator');
+
+            if (!audioUrl) {
+                modalDiv.innerHTML = '<span class="error">record not found</span>';
+                return;
+            }
+
+            modalDiv.innerHTML = `
+                <div style="border: 2px solid #005eb8; padding: 15px; border-radius: 8px; margin-top: 10px;">
+                    <h3>Patient ${targetPatientId}</h3>
+                    <p>cosKey: <code>${record.cosKey || ''}</code></p>
+                    <audio id="modalAudio" controls preload="none" style="width: 100%; margin-top: 10px;"></audio>
+                </div>
+            `;
+
+            const modalAudio = document.getElementById('modalAudio');
+            modalAudio.src = audioUrl;
+            modalAudio.load();
+            log(`Modal simulation ready: ${audioUrl}`);
+        }
+
+        function clearConsole() {
+            document.getElementById('console').innerHTML = '';
+        }
+
+        window.addEventListener('load', () => {
+            const record = getRecord();
+            const audioUrl = buildAudioUrl(record);
+            document.getElementById('directUrl').textContent = record ? (audioUrl || '') : 'record not found';
+
+            if (audioUrl) {
+                document.getElementById('audio1').src = audioUrl;
+                document.getElementById('audio1').load();
+                log(`Loaded record for ${targetPatientId}`);
+            } else {
+                log(`Record not found for ${targetPatientId}`);
+            }
+        });
+    </script>
+</body>
+</html>

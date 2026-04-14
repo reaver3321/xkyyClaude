@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>智能质控中心 - 上海市胸科医院</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700&amp;family=Inter:wght@400;500;600&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#005EB8",
+              "on-primary": "#ffffff",
+              "background": "#f9f9ff",
+              "surface": "#ffffff",
+              "on-surface": "#111c2d",
+              "error": "#ba1a1a",
+              "warning-amber": "#FFB300",
+              "action-orange": "#F57C00",
+              "slate-custom": {
+                "50": "#f8fafc",
+                "100": "#f1f5f9",
+                "200": "#e2e8f0",
+                "500": "#64748b",
+                "600": "#475569"
+              }
+            },
+            fontFamily: {
+              "headline": ["Noto Serif SC"],
+              "body": ["Inter"],
+              "label": ["Public Sans"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<link href="../css/common.css" rel="stylesheet"/>
+</head>
+<body class="bg-background text-on-surface min-h-screen">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 right-0 h-16 bg-white border-b border-slate-200 flex justify-between items-center px-6 z-50">
+<div class="flex items-center gap-4">
+<span class="text-xl font-bold text-primary font-headline">上海市胸科医院</span>
+<div class="ml-8 relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-400">search</span>
+<input class="pl-10 pr-4 py-1.5 bg-slate-50 border-none rounded-lg text-sm w-80 focus:ring-2 focus:ring-primary/20" placeholder="搜索患者、病例或知识库..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-slate-600 hover:bg-slate-50 p-2 rounded-full transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<div class="flex items-center gap-3 pl-4 border-l border-slate-200">
+<div class="text-right">
+<p class="text-xs font-bold text-on-surface">张医生</p>
+<p class="text-[10px] text-slate-500">胸内科 主治医师</p>
+</div>
+<img alt="Doctor's Profile" class="w-8 h-8 rounded-full border border-slate-200" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1RKTiAGG8rgDZAyWvTwQxmWZPT1RM9huoUrcksqQjaGyPli-4gtPl6eIn3E_AhufDUwj8gLcz-Fe5NL2ScQo5ScBI33QEZlXUM9uw-ZebtIx7ADaxfrKYdnDQta-FxamBZ6LMrOqgNiRGGDgBPl8cXzSxYInda2n2j9bIM5_KY-ZdOv8IWI6dtKA6eH6DMWGrZ2ntbUPuPdPL2TuGs7zssQHFU0wXrYiykK-RqfpOCMyhv07GIxtBcOgivPrpwINq9SvTX-Ry_QmJ"/>
+</div>
+</div>
+</header>
+
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-64px)] w-64 bg-slate-50 border-r border-slate-200 flex flex-col z-40">
+<div class="p-6">
+<h2 class="text-lg font-bold text-primary font-headline">临床管理系统</h2>
+<p class="text-xs text-slate-500">Healthcare Dashboard</p>
+</div>
+<nav class="flex-1 px-3 space-y-1 overflow-y-auto">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200 transition-colors" href="../index.html">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-sm font-label">总览工作台</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200 transition-colors" href="./patient-query.html">
+<span class="material-symbols-outlined" data-icon="person_search">person_search</span>
+<span class="text-sm font-label">患者查询</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200 transition-colors" href="./risk-tasks.html">
+<span class="material-symbols-outlined" data-icon="warning">warning</span>
+<span class="text-sm font-label">风险任务</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200 transition-colors" href="./rule-adjustment.html">
+<span class="material-symbols-outlined" data-icon="settings_input_component">settings_input_component</span>
+<span class="text-sm font-label">规则管理</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200 transition-colors" href="./relationship-graph.html">
+<span class="material-symbols-outlined" data-icon="hub">hub</span>
+<span class="text-sm font-label">图谱洞察</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-blue-50 text-primary font-bold border-r-4 border-primary" href="./quality-control.html">
+<span class="material-symbols-outlined" data-icon="fact_check">fact_check</span>
+<span class="text-sm font-label">智能质控</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200 transition-colors" href="./knowledge-training.html">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+<span class="text-sm font-label">知识训练</span>
+</a>
+<div class="py-1 group">
+<button class="w-full flex items-center justify-between px-4 py-3 text-slate-600 hover:bg-slate-200 transition-colors outline-none">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+<span class="text-sm font-label flex items-center gap-1">智能工作台 <span class="text-[10px] text-slate-400 font-normal">(测试)</span></span>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-sm rotate-icon">expand_more</span>
+</button>
+<div class="submenu-collapsed ml-4 pl-4 border-l border-slate-200 mt-1 space-y-1">
+<a href="./ai-workbench.html" class="w-full flex items-center gap-2 px-3 py-1.5 text-xs font-bold text-primary bg-white border border-primary/20 rounded hover:bg-primary hover:text-white transition-all mb-2">
+<span class="material-symbols-outlined text-sm">add_comment</span>
+新建对话
+</a>
+<div class="text-[10px] text-slate-400 font-bold px-3 mb-1 uppercase tracking-wider">最近对话</div>
+<a class="block px-3 py-1.5 text-xs text-slate-500 hover:text-primary truncate" href="./ai-workbench.html">COPD急性加重预警规则分析...</a>
+<a class="block px-3 py-1.5 text-xs text-slate-500 hover:text-primary truncate" href="./ai-workbench.html">肺功能趋势异常报告解读</a>
+<a class="block px-3 py-1.5 text-xs text-slate-500 hover:text-primary truncate" href="./ai-workbench.html">张*华治疗方案优化建议</a>
+</div>
+</div>
+</nav>
+</aside>
+
+<!-- Main Content -->
+<main class="ml-64 mt-16 p-8 max-w-[1600px]">
+<div class="max-w-[1600px] mx-auto space-y-6">
+<!-- Header Section -->
+<div class="flex justify-between items-end">
+<div>
+<h1 class="text-3xl font-bold text-primary mb-1">智能质控中心</h1>
+<p class="text-slate-500 text-sm">训练动作管理平台：监控内容、任务与规则的修正质量</p>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 border border-primary text-primary text-sm font-semibold rounded hover:bg-primary/5 transition-colors">导出月报</button>
+<button class="px-4 py-2 bg-primary text-white text-sm font-semibold rounded hover:bg-primary-container transition-colors shadow-sm">批量采纳</button>
+</div>
+</div>
+
+<!-- Overview Stats Grid -->
+<div class="grid grid-cols-4 gap-4">
+<div class="bg-white p-5 rounded border border-slate-200 shadow-sm">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 bg-blue-50 rounded flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">pending_actions</span>
+</div>
+<span class="text-sm font-medium text-slate-500 label-text">待处理质控记录数</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-bold text-slate-900">128</span>
+<span class="text-xs text-error font-semibold">+12% vs. 昨</span>
+</div>
+</div>
+<div class="bg-white p-5 rounded border border-slate-200 shadow-sm">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 bg-emerald-50 rounded flex items-center justify-center text-emerald-600">
+<span class="material-symbols-outlined">add_task</span>
+</div>
+<span class="text-sm font-medium text-slate-500 label-text">今日新增质控动作</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-bold text-slate-900">42</span>
+<span class="text-xs text-emerald-600 font-semibold">稳定</span>
+</div>
+</div>
+<div class="bg-white p-5 rounded border border-slate-200 shadow-sm">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 bg-amber-50 rounded flex items-center justify-center text-amber-600">
+<span class="material-symbols-outlined">check_circle</span>
+</div>
+<span class="text-sm font-medium text-slate-500 label-text">已采纳质控动作数</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-bold text-slate-900">896</span>
+<span class="text-xs text-emerald-600 font-semibold">92% 采纳率</span>
+</div>
+</div>
+<div class="bg-white p-5 rounded border border-slate-200 shadow-sm">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 bg-rose-50 rounded flex items-center justify-center text-rose-600">
+<span class="material-symbols-outlined">repeat</span>
+</div>
+<span class="text-sm font-medium text-slate-500 label-text">重复出现问题数</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-bold text-slate-900">15</span>
+<span class="text-xs text-error font-semibold">需关注</span>
+</div>
+</div>
+</div>
+
+<!-- Content List -->
+<div class="bg-white rounded border border-slate-200 overflow-hidden shadow-sm">
+<!-- Table Filters -->
+<div class="p-4 border-b border-slate-100 flex gap-4 items-center">
+<div class="flex items-center gap-2 px-3 py-1.5 bg-primary/10 text-primary rounded-full text-xs font-semibold whitespace-nowrap">
+全部对象 (128)
+</div>
+<div class="flex items-center gap-2 px-3 py-1.5 hover:bg-slate-100 text-slate-600 rounded-full text-xs font-medium whitespace-nowrap cursor-pointer">
+医疗内容 (45)
+</div>
+<div class="flex items-center gap-2 px-3 py-1.5 hover:bg-slate-100 text-slate-600 rounded-full text-xs font-medium whitespace-nowrap cursor-pointer">
+诊疗任务 (32)
+</div>
+<div class="flex items-center gap-2 px-3 py-1.5 hover:bg-slate-100 text-slate-600 rounded-full text-xs font-medium whitespace-nowrap cursor-pointer">
+质控规则 (28)
+</div>
+<div class="flex items-center gap-2 px-3 py-1.5 hover:bg-slate-100 text-slate-600 rounded-full text-xs font-medium whitespace-nowrap cursor-pointer">
+随访计划 (23)
+</div>
+<div class="ml-auto flex items-center gap-2 border-l pl-4 border-slate-200">
+<span class="text-xs text-slate-400">排序:</span>
+<select class="text-xs border-none focus:ring-0 text-slate-600 font-medium py-0">
+<option>时间倒序</option>
+<option>优先级</option>
+</select>
+</div>
+</div>
+
+<!-- Data Table -->
+<table class="w-full text-left table-fixed">
+<thead class="bg-slate-50 border-b border-slate-100">
+<tr>
+<th class="w-32 px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider label-text">对象类型</th>
+<th class="w-48 px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider label-text">提交医生</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider label-text">原始内容摘要</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider label-text">修正意见摘要</th>
+<th class="w-32 px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider label-text text-center">状态</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<tr class="bg-blue-50/50 hover:bg-blue-50 transition-colors cursor-pointer border-l-4 border-primary" onclick="openQualityModal()">
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-primary">description</span>
+<span class="text-sm font-medium text-slate-900">医疗内容</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm text-slate-900 font-medium">张医生 (胸内科)</span>
+<span class="text-[10px] text-slate-400">2023-11-20 14:30</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<p class="text-sm text-slate-600 leading-relaxed">布地奈德/福莫特罗 (Budesonide/Formoterol) 仅适用于中重度哮喘患者的维持治疗。</p>
+</td>
+<td class="px-6 py-4">
+<p class="text-sm text-primary font-medium leading-relaxed">基于最新 GINA 指南，补充 COPD 适应症证据等级。布地奈德/福莫特罗现已获批用于 COPD 维持治疗，建议同步更新知识库以防误导。</p>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex px-2 py-1 rounded text-[10px] font-bold bg-amber-100 text-amber-700 uppercase">待处理</span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors cursor-pointer">
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-slate-400">rule</span>
+<span class="text-sm font-medium text-slate-900">质控规则</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm text-slate-900 font-medium">李教授 (呼吸科)</span>
+<span class="text-[10px] text-slate-400">2023-11-20 10:15</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<p class="text-sm text-slate-600 leading-relaxed">噻托溴铵吸入频次校验规则：每日给药一次，固定剂量。未对特殊人群进行逻辑区分。</p>
+</td>
+<td class="px-6 py-4">
+<p class="text-sm text-slate-600 leading-relaxed">更新中重度肾功能不全者给药指南，针对窄角型青光眼及前列腺增生患者应增加排尿困难风险提示及监测频率校验。</p>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex px-2 py-1 rounded text-[10px] font-bold bg-emerald-100 text-emerald-700 uppercase">已采纳</span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors cursor-pointer">
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-slate-400">assignment</span>
+<span class="text-sm font-medium text-slate-900">诊疗任务</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm text-slate-900 font-medium">王主治</span>
+<span class="text-[10px] text-slate-400">2023-11-19 16:45</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<p class="text-sm text-slate-600 leading-relaxed">COPD肺功能监测频率：建议稳定期每3个月进行一次检测。</p>
+</td>
+<td class="px-6 py-4">
+<p class="text-sm text-slate-600 leading-relaxed">建议缩短高频急性加重期监测。高危患者在诊断后前两年建议每2个月监测一次，以早期发现肺功能恶化。</p>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex px-2 py-1 rounded text-[10px] font-bold bg-blue-100 text-blue-700 uppercase">处理中</span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors cursor-pointer">
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-slate-400">description</span>
+<span class="text-sm font-medium text-slate-900">医疗内容</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm text-slate-900 font-medium">赵医生</span>
+<span class="text-[10px] text-slate-400">2023-11-19 09:20</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<p class="text-sm text-slate-600 leading-relaxed">联合吸入疗法建议：在重度COPD阶段主要推荐 LAMA+LABA+ICS 三联方案。</p>
+</td>
+<td class="px-6 py-4">
+<p class="text-sm text-slate-600 leading-relaxed">引用的临床数据非最新版。目前三联疗法（LAMA+LABA+ICS）在特定人群中证据更充足。</p>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex px-2 py-1 rounded text-[10px] font-bold bg-slate-100 text-slate-500 uppercase">未采纳</span>
+</td>
+</tr>
+</tbody>
+</table>
+
+<!-- Pagination -->
+<div class="p-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
+<span class="text-xs text-slate-500">显示 1 到 4，共 128 条记录</span>
+<div class="flex gap-1">
+<button class="p-1.5 border rounded hover:bg-white text-slate-400 disabled:opacity-50" disabled><span class="material-symbols-outlined text-sm">chevron_left</span></button>
+<button class="px-3 py-1 bg-primary text-white rounded text-xs font-bold">1</button>
+<button class="px-3 py-1 border rounded hover:bg-white text-slate-600 text-xs font-bold">2</button>
+<button class="px-3 py-1 border rounded hover:bg-white text-slate-600 text-xs font-bold">3</button>
+<button class="p-1.5 border rounded hover:bg-white text-slate-600"><span class="material-symbols-outlined text-sm">chevron_right</span></button>
+</div>
+</div>
+</div>
+</div>
+</main>
+
+<!-- Quality Modal -->
+<div id="qualityModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-md animate-fade-in">
+</div>
+
+<script>
+    function openQualityModal() {
+        const modal = document.getElementById('qualityModal');
+        modal.innerHTML = `
+<div class="bg-surface-container-lowest w-full max-w-6xl max-h-[90vh] flex flex-col shadow-2xl rounded-xl border border-outline-variant overflow-hidden animate-scale-in">
+<div class="px-6 py-4 border-b border-outline-variant flex justify-between items-center bg-surface-bright">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">compare_arrows</span>
+<div>
+<h2 class="text-lg font-bold font-headline text-on-surface">内容对比详情</h2>
+<p class="text-xs font-label text-secondary uppercase tracking-wider">质控编号: QC-2024-COPD-082</p>
+</div>
+</div>
+<button onclick="closeQualityModal()" class="p-2 hover:bg-surface-container-high rounded-full transition-colors">
+<span class="material-symbols-outlined text-outline">close</span>
+</button>
+</div>
+
+<div class="flex-1 overflow-y-auto p-6 space-y-6">
+<section class="space-y-3">
+<div class="flex items-center justify-between">
+<h3 class="font-bold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">history_edu</span>
+原始内容对比
+</h3>
+<div class="flex gap-2">
+<span class="px-2 py-1 bg-error-container text-on-error-container text-[10px] rounded font-bold">发现 2 处差异</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="border border-outline-variant rounded-lg overflow-hidden flex flex-col">
+<div class="bg-surface-container-low px-4 py-2 text-xs font-bold font-label border-b border-outline-variant text-secondary">原始内容 (系统采集)</div>
+<div class="p-4 bg-white text-sm leading-relaxed min-h-[160px]">
+患者：王*明，诊断：COPD。处方：<span class="bg-error-container/50 border-b-2 border-error">噻托溴铵 18μg qd</span>。备注：用于COPD稳定期维持治疗，暂无其他特殊医嘱。
+</div>
+</div>
+<div class="border border-outline-variant rounded-lg overflow-hidden flex flex-col">
+<div class="bg-primary/5 px-4 py-2 text-xs font-bold font-label border-b border-outline-variant text-primary">修正版本 (医生建议)</div>
+<div class="p-4 bg-white text-sm leading-relaxed min-h-[160px]">
+患者：王*明，诊断：COPD。处方：<span class="bg-primary/10 border-b-2 border-primary text-primary font-medium">噻托溴铵 18μg 吸入 qd + 布地奈德/福莫特罗 160/4.5μg 吸入 bid</span>。备注：用于COPD稳定期维持治疗，需定期监测肺功能及血氧饱和度。
+</div>
+</div>
+</div>
+</section>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="md:col-span-2 space-y-6">
+<div class="bg-surface-container-low p-4 rounded-xl border border-outline-variant">
+<h3 class="text-sm font-bold font-label mb-3 flex items-center gap-2 text-on-surface">
+<span class="material-symbols-outlined text-primary text-base">comment</span>
+医生修正意见
+</h3>
+<div class="flex gap-4">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-on-primary-fixed-variant">person</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-center mb-1">
+<span class="font-bold text-sm">陈建国 主任医师</span>
+<span class="text-[10px] text-secondary">2023-11-24 14:30</span>
+</div>
+<p class="text-sm text-on-surface-variant bg-white p-3 rounded border border-outline-variant italic">
+"COPD稳定期患者应联合使用长效支气管扩张剂，单用噻托溴铵可能导致控制不佳，已补充布地奈德/福莫特罗联合吸入治疗方案。"
+</p>
+</div>
+</div>
+</div>
+
+<div class="bg-surface-container p-4 rounded-xl border border-outline-variant">
+<h3 class="text-sm font-bold font-label mb-3 flex items-center gap-2 text-on-surface">
+<span class="material-symbols-outlined text-secondary text-base">analytics</span>
+系统解析结果
+</h3>
+<div class="grid grid-cols-2 gap-3">
+<div class="bg-white p-3 rounded border border-outline-variant">
+<span class="text-[10px] text-secondary block mb-1 uppercase">药品识别</span>
+<span class="text-sm font-bold text-primary">噻托溴铵 (Tiotropium)</span>
+</div>
+<div class="bg-white p-3 rounded border border-outline-variant">
+<span class="text-[10px] text-secondary block mb-1 uppercase">风险等级</span>
+<span class="text-sm font-bold text-error flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">warning</span>
+单药不足 (High Risk)
+</span>
+</div>
+<div class="bg-white p-3 rounded border border-outline-variant">
+<span class="text-[10px] text-secondary block mb-1 uppercase">说明书核对</span>
+<span class="text-sm font-bold text-on-surface">18μg / Day (Inhaled)</span>
+</div>
+<div class="bg-white p-3 rounded border border-outline-variant">
+<span class="text-[10px] text-secondary block mb-1 uppercase">解析置信度</span>
+<span class="text-sm font-bold text-on-surface">98.4%</span>
+</div>
+</div>
+</div>
+</div>
+
+<div class="md:col-span-1 border border-outline-variant rounded-xl p-4 bg-white">
+<h3 class="text-sm font-bold font-label mb-4 flex items-center gap-2 text-on-surface">
+<span class="material-symbols-outlined text-secondary text-base">timeline</span>
+处理状态轨迹
+</h3>
+<div class="relative space-y-6 before:content-[''] before:absolute before:left-[9px] before:top-2 before:bottom-2 before:w-[2px] before:bg-surface-container-high">
+<div class="relative pl-7">
+<div class="absolute left-0 top-1 w-5 h-5 bg-primary rounded-full border-4 border-white flex items-center justify-center z-10"></div>
+<div>
+<p class="text-xs font-bold text-on-surface">质控审核通过</p>
+<p class="text-[10px] text-secondary mt-0.5">2023-11-24 15:10</p>
+</div>
+</div>
+<div class="relative pl-7">
+<div class="absolute left-0 top-1 w-5 h-5 bg-primary-fixed-dim rounded-full border-4 border-white flex items-center justify-center z-10"></div>
+<div>
+<p class="text-xs font-bold text-on-surface">临床专家已修正</p>
+<p class="text-[10px] text-secondary mt-0.5">2023-11-24 14:30</p>
+</div>
+</div>
+<div class="relative pl-7">
+<div class="absolute left-0 top-1 w-5 h-5 bg-surface-dim rounded-full border-4 border-white flex items-center justify-center z-10"></div>
+<div>
+<p class="text-xs font-bold text-on-surface">触发自动报警</p>
+<p class="text-[10px] text-secondary mt-0.5">2023-11-24 14:12</p>
+</div>
+</div>
+<div class="relative pl-7">
+<div class="absolute left-0 top-1 w-5 h-5 bg-surface-dim rounded-full border-4 border-white flex items-center justify-center z-10"></div>
+<div>
+<p class="text-xs font-bold text-on-surface">数据同步采集</p>
+<p class="text-[10px] text-secondary mt-0.5">2023-11-24 14:10</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="px-6 py-4 bg-surface-container-low border-t border-outline-variant flex justify-end gap-3">
+<button onclick="closeQualityModal()" class="px-5 py-2 text-sm font-bold font-label text-secondary hover:bg-surface-container-high transition-colors rounded-lg border border-outline">
+取消
+</button>
+<button onclick="closeQualityModal()" class="px-5 py-2 text-sm font-bold font-label text-white bg-primary hover:bg-on-primary-fixed-variant transition-opacity active:opacity-80 rounded-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+确认记录并关闭
+</button>
+</div>
+</div>
+`;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeQualityModal() {
+        const modal = document.getElementById('qualityModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = 'auto';
+    }
+
+    document.addEventListener('click', function(e) {
+        const modal = document.getElementById('qualityModal');
+        if (e.target === modal) {
+            closeQualityModal();
+        }
+    });
+</script>
+
+<style>
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+    from { transform: scale(0.95); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+}
+
+.animate-scale-in {
+    animation: scaleIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+</style>
+</body>
+</html>
